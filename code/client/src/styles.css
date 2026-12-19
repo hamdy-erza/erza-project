@@ -1055,8 +1055,8 @@ p { margin: 0; }
 .owner-shell h1, .owner-head h1, .owner-card h1 {
   /* The Arabic webfont cuts the dots and hamza above a large heading, so the
      headings in these shells use the system stack, which draws them whole. */
-  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-  line-height: 1.55;
+  font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Arial Unicode MS', system-ui, sans-serif;
+  line-height: 1.7;
   overflow: visible;
   padding-block: 4px;
 }

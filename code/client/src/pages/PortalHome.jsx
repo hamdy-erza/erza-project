@@ -45,7 +45,7 @@ export default function PortalHome() {
         </div>
         <div>
           <span className="owner-eyebrow">صفحتك</span>
-          <h1>{data ? data.patient.name : '…'}</h1>
+          <h1><span lang="ar" dir="rtl">{data ? data.patient.name : '…'}</span></h1>
           <p className="owner-lead">
             {data ? `رقم الملف ${data.patient.mrn} · ${data.patient.phone || ''}` : ''}
           </p>
