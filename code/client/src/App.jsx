@@ -21,6 +21,7 @@ import OwnerAccountDetail from './pages/OwnerAccountDetail.jsx';
 import PortalLogin from './pages/PortalLogin.jsx';
 import PortalHome from './pages/PortalHome.jsx';
 import PortalReport from './pages/PortalReport.jsx';
+import PortalReportPrint from './pages/PortalReportPrint.jsx';
 import TestDetail from './pages/TestDetail.jsx';
 
 // Two layers share one code base: the public website (Landing) and the
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/portal/login" element={<PortalLogin />} />
         <Route path="/portal" element={<PortalHome />} />
         <Route path="/portal/orders/:id" element={<PortalReport />} />
+        <Route path="/portal/orders/:id/print" element={<PortalReportPrint />} />
         <Route path="/owner/accounts" element={<OwnerAccounts />} />
         <Route path="/owner/accounts/:id" element={<OwnerAccountDetail />} />
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -53,6 +55,7 @@ export default function App() {
       <Routes>
         <Route path="/portal" element={<PortalHome />} />
         <Route path="/portal/orders/:id" element={<PortalReport />} />
+        <Route path="/portal/orders/:id/print" element={<PortalReportPrint />} />
         <Route path="*" element={<Navigate to="/portal" replace />} />
       </Routes>
     );

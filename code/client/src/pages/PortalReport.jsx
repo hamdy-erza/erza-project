@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, dateTime } from '../api.js';
-import { TEST_INFO, arabicAnalyte } from '../testInfo.js';
-import { LanguageToggle } from '../i18n.jsx';
+import { TEST_INFO, arabicAnalyte, flagLabel, flagTone } from '../testInfo.js';
+import { LanguageToggle, useI18n } from '../i18n.jsx';
 
 /* One released report, for the patient it belongs to. */
 export default function PortalReport() {
@@ -10,6 +10,7 @@ export default function PortalReport() {
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const { lang } = useI18n();
 
   useEffect(() => {
     api(`/portal/orders/${id}`)
@@ -33,6 +34,9 @@ export default function PortalReport() {
         <div className="owner-head-actions">
           <LanguageToggle />
           <Link className="btn" to="/portal">رجوع</Link>
+          {data && (
+            <Link className="btn primary" to={`/portal/orders/${id}/print`}>تحميل النتيجة PDF</Link>
+          )}
         </div>
       </header>
 
@@ -58,7 +62,7 @@ export default function PortalReport() {
                   <td>{arabicAnalyte(result.name)}</td>
                   <td dir="ltr">
                     {result.value}
-                    {result.flag ? <span className={`pill ${result.flag === 'normal' ? 'ok' : 'warn'}`} style={{ marginInlineStart: 8 }}>{result.flag}</span> : null}
+                    <span className={`pill ${flagTone(result.flag) === 'ok' ? 'ok' : 'warn'}`} style={{ marginInlineStart: 8 }}>{flagLabel(result.flag, lang)}</span>
                   </td>
                   <td dir="ltr">{result.unit || '-'}</td>
                   <td dir="ltr">{result.ref_range || '-'}</td>

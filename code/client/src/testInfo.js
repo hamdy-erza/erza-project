@@ -160,3 +160,25 @@ const CATEGORIES = {
 };
 
 export const arabicCategory = (name) => CATEGORIES[name] || name;
+
+/* The database stores a single letter per result: N normal, H high, L low,
+   A abnormal. The screens show a word instead. */
+export function flagLabel(flag, lang) {
+  const key = String(flag || 'N').toUpperCase();
+  const words = {
+    N: ['طبيعي', 'Normal'],
+    H: ['مرتفع', 'High'],
+    L: ['منخفض', 'Low'],
+    A: ['غير طبيعي', 'Abnormal']
+  };
+  const pair = words[key] || words.A;
+  return lang === 'en' ? pair[1] : pair[0];
+}
+
+export function flagTone(flag) {
+  const key = String(flag || 'N').toUpperCase();
+  if (key === 'H') return 'high';
+  if (key === 'L') return 'low';
+  if (key === 'A') return 'warn';
+  return 'ok';
+}
