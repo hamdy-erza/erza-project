@@ -54,7 +54,7 @@ export default function Patients() {
             {patients.map((patient) => (
               <tr key={patient.id}>
                 <td className="muted">{patient.mrn}</td>
-                <td><Link to={`/patients/${patient.id}`} className="strong">{patient.first_name} {patient.last_name}</Link></td>
+                <td><Link to={`/patients/${patient.id}`} className="strong">{`${patient.first_name} ${patient.last_name}`}</Link></td>
                 <td>{patient.gender}</td>
                 <td className="num">{age(patient.date_of_birth)}</td>
                 <td className="muted">{patient.phone}</td>

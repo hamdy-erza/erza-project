@@ -17,7 +17,12 @@ export default function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const items = NAV.filter((item) => item.roles.includes(user.role));
-  const initials = user.fullName.split(' ').filter((part) => /[A-Za-z]/.test(part)).map((part) => part[0]).slice(0, 2).join('');
+  const initials = user.fullName
+    .split(' ')
+    .filter((part) => /[A-Za-z]/.test(part) && !/^Dr\.?$/i.test(part))
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('');
 
   return (
     <div className="app">

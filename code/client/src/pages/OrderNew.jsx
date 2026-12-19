@@ -99,7 +99,7 @@ export default function OrderNew() {
                       <input type="checkbox" checked={selected.includes(test.id)} onChange={() => toggle(test.id)} />
                       <div>
                         <strong>{test.name}</strong>
-                        <small className="muted">{test.code} · {test.sample_type} · {test.turnaround_hours}h turnaround</small>
+                        <small className="muted">{test.code} · {test.sample_type} · {test.turnaround_hours} h turnaround</small>
                       </div>
                       <span className="price">{money(test.price)}</span>
                     </label>

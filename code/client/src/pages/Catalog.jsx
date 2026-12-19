@@ -46,7 +46,7 @@ export default function Catalog() {
                 <td title={test.name}><span className="strong">{test.name}</span><div className="muted small" title={test.description}>{test.description}</div></td>
                 <td>{test.category}</td>
                 <td>{test.sample_type}</td>
-                <td className="num">{test.turnaround_hours}h</td>
+                <td className="num">{test.turnaround_hours} h</td>
                 <td className="num">{money(test.price)}</td>
                 <td className="muted num">{test.analytes.length}</td>
               </tr>

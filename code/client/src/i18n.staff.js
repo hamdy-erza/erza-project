@@ -228,3 +228,155 @@ export const STAFF_AR = {
   'Cobalamin level.': 'مستوى فيتامين ب12.'
 
 };
+
+/* ------------------------------------------------------------------
+   Second pass: whole sentences and the remaining labels.
+
+   The staff screens are English, so a sentence has to be listed as a
+   sentence. Translating word by word inside an English sentence leaves
+   half of it behind ("العينة collected"), which is what these entries
+   exist to prevent.
+------------------------------------------------------------------- */
+export const STAFF_AR_MORE = {
+  // dashboard
+  'Good day': 'نهارك سعيد',
+  'Here is what is happening in the laboratory today.': 'هذا ما يحدث في المعمل اليوم.',
+  'Orders this week': 'طلبات هذا الأسبوع',
+  'Daily order volume': 'حجم الطلبات اليومي',
+  'Laboratory worklist': 'قائمة عمل المعمل',
+  'Specimens waiting for attention': 'عينات في انتظار إجراء',
+  'Recent orders': 'أحدث الطلبات',
+  'Orders today': 'طلبات اليوم',
+  'Collected today': 'المحصّل اليوم',
+  'today': 'اليوم',
+  'yesterday': 'أمس',
+  'vs yesterday': 'عن أمس',
+  'this week': 'هذا الأسبوع',
+  'registered today': 'مسجلة اليوم',
+  'patients at reception': 'مرضى في الاستقبال',
+  'samples on the bench': 'عينات على المنضدة',
+  'results ready to sign': 'نتائج جاهزة للاعتماد',
+  'payments recorded': 'دفعات مسجلة',
+  'unpaid invoices': 'فواتير غير مدفوعة',
+  'Nothing waiting. The bench is clear.': 'لا شيء في الانتظار. المعمل خالٍ.',
+  'Urgent': 'عاجل',
+
+  // lists and tables
+  'Accession': 'رقم السحب',
+  'Analyte': 'الفحص',
+  'Analytes': 'الفحوصات',
+  'Category': 'التصنيف',
+  'Code': 'الكود',
+  'Created': 'تاريخ الإنشاء',
+  'Date': 'التاريخ',
+  'Email': 'البريد الإلكتروني',
+  'Flag': 'التقييم',
+  'Gender / Age': 'النوع / السن',
+  'Last visit': 'آخر زيارة',
+  'Loading…': 'جارٍ التحميل…',
+  'National ID': 'الرقم القومي',
+  'Price': 'السعر',
+  'Reference': 'المرجع',
+  'Registered': 'تاريخ التسجيل',
+  'Requested by': 'الطبيب الطالب',
+  'Signature': 'التوقيع',
+  'Signed by': 'اعتمده',
+  'Specimen': 'العينة',
+  'Tests': 'التحاليل',
+  'Tests selected': 'التحاليل المختارة',
+  'Total visits': 'عدد الزيارات',
+  'Turnaround': 'مدة النتيجة',
+  'Turnaround (hours)': 'مدة النتيجة (بالساعات)',
+  'Unit': 'الوحدة',
+  'Unknown': 'غير معروف',
+  'Verified by': 'اعتمده',
+  'Visits': 'الزيارات',
+  'Amount (EGP)': 'المبلغ (ج.م)',
+  'EGP': 'ج.م',
+  'h turnaround': 'ساعة',
+  'h': 'ساعة',
+
+  // messages
+  'No invoices in this view.': 'لا توجد فواتير في هذا العرض.',
+  'No orders in this view.': 'لا توجد طلبات في هذا العرض.',
+  'No patients match this search.': 'لا يوجد مرضى مطابقون لهذا البحث.',
+  'No reports found.': 'لا توجد تقارير.',
+  'No samples in this view.': 'لا توجد عينات في هذا العرض.',
+  'No visits recorded yet.': 'لا توجد زيارات مسجلة.',
+  'No special preparation, unless your physician says otherwise.': 'لا يوجد تحضير خاص، إلا إذا طلب الطبيب غير ذلك.',
+  'A laboratory test; your physician explains what the result means.': 'تحليل معملي؛ الطبيب هو من يشرح معنى النتيجة.',
+  'An invoice and the required specimen records are created with the order.': 'تُنشأ مع الطلب فاتورة وسجلات العينات المطلوبة.',
+  'Case reset: the order is back at the booking step.': 'أُعيدت الحالة: الطلب رجع إلى خطوة الحجز.',
+  'New values generated for this case.': 'تم توليد قيم جديدة لهذه الحالة.',
+  'Order created': 'تم إنشاء الطلب',
+  'Patient registered.': 'تم تسجيل المريض.',
+  'Payment recorded.': 'تم تسجيل الدفعة.',
+  'Sample collected': 'تم سحب العينة',
+  'Results ready': 'النتائج جاهزة',
+  'Results verified': 'النتائج معتمدة',
+  'Results verified and the report released to the patient.': 'تم اعتماد النتائج وإصدار التقرير للمريض.',
+  'Sample collection confirmed. The results are ready for the doctor to approve.': 'تم تأكيد سحب العينة. النتائج جاهزة لاعتماد الطبيب.',
+  'Verified results, ready to print or hand to the patient.': 'نتائج معتمدة، جاهزة للطباعة أو تسليمها للمريض.',
+  'Specimens received in the laboratory.': 'عينات تم استلامها في المعمل.',
+  "Record the doctor's request and select the tests to be performed.": 'سجّل طلب الطبيب واختر التحاليل المطلوبة.',
+  'Tests offered by the laboratory, with price, specimen type and turnaround time.': 'التحاليل المتاحة في المعمل، مع السعر ونوع العينة ومدة النتيجة.',
+  'Test added to the catalogue.': 'تمت إضافة التحليل إلى القائمة.',
+  'Select a patient.': 'اختر مريضاً.',
+  'Select a patient…': 'اختر مريضاً…',
+  'Select at least one test.': 'اختر تحليلاً واحداً على الأقل.',
+  'Blood type unknown': 'فصيلة الدم غير مسجلة',
+
+  // actions
+  'Approve and release': 'اعتماد وإصدار',
+  'Back to order': 'رجوع إلى الطلب',
+  'Open report': 'فتح التقرير',
+  'Print report': 'طباعة التقرير',
+  'Receive in laboratory': 'استلام في المعمل',
+  'Record payment': 'تسجيل دفعة',
+  'Regenerate results': 'توليد النتائج من جديد',
+  'Reset case': 'إعادة ضبط الحالة',
+  'Save patient': 'حفظ المريض',
+  'Save payment': 'حفظ الدفعة',
+  'Save results': 'حفظ النتائج',
+  'Save test': 'حفظ التحليل',
+  'Test catalogue': 'قائمة التحاليل',
+  'Laboratory report': 'تقرير معملي',
+
+  // billing
+  'Bank Transfer': 'تحويل بنكي',
+  'Insurance': 'تأمين',
+  'Open invoices': 'فواتير مفتوحة',
+  'unpaid': 'غير مدفوعة',
+  'partial': 'مدفوعة جزئياً',
+  'Partially Paid': 'مدفوع جزئياً',
+  'Partially paid': 'مدفوع جزئياً',
+  'In process': 'قيد التنفيذ'
+};
+
+/* Third pass: the last English words the sweep found, including the hints
+   under empty fields and the labels read out by screen readers. */
+Object.assign(STAFF_AR_MORE, {
+  'Patient and requester': 'المريض والطالب',
+  'Select one or more tests from the catalogue': 'اختر تحليلاً أو أكثر من قائمة التحاليل',
+  'Search name, MRN or phone': 'ابحث بالاسم أو رقم الملف أو الهاتف',
+  'Search order, patient or MRN': 'ابحث برقم الطلب أو المريض أو رقم الملف',
+  'Search patient, MRN or order': 'ابحث بالمريض أو رقم الملف أو الطلب',
+  'Search invoice or patient': 'ابحث بالفاتورة أو المريض',
+  'Reason for request, symptoms, follow-up': 'سبب الطلب، الأعراض، المتابعة',
+  'Switch to English': 'التبديل إلى الإنجليزية',
+  'Public website': 'الموقع العام',
+  'Sign out': 'خروج',
+  'First name': 'الاسم الأول',
+  'Last name': 'اسم العائلة',
+  'yrs': 'سنة',
+  'Walk-in / not specified': 'بدون تحويل / غير محدد',
+  'Visible to the patient': 'ظاهر للمريض',
+  'Method': 'الطريقة',
+  'No clinical notes recorded.': 'لا توجد ملاحظات إكلينيكية.',
+  'Doctor approved': 'اعتماد الطبيب',
+  'Enter results': 'إدخال النتائج',
+  'Add test': 'إضافة تحليل',
+  'Cancel': 'إلغاء',
+  'Save': 'حفظ',
+  'Search': 'بحث'
+});

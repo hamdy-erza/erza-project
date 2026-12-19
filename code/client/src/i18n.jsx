@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { AR_TO_EN, EN_TO_AR as EN_TO_AR_HAND } from './i18n.dict.js';
 import { EN_TO_AR_EXTRA } from './i18n.dict.auto.js';
-import { STAFF_AR } from './i18n.staff.js';
+import { STAFF_AR, STAFF_AR_MORE } from './i18n.staff.js';
+import { STAFF_DATA_AR } from './i18n.data.js';
 
 /* Hand-written pairs win; the generated ones fill in the rest so that English
    screens (the staff area) translate to Arabic as well as the other way. */
-const EN_TO_AR = { ...EN_TO_AR_EXTRA, ...STAFF_AR, ...EN_TO_AR_HAND };
+const EN_TO_AR = { ...EN_TO_AR_EXTRA, ...STAFF_DATA_AR, ...STAFF_AR, ...STAFF_AR_MORE, ...EN_TO_AR_HAND };
 
 /* ------------------------------------------------------------------
    Interface language.
@@ -22,24 +23,44 @@ const EN_TO_AR = { ...EN_TO_AR_EXTRA, ...STAFF_AR, ...EN_TO_AR_HAND };
 
 const STORAGE_KEY = 'erza.lang';
 
-/* A key matches whole words only: not in the middle of a longer word. */
-function buildTranslator(map) {
-  const keys = Object.keys(map).sort((a, b) => b.length - a.length);
+/* A key matches whole words only: not in the middle of a longer word.
+   English keys ignore case, because the same label is written "Created" in
+   the markup and "CREATED" in the stylesheet's uppercase columns. */
+function buildTranslator(map, ignoreCase = false) {
+  const table = ignoreCase
+    ? Object.keys(map).reduce((acc, key) => { acc[key.toLowerCase()] = map[key]; return acc; }, {})
+    : map;
+  const keys = Object.keys(table).sort((a, b) => b.length - a.length);
   const pattern = keys
     .map((key) => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
     .join('|');
-  const matcher = new RegExp(`(?<![\\u0600-\\u06FFA-Za-z])(${pattern})(?![\\u0600-\\u06FFA-Za-z])`, 'g');
+  const matcher = new RegExp(`(?<![\\u0600-\\u06FFA-Za-z])(${pattern})(?![\\u0600-\\u06FFA-Za-z])`, ignoreCase ? 'gi' : 'g');
   return (text) => {
     if (!text) return text;
     matcher.lastIndex = 0;
     if (!matcher.test(text)) return text;
     matcher.lastIndex = 0;
-    return text.replace(matcher, (hit) => map[hit] || hit);
+    return text.replace(matcher, (hit) => table[ignoreCase ? hit.toLowerCase() : hit] || hit);
   };
 }
 
 const toEnglish = buildTranslator(AR_TO_EN);
-const toArabic = buildTranslator(EN_TO_AR);
+const toArabicRaw = buildTranslator(EN_TO_AR, true);
+
+/* English to Arabic is all or nothing for a piece of text.
+
+   The staff screens are written in English, so a sentence that only half
+   matches the table would come out as "العينة collected" - Arabic words with
+   English left between them, which reads as a fault. A piece of text is
+   therefore translated only when nothing is left behind: every word was in
+   the table, or the word is a number, a code such as ORD-2026-0001, or an
+   initials chip. Otherwise the English is left exactly as it was. */
+const LEFT_BEHIND = /(?<!\S)[A-Za-z]{2,}(?!\S*\d)/;
+const toArabic = (text) => {
+  const translated = toArabicRaw(text);
+  if (translated === text) return text;
+  return LEFT_BEHIND.test(translated) ? text : translated;
+};
 
 /* What each text node said before we touched it, and what we last wrote. */
 const textState = new WeakMap();
