@@ -6,6 +6,8 @@ const { requireAuth, requireRole } = require('../auth');
 
 const router = express.Router();
 router.use(requireAuth);
+// Order data is for the laboratory staff; patients read their own through /api/portal.
+router.use(requireRole('reception', 'technician', 'doctor'));
 
 const LAB = {
   name: 'ERZA Clinical Laboratory',
@@ -51,6 +53,56 @@ function loadOrder(id) {
 
   const samples = all('SELECT * FROM samples WHERE order_id = ? ORDER BY id', id);
   return { order, items, samples };
+}
+
+
+/**
+ * Demo mode.
+ *
+ * The project is demonstrated to people who should not have to type values by
+ * hand: when reception confirms the sample has been collected, plausible values
+ * are produced for every ordered test, inside the reference range most of the
+ * time and slightly outside it now and then, so the doctor only has to approve
+ * them. Real deployments can switch this off with DEMO_RESULTS=off.
+ */
+const demoResultsEnabled = () => String(process.env.DEMO_RESULTS || 'on').toLowerCase() !== 'off';
+
+function demoValue(analyte) {
+  if (analyte.ref_low == null || analyte.ref_high == null) {
+    return analyte.ref_text || 'Negative';           // qualitative values report their expected wording
+  }
+  const low = Number(analyte.ref_low);
+  const high = Number(analyte.ref_high);
+  const span = high - low || Math.max(1, Math.abs(high) * 0.2);
+  const round = (n) => (Math.abs(n) >= 100 ? Math.round(n) : Math.round(n * 10) / 10);
+  const roll = Math.random();
+  if (roll < 0.14) return String(round(high + span * (0.04 + Math.random() * 0.12)));
+  if (roll < 0.26) return String(round(Math.max(0, low - span * (0.04 + Math.random() * 0.1))));
+  return String(round(low + span * (0.12 + Math.random() * 0.76)));
+}
+
+/** Writes the generated values and marks the order as waiting for approval. */
+function generateDemoResults(orderId, userId) {
+  const items = all('SELECT * FROM order_items WHERE order_id = ?', orderId);
+  const now = new Date().toISOString();
+  items.forEach((item) => {
+    const analytes = all('SELECT * FROM analytes WHERE test_id = ? ORDER BY sort_order', item.test_id);
+    analytes.forEach((analyte) => {
+      const value = demoValue(analyte);
+      const flag = computeFlag(value, analyte);
+      const existing = get('SELECT id FROM results WHERE order_item_id = ? AND analyte_id = ?', item.id, analyte.id);
+      if (existing) {
+        run('UPDATE results SET value = ?, flag = ?, comment = NULL, entered_by = ?, entered_at = ? WHERE id = ?',
+          value, flag, userId, now, existing.id);
+      } else {
+        run(`INSERT INTO results (order_item_id, analyte_id, value, unit, ref_range, flag, comment, entered_by, entered_at)
+             VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
+          item.id, analyte.id, value, analyte.unit || null, rangeText(analyte), flag, userId, now);
+      }
+    });
+    run("UPDATE order_items SET status = 'resulted' WHERE id = ?", item.id);
+  });
+  run("UPDATE orders SET status = 'resulted' WHERE id = ?", orderId);
 }
 
 // GET /api/orders?status=&q=&limit=
@@ -138,6 +190,10 @@ router.post('/:id/collect', requireRole('reception', 'technician'), asyncHandler
     run("UPDATE samples SET status = 'collected', collected_by = ?, collected_at = ? WHERE order_id = ? AND status = 'pending'",
       req.user.id, now, order.id);
     audit(req.user.id, 'sample.collected', 'order', order.id, `Samples collected for ${order.order_no}`);
+    if (demoResultsEnabled()) {
+      generateDemoResults(order.id, req.user.id);
+      audit(req.user.id, 'results.generated', 'order', order.id, `Results prepared for ${order.order_no}`);
+    }
   });
   res.json(loadOrder(order.id));
 }));
@@ -208,6 +264,42 @@ router.post('/:id/results', requireRole('technician'), asyncHandler((req, res) =
       run("UPDATE orders SET status = 'in_process' WHERE id = ? AND status = 'collected'", order.id);
     }
     audit(req.user.id, 'results.entered', 'order', order.id, `Results saved for ${order.order_no}`);
+  });
+  res.json(loadOrder(order.id));
+}));
+
+
+// POST /api/orders/:id/demo-results - regenerate the values so a case can be shown again
+router.post('/:id/demo-results', requireRole('doctor', 'technician', 'reception'), asyncHandler((req, res) => {
+  const order = get('SELECT * FROM orders WHERE id = ?', req.params.id);
+  if (!order) return res.status(404).json({ error: 'Order not found.' });
+  if (order.status === 'verified') {
+    return res.status(409).json({ error: 'This order is already approved. Reset it first to show it again.' });
+  }
+  if (!['collected', 'in_process', 'resulted'].includes(order.status)) {
+    return res.status(409).json({ error: 'Confirm the sample collection first.' });
+  }
+  transaction(() => {
+    generateDemoResults(order.id, req.user.id);
+    audit(req.user.id, 'results.regenerated', 'order', order.id, `Results regenerated for ${order.order_no}`);
+  });
+  res.json(loadOrder(order.id));
+}));
+
+// POST /api/orders/:id/reset - put a case back to the start so it can be demonstrated again
+router.post('/:id/reset', requireRole('doctor', 'reception'), asyncHandler((req, res) => {
+  const order = get('SELECT * FROM orders WHERE id = ?', req.params.id);
+  if (!order) return res.status(404).json({ error: 'Order not found.' });
+  const now = new Date().toISOString();
+  transaction(() => {
+    const items = all('SELECT id FROM order_items WHERE order_id = ?', order.id);
+    items.forEach((item) => {
+      run('DELETE FROM results WHERE order_item_id = ?', item.id);
+      run("UPDATE order_items SET status = 'pending' WHERE id = ?", item.id);
+    });
+    run("UPDATE samples SET status = 'pending', collected_by = NULL, collected_at = NULL, received_by = NULL, received_at = NULL WHERE order_id = ?", order.id);
+    run("UPDATE orders SET status = 'requested', collected_at = NULL, verified_by = NULL, verified_at = NULL WHERE id = ?", order.id);
+    audit(req.user.id, 'order.reset', 'order', order.id, `Order ${order.order_no} reset for a new demonstration (${now})`);
   });
   res.json(loadOrder(order.id));
 }));

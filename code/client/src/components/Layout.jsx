@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import Icon from './Icon.jsx';
+import { LanguageToggle } from '../i18n.jsx';
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: 'grid', roles: ['reception', 'technician', 'doctor'] },
@@ -44,6 +45,7 @@ export default function Layout() {
           </nav>
 
           <div className="topbar-user">
+            <LanguageToggle />
             <Link className="icon-btn" to="/welcome" title="Public website"><Icon name="globe" /></Link>
             <div className="avatar">{initials}</div>
             <div className="who">

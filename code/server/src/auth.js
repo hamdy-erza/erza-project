@@ -60,7 +60,7 @@ function currentUser(req) {
   const token = readToken(req);
   if (!token) return null;
   const row = get(
-    `SELECT u.id, u.username, u.role, u.full_name, u.job_title, s.expires_at
+    `SELECT u.id, u.username, u.role, u.full_name, u.job_title, u.patient_id, s.expires_at
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token = ?`,
     token

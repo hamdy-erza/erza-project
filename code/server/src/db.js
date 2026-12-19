@@ -34,6 +34,54 @@ db.exec('PRAGMA foreign_keys = ON;');
 const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
 db.exec(schema);
 
+
+// ---- migrations ----------------------------------------------------------
+/**
+ * Brings a database created by an earlier version of the schema up to date.
+ * Each step is written so it can run once and be skipped afterwards, which lets
+ * a deployment keep its data across releases.
+ */
+function migrate() {
+  // Column added when the public test pages started showing preparation notes.
+  const testColumns = all('PRAGMA table_info(tests)');
+  if (!testColumns.some((column) => column.name === 'preparation')) {
+    db.exec('ALTER TABLE tests ADD COLUMN preparation TEXT');
+  }
+
+  const columns = all('PRAGMA table_info(users)');
+  const table = get("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'users'");
+  const needsPatientColumn = !columns.some((column) => column.name === 'patient_id');
+  const needsPatientRole = table && !table.sql.includes("'patient'");
+  if (!needsPatientColumn && !needsPatientRole) return;
+
+  // Rebuild the users table: SQLite cannot change a column definition in place.
+  db.exec('PRAGMA foreign_keys = OFF;');
+  db.exec('BEGIN');
+  try {
+    db.exec(`CREATE TABLE users_new (
+      id            INTEGER PRIMARY KEY AUTOINCREMENT,
+      username      TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      role          TEXT NOT NULL CHECK (role IN ('reception', 'technician', 'doctor', 'owner', 'patient')),
+      full_name     TEXT NOT NULL,
+      job_title     TEXT NOT NULL,
+      patient_id    INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+      created_at    TEXT NOT NULL
+    )`);
+    db.exec(`INSERT INTO users_new (id, username, password_hash, role, full_name, job_title, patient_id, created_at)
+             SELECT id, username, password_hash, role, full_name, job_title,
+                    ${needsPatientColumn ? 'NULL' : 'patient_id'}, created_at FROM users`);
+    db.exec('DROP TABLE users');
+    db.exec('ALTER TABLE users_new RENAME TO users');
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  } finally {
+    db.exec('PRAGMA foreign_keys = ON;');
+  }
+}
+
 // ---- small query helpers -------------------------------------------------
 const all = (sql, ...params) => db.prepare(sql).all(...params);
 const get = (sql, ...params) => db.prepare(sql).get(...params);
@@ -51,6 +99,9 @@ function transaction(fn) {
     throw err;
   }
 }
+
+// Apply any pending migration now that the query helpers exist.
+migrate();
 
 /** True when the database has never been populated. */
 function isEmpty() {

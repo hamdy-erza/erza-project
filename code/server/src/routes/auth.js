@@ -21,6 +21,9 @@ router.post('/login', asyncHandler((req, res) => {
   if (user.role === 'owner') {
     return res.status(403).json({ error: 'This account signs in from the owner page.' });
   }
+  if (user.role === 'patient') {
+    return res.status(403).json({ error: 'This account signs in from the patient portal.' });
+  }
   const { token, expiresAt } = createSession(user.id);
   res.cookie('erza_session', token, { httpOnly: true, sameSite: 'lax', expires: new Date(expiresAt) });
   res.json({

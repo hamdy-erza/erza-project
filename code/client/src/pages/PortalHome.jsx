@@ -1,0 +1,143 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { api, clearToken, dateTime } from '../api.js';
+import BrandMark from '../components/BrandMark.jsx';
+import { TEST_INFO } from '../testInfo.js';
+import { LanguageToggle } from '../i18n.jsx';
+
+/* The patient's own page: the visits they booked and the reports released to
+   them. Nothing from anyone else's file is loaded here. */
+const arabicTests = (order) => {
+  const codes = order.test_codes || [];
+  const names = codes.map((code) => (TEST_INFO[code] ? TEST_INFO[code].name : null)).filter(Boolean);
+  return names.length ? names.join('، ') : (order.tests || '-');
+};
+
+export default function PortalHome() {
+  const navigate = useNavigate();
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    api('/portal/me')
+      .then(setData)
+      .catch((err) => {
+        if (err.status === 401) navigate('/portal/login', { replace: true });
+        else setError(err.message);
+      });
+  }, [navigate]);
+
+  async function signOut() {
+    await api('/portal/logout', { method: 'POST' }).catch(() => {});
+    clearToken();
+    navigate('/portal/login', { replace: true });
+  }
+
+  return (
+    <div className="owner-shell owner-wide" dir="rtl" lang="ar">
+      <header className="owner-head">
+        <div className="owner-brand" style={{ marginBottom: 18 }}>
+          <span className="site-brand-mark"><BrandMark size={20} /></span>
+          <div>
+            <strong>إيرزا</strong>
+            <small>ERZA LABORATORY</small>
+          </div>
+        </div>
+        <div>
+          <span className="owner-eyebrow">صفحتك</span>
+          <h1>{data ? data.patient.name : '…'}</h1>
+          <p className="owner-lead">
+            {data ? `رقم الملف ${data.patient.mrn} · ${data.patient.phone || ''}` : ''}
+          </p>
+        </div>
+        <div className="owner-head-actions">
+          <LanguageToggle />
+          <button className="btn" type="button" onClick={signOut}>خروج</button>
+        </div>
+      </header>
+
+      {error && <div className="alert error">{error}</div>}
+
+      {data && data.orders.length === 0 && data.bookings.length === 0 && (
+        <div className="owner-table-wrap portal-empty">
+          <strong>لسه مفيش حجوزات أو نتايج على حسابك</strong>
+          <p className="owner-lead">
+            أول ما تحجز موعد من الموقع، هتلاقي حجزك هنا. ولما التحليل يتنفذ ويتراجع من الطبيب،
+            النتيجة هتظهر في نفس الصفحة.
+          </p>
+          <a className="btn primary" href="/#register">احجز موعد من الموقع</a>
+        </div>
+      )}
+
+      {data && !(data.orders.length === 0 && data.bookings.length === 0) && (
+        <>
+          <h2 className="section-title">نتايجك</h2>
+          {data.orders.length === 0 && (
+            <p className="owner-lead">مفيش نتايج لسه. أول ما التحليل يتنفذ ويتراجع، هتلاقيه هنا.</p>
+          )}
+          {data.orders.length > 0 && (
+            <div className="owner-table-wrap">
+              <table className="table compact">
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>التحاليل</th>
+                    <th>التاريخ</th>
+                    <th>الحالة</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.orders.map((order) => (
+                    <tr key={order.id}>
+                      <td dir="ltr">{order.order_no}</td>
+                      <td>{arabicTests(order)}</td>
+                      <td>{dateTime(order.created_at)}</td>
+                      <td>
+                        {order.released
+                          ? <span className="pill ok">جاهزة</span>
+                          : <span className="pill">{order.status === 'pending' ? 'قيد التنفيذ' : 'تحت المراجعة'}</span>}
+                      </td>
+                      <td>
+                        {order.released
+                          ? <Link className="btn" to={`/portal/orders/${order.id}`}>اعرض النتيجة</Link>
+                          : <span className="owner-lead">-</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <h2 className="section-title">مواعيدك</h2>
+          {data.bookings.length === 0 && <p className="owner-lead">مفيش مواعيد مسجلة.</p>}
+          {data.bookings.length > 0 && (
+            <div className="owner-table-wrap">
+              <table className="table compact">
+                <thead>
+                  <tr>
+                    <th>رقم الحجز</th>
+                    <th>المطلوب</th>
+                    <th>ملاحظات</th>
+                    <th>تاريخ التسجيل</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.bookings.map((booking) => (
+                    <tr key={booking.reference}>
+                      <td dir="ltr">{booking.reference}</td>
+                      <td>{booking.requested_test || 'استشارة'}</td>
+                      <td>{booking.note || '-'}</td>
+                      <td>{dateTime(booking.created_at)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

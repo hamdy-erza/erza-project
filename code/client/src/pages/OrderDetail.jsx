@@ -51,6 +51,8 @@ export default function OrderDetail() {
   const canReceive = order.status === 'collected' && ['technician', 'doctor'].includes(user.role);
   const canEnter = ['collected', 'in_process'].includes(order.status) && user.role === 'technician';
   const canVerify = order.status === 'resulted' && user.role === 'doctor';
+  const canRegenerate = ['collected', 'in_process', 'resulted'].includes(order.status) && ['doctor', 'technician', 'reception'].includes(user.role);
+  const canReset = order.status !== 'requested' && ['doctor', 'reception'].includes(user.role);
   const balance = order.invoice_total - order.invoice_paid;
   const canPay = balance > 0 && ['reception', 'doctor'].includes(user.role);
 
@@ -69,13 +71,37 @@ export default function OrderDetail() {
           <Status value={order.status} />
           {order.status === 'verified' && <Link className="btn" to={`/reports/${order.id}`}>Open report</Link>}
           {canEnter && <Link className="btn primary" to={`/orders/${order.id}/results`}>Enter results</Link>}
-          {canCollect && <button className="btn primary" onClick={() => action('collect', 'Sample collection registered.')}>Register collection</button>}
+          {canCollect && (
+            <button
+              className="btn primary"
+              onClick={() => action('collect', 'Sample collection confirmed. The results are ready for the doctor to approve.')}
+            >
+              Confirm sample collection
+            </button>
+          )}
           {canReceive && <button className="btn primary" onClick={() => action('receive', 'Specimens received in the laboratory.')}>Receive in laboratory</button>}
-          {canVerify && <button className="btn primary" onClick={() => action('verify', 'Results verified and the report released.')}>Verify and release</button>}
+          {canVerify && <button className="btn primary" onClick={() => action('verify', 'Results verified and the report released to the patient.')}>Approve and release</button>}
+          {canRegenerate && <button className="btn" onClick={() => action('demo-results', 'New values generated for this case.')}>Regenerate results</button>}
+          {canReset && <button className="btn" onClick={() => action('reset', 'Case reset: the order is back at the booking step.')}>Reset case</button>}
         </div>
       </div>
 
       {notice && <div className="alert info">{notice}</div>}
+
+      <ol className="case-steps">
+        {[
+          { key: 'booked', label: 'Booked', done: true },
+          { key: 'collected', label: 'Sample collected', done: ['collected', 'in_process', 'resulted', 'verified'].includes(order.status) },
+          { key: 'resulted', label: 'Results ready', done: ['resulted', 'verified'].includes(order.status) },
+          { key: 'verified', label: 'Doctor approved', done: order.status === 'verified' },
+          { key: 'patient', label: 'Visible to the patient', done: order.status === 'verified' }
+        ].map((step) => (
+          <li key={step.key} className={step.done ? 'case-step done' : 'case-step'}>
+            <span className="case-dot" />
+            {step.label}
+          </li>
+        ))}
+      </ol>
 
       <div className="order-layout">
         <div className="order-main">

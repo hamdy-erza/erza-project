@@ -4,6 +4,8 @@ import { useAuth } from '../auth.jsx';
 import Icon from '../components/Icon.jsx';
 import { api } from '../api.js';
 import BrandMark from '../components/BrandMark.jsx';
+import { LanguageToggle, useI18n } from '../i18n.jsx';
+import { TEST_INFO_EN } from '../testInfo.js';
 import '../fonts.css';
 
 /* ------------------------------------------------------------------
@@ -80,9 +82,11 @@ const STEPS = [
 ];
 
 export default function Landing() {
+  const { lang } = useI18n();
+  const english = lang === 'en';
   const { user } = useAuth();
   const [query, setQuery] = useState('');
-  const [form, setForm] = useState({ name: '', phone: '', gender: '', dob: '', email: '', test: '', note: '' });
+  const [form, setForm] = useState({ name: '', phone: '', gender: '', dob: '', email: '', test: '', note: '', password: '' });
   const [errors, setErrors] = useState({});
   const [ticket, setTicket] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -94,7 +98,7 @@ export default function Landing() {
     try {
       const data = await api('/public/register', { method: 'POST', body: form });
       setTicket(data.reference);
-      setForm({ name: '', phone: '', gender: '', dob: '', email: '', test: '', note: '' });
+      setForm({ name: '', phone: '', gender: '', dob: '', email: '', test: '', note: '', password: '' });
     } catch (error) {
       setErrors(error.fields || { name: error.message });
     } finally {
@@ -134,6 +138,7 @@ export default function Landing() {
           </nav>
 
           <div className="site-actions">
+            <LanguageToggle />
             <a className="site-phone" href="tel:+20222614400">
               <Icon name="phone" size={16} />
               <span dir="ltr">19000</span>
@@ -141,7 +146,7 @@ export default function Landing() {
             <a className="btn site-outline" href="#register">احجز موعد</a>
             {user
               ? <Link className="btn primary" to="/">الدخول للنظام</Link>
-              : <Link className="btn primary" to="/login">تسجيل الدخول</Link>}
+              : <Link className="btn primary" to="/portal/login">دخول المرضى</Link>}
           </div>
         </div>
       </header>
@@ -232,16 +237,16 @@ export default function Landing() {
 
           <div className="tests-grid">
             {matches.map((test) => (
-              <article className="test-card" key={test.code}>
+              <Link className="test-card" key={test.code} to={`/tests/${test.code}`}>
                 <div className="test-card-head">
-                  <strong>{test.name}</strong>
+                  <strong>{english ? (TEST_INFO_EN[test.code] ? TEST_INFO_EN[test.code].nameEn : test.name) : test.name}</strong>
                   <span className="test-code" dir="ltr">{test.code}</span>
                 </div>
                 <div className="test-card-foot">
-                  <span>{test.group}</span>
+                  <span>{english ? test.code : test.group}</span>
                   <span className="test-time"><Icon name="clock" size={16} />{test.hours} ساعة</span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
           {matches.length === 0 && <p className="tests-empty">لا يوجد تحليل بهذا الاسم. اتصل بنا على 19000 ونساعدك في اختيار التحليل المناسب.</p>}
@@ -308,6 +313,8 @@ export default function Landing() {
                 <h3>تم التسجيل</h3>
                 <p>وصلنا بياناتك، وهنكلمك على الرقم اللي كتبته لتأكيد الميعاد.</p>
                 <p className="register-ref">رقم الحجز: <strong dir="ltr">{ticket}</strong></p>
+                <p>بقى عندك حساب: ادخل بيه برقم الموبايل وكلمة المرور اللي اخترتها عشان تشوف مواعيدك ونتايجك.</p>
+                <Link className="btn primary block" to="/portal/login" style={{ marginBottom: 10 }}>دخول حسابي</Link>
                 <button className="btn" type="button" onClick={() => setTicket(null)}>تسجيل شخص تاني</button>
               </div>
             ) : (
@@ -374,6 +381,18 @@ export default function Landing() {
                     {PACKAGES.map((item) => <option key={item.title} value={item.title}>{item.title}</option>)}
                     {TESTS.map((test) => <option key={test.code} value={test.name}>{test.name}</option>)}
                   </select>
+                </label>
+                <label className="field">
+                  <span>كلمة المرور *</span>
+                  <input
+                    type="password"
+                    value={form.password}
+                    onChange={(event) => setForm({ ...form, password: event.target.value })}
+                    placeholder="8 حروف على الأقل"
+                    dir="ltr"
+                    autoComplete="new-password"
+                  />
+                  {errors.password && <em className="field-error">{errors.password}</em>}
                 </label>
                 <label className="field">
                   <span>ملاحظات (اختياري)</span>

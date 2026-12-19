@@ -18,6 +18,10 @@ import Catalog from './pages/Catalog.jsx';
 import OwnerLogin from './pages/OwnerLogin.jsx';
 import OwnerAccounts from './pages/OwnerAccounts.jsx';
 import OwnerAccountDetail from './pages/OwnerAccountDetail.jsx';
+import PortalLogin from './pages/PortalLogin.jsx';
+import PortalHome from './pages/PortalHome.jsx';
+import PortalReport from './pages/PortalReport.jsx';
+import TestDetail from './pages/TestDetail.jsx';
 
 // Two layers share one code base: the public website (Landing) and the
 // authenticated laboratory system (Layout and the app routes below).
@@ -31,10 +35,25 @@ export default function App() {
         <Route path="/" element={<Landing signedIn={false} />} />
         <Route path="/welcome" element={<Landing signedIn={false} />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/tests/:code" element={<TestDetail />} />
         <Route path="/owner" element={<OwnerLogin />} />
+        <Route path="/portal/login" element={<PortalLogin />} />
+        <Route path="/portal" element={<PortalHome />} />
+        <Route path="/portal/orders/:id" element={<PortalReport />} />
         <Route path="/owner/accounts" element={<OwnerAccounts />} />
         <Route path="/owner/accounts/:id" element={<OwnerAccountDetail />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    );
+  }
+
+  // Patients get their own area: their visits and their released results only.
+  if (user.role === 'patient') {
+    return (
+      <Routes>
+        <Route path="/portal" element={<PortalHome />} />
+        <Route path="/portal/orders/:id" element={<PortalReport />} />
+        <Route path="*" element={<Navigate to="/portal" replace />} />
       </Routes>
     );
   }
@@ -54,6 +73,7 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Navigate to="/" replace />} />
       <Route path="/welcome" element={<Landing signedIn />} />
+      <Route path="/tests/:code" element={<TestDetail />} />
       <Route path="/reports/:id" element={<ReportView />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Dashboard />} />

@@ -12,6 +12,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'erza-api
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/public', require('./routes/public'));
 app.use('/api/owner', require('./routes/owner'));
+app.use('/api/portal', require('./routes/portal'));
 app.use('/api/dashboard', require('./routes/dashboard'));
 app.use('/api/patients', require('./routes/patients'));
 app.use('/api/catalog', require('./routes/catalog'));

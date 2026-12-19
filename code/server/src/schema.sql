@@ -5,9 +5,10 @@ CREATE TABLE IF NOT EXISTS users (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   username      TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
-  role          TEXT NOT NULL CHECK (role IN ('reception', 'technician', 'doctor', 'owner')),
+  role          TEXT NOT NULL CHECK (role IN ('reception', 'technician', 'doctor', 'owner', 'patient')),
   full_name     TEXT NOT NULL,
   job_title     TEXT NOT NULL,
+  patient_id    INTEGER REFERENCES patients(id) ON DELETE CASCADE,  -- set for patient accounts
   created_at    TEXT NOT NULL
 );
 
@@ -64,6 +65,7 @@ CREATE TABLE IF NOT EXISTS tests (
   price            REAL NOT NULL,
   turnaround_hours INTEGER NOT NULL DEFAULT 24,
   description      TEXT,
+  preparation      TEXT,                          -- what the patient should do before the sample is taken
   active           INTEGER NOT NULL DEFAULT 1
 );
 

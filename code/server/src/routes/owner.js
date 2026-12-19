@@ -60,7 +60,7 @@ router.get('/accounts', asyncHandler((req, res) => {
 
   const staff = all(
     `SELECT id, username, full_name, job_title, role, created_at
-       FROM users WHERE role <> 'owner' ORDER BY created_at DESC`
+       FROM users WHERE role NOT IN ('owner', 'patient') ORDER BY created_at DESC`
   ).map((row) => ({
     id: `staff-${row.id}`,
     kind: 'staff',
