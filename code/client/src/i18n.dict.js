@@ -11,6 +11,40 @@
 ------------------------------------------------------------------- */
 
 export const AR_TO_EN = {
+  'دليل التحاليل':
+    'Test guide',
+  'الفحوصات':
+    'Tests',
+  'الفحوصات الأكثر طلباً':
+    'Most requested tests',
+  'كل فحص باسمه الطبي ومدة نتيجته. اختر ما تحتاجه، وتُسحب العينة في زيارة واحدة.':
+    'Every test under its medical name, with how long its result takes. Choose what you need and the sample is taken in one visit.',
+  'وظائف الغدة الدرقية':
+    'Thyroid function',
+  'الأنيميا والالتهابات ومكونات الدم':
+    'Anaemia, inflammation and blood components',
+  'إنزيمات وبروتينات الكبد':
+    'Liver enzymes and proteins',
+  'الكرياتينين واليوريا ومعدل الترشيح':
+    'Creatinine, urea and filtration rate',
+  'مستوى السكر بعد صيام ٨ ساعات':
+    'Blood sugar after an eight hour fast',
+  'الكوليسترول والدهون الثلاثية':
+    'Cholesterol and triglycerides',
+  'هرمون الغدة المنشط':
+    'Thyroid stimulating hormone',
+  'النتيجة خلال':
+    'Result in',
+  'السعر حسب الطلب':
+    'Price on request',
+  'نتائج موقّعة من الطبيب':
+    'Results signed by the doctor',
+  'سحب عينات من المنزل':
+    'Home sample collection',
+  'باقات فحص شاملة':
+    'Complete check-up panels',
+  'تتبع العينة خطوة بخطوة':
+    'Sample tracked step by step',
   'نسخة تجريبية لمشروع جامعي':
     'Student project demo',
   // public website
@@ -37,7 +71,7 @@ export const AR_TO_EN = {
   'يقيس الكوليسترول الكلي والضار والنافع والدهون الثلاثية، ويُستخدم في تقييم خطر أمراض القلب':
     'Measures total, LDL and HDL cholesterol and triglycerides, used to assess heart disease risk.',
   'أحدث أجهزة التحاليل وأدق الكواشف، مع سحب عينات من منزلك ونتائج موقّعة تصلك فور صدورها':
-    'Modern analysers and precise reagents, home sample collection and signed results as soon as they are issued.',
+    'Modern analysers and precise reagents, home sample collection and signed results as soon as they are issued',
   'مؤشر عام للالتهابات في الجسم، يرتفع في العدوى والأمراض المناعية وبعض أمراض الروماتيزم':
     'A general marker of inflammation, raised in infection, autoimmune disease and some rheumatic conditions.',
   'يقيس الصوديوم والبوتاسيوم والكلوريد، وهم مهمون في توازن السوائل ووظائف القلب والأعصاب':

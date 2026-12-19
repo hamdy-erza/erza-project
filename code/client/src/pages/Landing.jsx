@@ -16,8 +16,8 @@ import '../fonts.css';
 ------------------------------------------------------------------- */
 
 const LINKS = [
-  { href: '#packages', label: 'الباقات' },
-  { href: '#tests', label: 'التحاليل' },
+  { href: '#featured', label: 'الفحوصات' },
+  { href: '#tests', label: 'دليل التحاليل' },
   { href: '#about', label: 'عن المعمل' },
   { href: '#how', label: 'كيف نعمل' },
   { href: '#contact', label: 'تواصل معنا' }
@@ -36,6 +36,16 @@ const PROMISES = [
   { icon: 'mapPin', label: 'سحب عينات من المنزل' },
   { icon: 'clipboard', label: 'باقات فحص شاملة' },
   { icon: 'activity', label: 'تتبع العينة خطوة بخطوة' }
+];
+
+// The tests patients ask for most, named the way the laboratory names them.
+const FEATURED = [
+  { code: 'CBC', icon: 'drop', name: 'صورة دم كاملة', covers: 'الأنيميا والالتهابات ومكونات الدم', hours: 4 },
+  { code: 'LFT', icon: 'flask', name: 'وظائف الكبد', covers: 'إنزيمات وبروتينات الكبد', hours: 24 },
+  { code: 'KFT', icon: 'beaker', name: 'وظائف الكلى', covers: 'الكرياتينين واليوريا ومعدل الترشيح', hours: 24 },
+  { code: 'FBS', icon: 'clock', name: 'سكر صائم', covers: 'مستوى السكر بعد صيام ٨ ساعات', hours: 3 },
+  { code: 'LIPID', icon: 'chart', name: 'دهون الدم', covers: 'الكوليسترول والدهون الثلاثية', hours: 24 },
+  { code: 'TSH', icon: 'activity', name: 'وظائف الغدة الدرقية', covers: 'هرمون الغدة المنشط', hours: 24 }
 ];
 
 const PACKAGES = [
@@ -200,22 +210,23 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="section" id="packages">
+      <section className="section" id="featured">
         <div className="site-wrap">
           <div className="section-head">
-            <span className="section-eyebrow">باقات الفحص</span>
-            <h2>الباقات الأكثر طلباً</h2>
-            <p>باقات مجمعة تغنيك عن طلب كل تحليل على حدة، وتُسحب عينتها في زيارة واحدة.</p>
+            <span className="section-eyebrow">الفحوصات</span>
+            <h2>الفحوصات الأكثر طلباً</h2>
+            <p>كل فحص باسمه الطبي ومدة نتيجته. اختر ما تحتاجه، وتُسحب العينة في زيارة واحدة.</p>
           </div>
-          <ul className="plain-rows">
-            {PACKAGES.map((item) => (
-              <li key={item.title}>
-                <div className="plain-row-main">
-                  <strong>{item.title}</strong>
-                  <span>{item.text}</span>
-                  <small>{item.items.join(' · ')}</small>
-                </div>
-                <a className="plain-row-link" href="#register">اطلب الباقة</a>
+          <ul className="test-cards">
+            {FEATURED.map((item) => (
+              <li key={item.code}>
+                <span className="test-card-icon"><Icon name={item.icon} size={20} /></span>
+                <strong>{item.name}</strong>
+                <em>{item.code}</em>
+                <span className="test-card-covers">{item.covers}</span>
+                <small>{english
+                  ? `Result in ${item.hours} hours · Price on request`
+                  : `النتيجة خلال ${item.hours} ساعة · السعر حسب الطلب`}</small>
               </li>
             ))}
           </ul>

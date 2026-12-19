@@ -1163,3 +1163,31 @@ p { margin: 0; }
 @media (max-width: 720px) {
   .promise-bar .hero-promises { justify-content: flex-start; gap: 12px 20px; }
 }
+
+/* Featured tests: a plain grid of cards, one icon each, no tiles of colour. */
+.test-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--line, #e4ecf1);
+  border: 1px solid var(--line, #e4ecf1);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.test-cards li {
+  background: #fff;
+  padding: 26px 26px 24px;
+  display: grid;
+  gap: 6px;
+}
+.test-cards .test-card-icon { color: var(--brand); margin-bottom: 6px; }
+.test-cards strong { font-size: 18px; font-weight: 700; color: var(--ink, #101a24); }
+.test-cards em { font-style: normal; font-size: 12px; letter-spacing: .06em; color: var(--site-muted, #6b8090); }
+.test-cards .test-card-covers { font-size: 14.5px; color: var(--ink-soft, #34495a); line-height: 1.6; }
+.test-cards small { font-size: 12.5px; color: var(--site-muted, #6b8090); }
+
+@media (max-width: 900px) { .test-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .test-cards { grid-template-columns: 1fr; } .test-cards li { padding: 20px; } }
