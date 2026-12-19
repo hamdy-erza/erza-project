@@ -2,441 +2,321 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import Icon from '../components/Icon.jsx';
-import { api } from '../api.js';
-import BrandMark from '../components/BrandMark.jsx';
 import { LanguageToggle, useI18n } from '../i18n.jsx';
 import { TEST_INFO_EN } from '../testInfo.js';
 import '../fonts.css';
 
 /* ------------------------------------------------------------------
    Public website.
-   Arabic-first, right to left. It is a separate layer from the
-   application behind the sign-in: no prices are shown here, the test
-   catalogue keeps those for billing inside the system.
+
+   Arabic first, right to left, with English one click away. The page is
+   laid out the way a visitor expects a laboratory website: a thin contact
+   bar, the header with the name and the two actions, the picture with the
+   search, the three promises, the check-up packages, then the test guide.
+   No price is shown anywhere on this side of the system: prices belong to
+   billing inside the application.
 ------------------------------------------------------------------- */
 
 const LINKS = [
-  { href: '#featured', label: 'الفحوصات' },
-  { href: '#tests', label: 'دليل التحاليل' },
+  { href: '#home', label: 'الرئيسية' },
   { href: '#about', label: 'عن المعمل' },
-  { href: '#how', label: 'كيف نعمل' },
-  { href: '#contact', label: 'تواصل معنا' }
+  { href: '#contact', label: 'فروعنا' },
+  { href: '#home', label: 'خدمة السحب المنزلي' },
+  { href: '#tests', label: 'دليل التحاليل' },
+  { href: '#packages', label: 'باقات الفحص' }
 ];
 
-const FEATURES = [
-  { icon: 'activity', title: 'تتبع العينة خطوة بخطوة', text: 'رقم تسلسلي من السحب حتى النتيجة' },
-  { icon: 'clipboard', title: 'باقات فحص شاملة', text: 'أهم التحاليل في زيارة واحدة' },
-  { icon: 'file', title: 'نتائج موقّعة أونلاين', text: 'تصلك فور مراجعة الطبيب المختص' },
-  { icon: 'mapPin', title: 'سحب عينات من المنزل', text: 'مندوب مختص يزورك في موعدك' }
+/* The three things a visitor checks before booking anything. */
+const TRUST = [
+  { icon: 'shield', title: 'شهادات جودة معتمدة', text: 'أجهزة معايرة وكواشف مرخّصة في كل قسم' },
+  { icon: 'file', title: 'نتائج التحاليل أونلاين', text: 'تصل على حسابك فور اعتماد الطبيب' },
+  { icon: 'drop', title: 'سحب عينات منزلي', text: 'مندوب مختص يزورك في الميعاد' }
 ];
 
-// The four things a patient actually wants to know, in one quiet line.
-const PROMISES = [
-  { icon: 'file', label: 'نتائج موقّعة من الطبيب' },
-  { icon: 'mapPin', label: 'سحب عينات من المنزل' },
-  { icon: 'clipboard', label: 'باقات فحص شاملة' },
-  { icon: 'activity', label: 'تتبع العينة خطوة بخطوة' }
-];
-
-// The tests patients ask for most, named the way the laboratory names them.
-const FEATURED = [
-  { code: 'CBC', icon: 'drop', name: 'صورة دم كاملة', covers: 'الأنيميا والالتهابات ومكونات الدم', hours: 4 },
-  { code: 'LFT', icon: 'flask', name: 'وظائف الكبد', covers: 'إنزيمات وبروتينات الكبد', hours: 24 },
-  { code: 'KFT', icon: 'beaker', name: 'وظائف الكلى', covers: 'الكرياتينين واليوريا ومعدل الترشيح', hours: 24 },
-  { code: 'FBS', icon: 'clock', name: 'سكر صائم', covers: 'مستوى السكر بعد صيام ٨ ساعات', hours: 3 },
-  { code: 'LIPID', icon: 'chart', name: 'دهون الدم', covers: 'الكوليسترول والدهون الثلاثية', hours: 24 },
-  { code: 'TSH', icon: 'activity', name: 'وظائف الغدة الدرقية', covers: 'هرمون الغدة المنشط', hours: 24 }
-];
-
+/* Check-up packages. Each one carries the group it belongs to and the tests
+   it contains; the visitor opens it to see the detail before booking. */
 const PACKAGES = [
   {
+    slug: 'shamela',
+    chip: 'فحص شامل',
+    icon: 'clipboard',
     title: 'الباقة الشاملة',
-    text: 'فحص دوري يغطي أهم مؤشرات الصحة العامة في زيارة واحدة.',
+    text: '٢٤ تحليلاً أساسياً لصورة كاملة عن حالتك الصحية',
     items: ['صورة دم كاملة', 'سكر صائم', 'وظائف كبد', 'وظائف كلى', 'دهون الدم', 'هرمون الغدة']
   },
   {
-    title: 'باقة السكري',
-    text: 'متابعة دقيقة لمستوى السكر على المدى القصير والطويل.',
-    items: ['سكر صائم', 'السكر التراكمي', 'وظائف كلى', 'تحليل بول']
+    slug: 'yearly',
+    chip: 'فحص دوري',
+    icon: 'activity',
+    title: 'الفحص السنوي',
+    text: 'فحص دوري للاطمئنان على وظائف الجسم الأساسية',
+    items: ['صورة دم كاملة', 'سكر صائم', 'وظائف كلى', 'دهون الدم', 'تحليل بول']
   },
   {
+    slug: 'thyroid',
+    chip: 'الهرمونات',
+    icon: 'beaker',
     title: 'باقة الغدة الدرقية',
-    text: 'تقييم كامل لوظائف الغدة عند وجود أعراض أو متابعة علاج.',
-    items: ['هرمون الغدة الدرقية', 'الثيروكسين الحر']
+    text: 'تقييم كامل لوظائف الغدة عند وجود أعراض أو متابعة علاج',
+    items: ['هرمون الغدة المنشط TSH', 'الثيروكسين الحر FT4']
   },
   {
-    title: 'باقة الفيتامينات',
-    text: 'لمن يشكو من الإرهاق أو التساقط أو ضعف التركيز.',
+    slug: 'vitamins',
+    chip: 'البروتينات',
+    icon: 'flask',
+    title: 'باقة الفيتامينات والمعادن',
+    text: 'لمن يشكو من الإرهاق أو التساقط أو ضعف التركيز',
     items: ['فيتامين د', 'فيتامين ب12', 'صورة دم كاملة']
   }
 ];
 
-// Every test offered by the laboratory. Names are the Arabic labels for
-// the same catalogue the system uses for ordering and billing.
+/* The groups the test guide is filtered by. */
+const GROUPS = ['الكل', 'الكيمياء', 'الهرمونات', 'الفيتامينات', 'وظائف الأعضاء', 'أمراض الدم'];
+
+// Every test offered by the laboratory, named the way the laboratory names it.
 const TESTS = [
   { code: 'CBC', name: 'صورة دم كاملة', group: 'أمراض الدم', hours: 4 },
   { code: 'ESR', name: 'سرعة الترسيب', group: 'أمراض الدم', hours: 4 },
-  { code: 'FBS', name: 'سكر صائم', group: 'الكيمياء الحيوية', hours: 3 },
-  { code: 'HBA1C', name: 'السكر التراكمي', group: 'الكيمياء الحيوية', hours: 24 },
-  { code: 'LIPID', name: 'دهون الدم', group: 'الكيمياء الحيوية', hours: 24 },
-  { code: 'LFT', name: 'وظائف الكبد', group: 'الكيمياء الحيوية', hours: 24 },
-  { code: 'KFT', name: 'وظائف الكلى', group: 'الكيمياء الحيوية', hours: 24 },
-  { code: 'ELEC', name: 'أملاح الدم', group: 'الكيمياء الحيوية', hours: 12 },
-  { code: 'TSH', name: 'هرمون الغدة الدرقية', group: 'الغدد الصماء', hours: 24 },
-  { code: 'FT4', name: 'الثيروكسين الحر', group: 'الغدد الصماء', hours: 24 },
-  { code: 'VITD', name: 'فيتامين د', group: 'الغدد الصماء', hours: 48 },
-  { code: 'B12', name: 'فيتامين ب12', group: 'الغدد الصماء', hours: 48 },
-  { code: 'CRP', name: 'بروتين سي التفاعلي', group: 'الأمصال والمناعة', hours: 6 },
-  { code: 'URINE', name: 'تحليل بول', group: 'الباثولوجيا الإكلينيكية', hours: 4 },
-  { code: 'STOOL', name: 'تحليل براز', group: 'الباثولوجيا الإكلينيكية', hours: 6 },
-  { code: 'CULT', name: 'مزرعة بول وحساسية', group: 'الميكروبيولوجيا', hours: 72 }
+  { code: 'FBS', name: 'سكر صائم', group: 'الكيمياء', hours: 3 },
+  { code: 'HBA1C', name: 'السكر التراكمي', group: 'الكيمياء', hours: 24 },
+  { code: 'LIPID', name: 'دهون الدم', group: 'الكيمياء', hours: 24 },
+  { code: 'LFT', name: 'وظائف الكبد', group: 'وظائف الأعضاء', hours: 24 },
+  { code: 'KFT', name: 'وظائف الكلى', group: 'وظائف الأعضاء', hours: 24 },
+  { code: 'ELEC', name: 'أملاح الدم', group: 'الكيمياء', hours: 12 },
+  { code: 'TSH', name: 'هرمون الغدة الدرقية', group: 'الهرمونات', hours: 24 },
+  { code: 'FT4', name: 'الثيروكسين الحر', group: 'الهرمونات', hours: 24 },
+  { code: 'VITD', name: 'فيتامين د', group: 'الفيتامينات', hours: 48 },
+  { code: 'B12', name: 'فيتامين ب12', group: 'الفيتامينات', hours: 48 },
+  { code: 'CRP', name: 'بروتين سي التفاعلي', group: 'وظائف الأعضاء', hours: 6 },
+  { code: 'URINE', name: 'تحليل بول', group: 'وظائف الأعضاء', hours: 4 },
+  { code: 'STOOL', name: 'تحليل براز', group: 'وظائف الأعضاء', hours: 6 },
+  { code: 'CULT', name: 'مزرعة بول وحساسية', group: 'وظائف الأعضاء', hours: 72 }
 ];
 
-const STEPS = [
-  { icon: 'clipboard', title: 'احجز أو اطلب', text: 'احجز في المعمل أو اطلب سحب العينة من منزلك.' },
-  { icon: 'drop', title: 'سحب العينة', text: 'نأخذ العينة ونمنحها رقم تسلسلي خاص بها.' },
-  { icon: 'flask', title: 'التحليل', text: 'تُحلَّل العينة وتُراجع كل قيمة مقابل مداها الطبيعي.' },
-  { icon: 'file', title: 'النتيجة', text: 'يراجع الطبيب النتيجة وتصلك نسخة موقعة.' }
-];
+/* The brand reads as one name in two scripts: the heavy name in the
+   language of the page, with the small Latin line under it either way. */
+function Lockup() {
+  const { lang } = useI18n();
+  const english = lang === 'en';
+  return (
+    <span className="lockup">
+      <span className="lockup-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 34" width="30" height="32" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3.5h8M13.6 3.5v7.2l-5.1 12.1A2.4 2.4 0 0010.7 26h10.6a2.4 2.4 0 002.2-3.2L18.4 10.7V3.5" />
+          <path d="M10.2 17.4h11.6" />
+          <path d="M26.6 6.6c0 0 2.1 2.4 2.1 3.7a2.1 2.1 0 11-4.2 0c0-1.3 2.1-3.7 2.1-3.7z" />
+        </svg>
+      </span>
+      <span className="lockup-text">
+        <strong>{english ? 'ERZA' : 'إيرزا'}</strong>
+        <small>{english ? 'LABORATORY' : 'ERZA'}</small>
+      </span>
+    </span>
+  );
+}
 
 export default function Landing() {
   const { lang } = useI18n();
   const english = lang === 'en';
   const { user } = useAuth();
   const [query, setQuery] = useState('');
-  const [form, setForm] = useState({ name: '', phone: '', gender: '', dob: '', email: '', test: '', note: '', password: '' });
-  const [errors, setErrors] = useState({});
-  const [ticket, setTicket] = useState(null);
-  const [busy, setBusy] = useState(false);
-
-  async function register(event) {
-    event.preventDefault();
-    setBusy(true);
-    setErrors({});
-    try {
-      const data = await api('/public/register', { method: 'POST', body: form });
-      setTicket(data.reference);
-      setForm({ name: '', phone: '', gender: '', dob: '', email: '', test: '', note: '', password: '' });
-    } catch (error) {
-      setErrors(error.fields || { name: error.message });
-    } finally {
-      setBusy(false);
-    }
-  }
+  const [group, setGroup] = useState('الكل');
 
   const matches = useMemo(() => {
     const q = query.trim();
-    if (!q) return TESTS;
-    return TESTS.filter((test) => `${test.name} ${test.code} ${test.group}`.includes(q));
-  }, [query]);
+    return TESTS.filter((test) => {
+      const inGroup = group === 'الكل' || test.group === group;
+      const inQuery = !q || `${test.name} ${test.code} ${test.group}`.includes(q);
+      return inGroup && inQuery;
+    });
+  }, [query, group]);
 
-  const goToResults = (event) => {
+  const search = (event) => {
     event.preventDefault();
     document.getElementById('tests')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div className="site" dir="rtl" lang="ar">
-      <header className="site-nav">
+    <div className="site site-clone" dir="rtl" lang="ar">
+      {/* thin contact bar */}
+      <div className="topbar">
+        <div className="site-wrap topbar-inner">
+          <div className="topbar-side">
+            <a href="#contact">فروعنا</a>
+            <span className="topbar-dot" />
+            <Link to="/portal/login">نتائج التحاليل أونلاين</Link>
+          </div>
+          <div className="topbar-side">
+            <a href="tel:+20222614400"><Icon name="phone" size={16} /><span dir="ltr">19999 - 376</span></a>
+            <span className="topbar-label">الخط الساخن</span>
+          </div>
+        </div>
+      </div>
+
+      <header className="site-nav" id="home">
         <div className="site-wrap site-nav-inner">
-          <Link to="/" className="site-brand">
-            <span className="site-brand-mark">
-              <BrandMark size={22} />
-            </span>
-            <span className="site-brand-text">
-              <strong>إيرزا</strong>
-              <small>ERZA LABORATORY</small>
-            </span>
-          </Link>
+          <Link to="/" className="site-brand"><Lockup /></Link>
 
           <nav className="site-links">
             {LINKS.map((link) => (
-              <a key={link.href} href={link.href}>{link.label}</a>
+              <a key={link.label} href={link.href}>{link.label}</a>
             ))}
           </nav>
 
           <div className="site-actions">
             <LanguageToggle />
-            <a className="site-phone" href="tel:+20222614400">
-              <Icon name="phone" size={16} />
-              <span dir="ltr">19000</span>
-            </a>
-            <a className="btn site-outline" href="#register">احجز موعد</a>
-            {user
-              ? <Link className="btn primary" to="/">الدخول للنظام</Link>
-              : <Link className="btn primary" to="/portal/login">دخول المرضى</Link>}
+            <Link className="pill-outline" to="/portal/login">نتائج التحاليل</Link>
+            <Link className="pill-solid" to="/book">
+              <Icon name="drop" size={16} />
+              طلب سحب عينة من المنزل
+            </Link>
           </div>
         </div>
       </header>
 
-      <section className="hero">
-        <div className="hero-media" role="img" aria-label="طبيب بمعطف أبيض وسماعة طبية في المعمل" />
-        <div className="hero-overlay" />
-        <div className="site-wrap hero-inner">
-          <span className="hero-eyebrow">معمل تحاليل طبية · مدينة نصر، القاهرة</span>
-          <h1>دقة نتائجك أولويتنا..<br />رعاية مخبرية بأعلى المعايير العالمية</h1>
-          <p>أحدث أجهزة التحاليل وأدق الكواشف، مع سحب عينات من منزلك ونتائج موقّعة تصلك فور صدورها.</p>
+      {/* hero: the picture on one side, the message on the other */}
+      <section className="hero2">
+        <div className="hero2-photo" role="img" aria-label="فني يحلل عينة في المعمل" />
+        <div className="hero2-copy">
+          <h1>
+            دقة نتائجك أولويتنا.
+            <span>رعاية مخبرية بمعايير عالمية</span>
+          </h1>
+          <p>أحدث الأجهزة لضمان صحتك، نتائج دقيقة معتمدة وسرعة</p>
 
-          <form className="hero-search" onSubmit={goToResults}>
+          <form className="hero2-search" onSubmit={search}>
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="ابحث عن تحليل أو باقة.. مثال: صورة دم كاملة، فيتامين د"
-              aria-label="ابحث عن تحليل"
+              placeholder="ابحث عن تحليل، باقة أو خدمة طبية..."
+              aria-label="ابحث عن تحليل، باقة أو خدمة طبية"
             />
-            <button type="submit" className="hero-search-btn" aria-label="بحث">
-              <Icon name="search" size={20} />
+            <button type="submit" aria-label="ابحث الآن">
+              <Icon name="search" size={18} />
+              <span>ابحث الآن</span>
             </button>
           </form>
 
-          <div className="hero-actions">
-            <a className="btn primary large" href="#register">احجز موعد الآن</a>
-            <a className="btn hero-outline large" href="#register">اطلب سحب عينة من المنزل</a>
+          <div className="hero2-chips">
+            <a href="#tests"><Icon name="drop" size={16} />صورة دم كاملة CBC</a>
+            <a href="#packages"><Icon name="clipboard" size={16} />باقة الفحص الشامل</a>
+            <a href="#tests"><Icon name="flask" size={16} />فيتامين د</a>
+            <a href="#tests"><Icon name="activity" size={16} />السكر التراكمي</a>
           </div>
 
+          <div className="hero2-actions">
+            <Link className="btn primary" to="/book">
+              <Icon name="drop" size={16} />
+              طلب سحب عينة من المنزل
+            </Link>
+            <Link className="btn hero2-outline" to="/book">
+              <Icon name="mapPin" size={16} />
+              حجز موعد بالفرع
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="promise-bar">
-        <div className="site-wrap">
-          <ul className="hero-promises">
-            {PROMISES.map((item) => (
-              <li key={item.label}>
-                <Icon name={item.icon} size={20} />
-                <span>{item.label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" id="featured">
-        <div className="site-wrap">
-          <div className="section-head">
-            <h2>الفحوصات</h2>
-            <p>كل فحص باسمه الطبي ومدة نتيجته. اختر ما تحتاجه، وتُسحب العينة في زيارة واحدة.</p>
-          </div>
-          <ul className="test-cards">
-            {FEATURED.map((item) => (
-              <li key={item.code}>
-                <span className="test-card-icon"><Icon name={item.icon} size={20} /></span>
-                <strong>{item.name}</strong>
-                <em>{item.code}</em>
-                <span className="test-card-covers">{item.covers}</span>
-                <small>{english
-                  ? `Result in ${item.hours} hours · Price on request`
-                  : `النتيجة خلال ${item.hours} ساعة · السعر حسب الطلب`}</small>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section divided" id="tests">
-        <div className="site-wrap">
-          <div className="section-head">
-            <span className="section-eyebrow">دليل التحاليل</span>
-            <h2>التحاليل المتوفرة</h2>
-            <p>ابحث بالاسم أو بالرمز، وستجد مدة النتيجة لكل تحليل. للاستفسار عن أي تحليل غير مذكور اتصل بنا.</p>
-          </div>
-
-          <div className="tests-toolbar">
-            <div className="tests-search">
-              <Icon name="search" size={20} />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="ابحث عن تحليل.. مثال: صورة دم كاملة أو CBC"
-                aria-label="ابحث في دليل التحاليل"
-              />
+      {/* the three promises, sitting on the edge of the picture */}
+      <section className="trust-row">
+        <div className="site-wrap trust-grid">
+          {TRUST.map((item) => (
+            <div className="trust-card" key={item.title}>
+              <span className="trust-icon"><Icon name={item.icon} size={20} /></span>
+              <div>
+                <strong>{item.title}</strong>
+                <small>{item.text}</small>
+              </div>
             </div>
-            <span className="tests-count">{matches.length} تحليل</span>
+          ))}
+        </div>
+      </section>
+
+      {/* check-up packages */}
+      <section className="section clone-section" id="packages">
+        <div className="site-wrap">
+          <div className="clone-head">
+            <h2>باقات الفحص الشامل</h2>
+            <p>اطمن على صحتك وامنح اسرتك بدايات دوره متكاملة</p>
           </div>
 
-          <ul className="plain-rows">
+          <ul className="package-cards">
+            {PACKAGES.map((item) => (
+              <li key={item.slug}>
+                <span className="package-chip">{item.chip}</span>
+                <span className="package-icon"><Icon name={item.icon} size={20} /></span>
+                <strong>{item.title}</strong>
+                <small>{item.text}</small>
+                <Link className="package-add" to={`/packages/${item.slug}`}>أضف الباقة</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* the test guide */}
+      <section className="section clone-section" id="tests">
+        <div className="site-wrap">
+          <div className="clone-head">
+            <h2>دليل التحاليل والفحوصات</h2>
+            <p>أكثر من ١٢٠ تحليلاً معتمداً بدقة عالية</p>
+          </div>
+
+          <div className="guide-chips">
+            {GROUPS.map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={group === name ? 'guide-chip active' : 'guide-chip'}
+                onClick={() => setGroup(name)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+
+          <ul className="guide-cards">
             {matches.map((test) => (
               <li key={test.code}>
-                <Link className="plain-row-link-main" to={`/tests/${test.code}`}>
-                  <strong>{english ? (TEST_INFO_EN[test.code] ? TEST_INFO_EN[test.code].nameEn : test.name) : test.name}</strong>
-                  <span>{english ? test.code : test.group}</span>
+                <Link to={`/tests/${test.code}`}>
+                  <strong>
+                    {english && TEST_INFO_EN[test.code] ? TEST_INFO_EN[test.code].nameEn : test.name}
+                    <em dir="ltr">({english ? test.name : TEST_INFO_EN[test.code] ? TEST_INFO_EN[test.code].nameEn : test.code})</em>
+                  </strong>
+                  <small><Icon name="clock" size={16} />النتيجة خلال {test.hours} ساعة</small>
                 </Link>
-                <span className="plain-row-meta">{test.hours} ساعة · {test.code}</span>
               </li>
             ))}
           </ul>
-          {matches.length === 0 && <p className="tests-empty">لا يوجد تحليل بهذا الاسم. اتصل بنا على 19000 ونساعدك في اختيار التحليل المناسب.</p>}
-        </div>
-      </section>
 
-      <section className="section soft" id="about">
-        <div className="site-wrap narrow">
-          <span className="section-eyebrow">عن المعمل</span>
-          <h2>دقة في كل خطوة، من سحب العينة حتى التقرير</h2>
-          <p>يعمل المعمل على نظام واحد يربط كل عينة بطلبها ونتيجتها وتقريرها. يراجع أطباؤنا كل نتيجة ويوقّعونها قبل خروجها، وتصدر التقارير بالعربية والإنجليزية، وتُطبع أو تُرسل إلى طبيبك.</p>
-          <p>العينة تُسحب وتُحلَّل داخل المعمل نفسه، ولكل عينة رقم تسلسلي واحد من السحب حتى التقرير، مع مدى طبيعي لكل تحليل وتنبيه للقيم المرتفعة والمنخفضة. مواعيد العمل: السبت – الخميس 07:30 – 22:00، والجمعة 10:00 – 18:00.</p>
-        </div>
-      </section>
-
-      <section className="section" id="how">
-        <div className="site-wrap">
-          <div className="section-head">
-            <span className="section-eyebrow">كيف نعمل</span>
-            <h2>أربع خطوات من الحجز حتى النتيجة</h2>
+          <div className="clone-more">
+            <a className="btn clone-outline" href="#tests">عرض جميع التحاليل (+١٢٠ تحليل)</a>
           </div>
-          <ol className="plain-steps">
-            {STEPS.map((step) => (
-              <li key={step.title}>
-                <span className="step-mark"><Icon name={step.icon} size={20} /></span>
-                <div><strong>{step.title}</strong><span>{step.text}</span></div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
-
-      <section className="section" id="register">
-        <div className="site-wrap register-grid">
+      <footer className="site-footer" id="contact">
+        <span id="about" />
+        <div className="site-wrap footer-grid">
           <div>
-            <span className="section-eyebrow">حجز وتسجيل</span>
-            <h2>سجّل بياناتك واحنا نتصل بيك</h2>
-            <p>سيب اسمك ورقم موبايلك، وفريق الاستقبال هيتواصل معاك لتأكيد الميعاد أو ميعاد سحب العينة من البيت. التسجيل بياخد دقيقة، وبيوصلك رقم حجز تتابعه بيه.</p>
-            <p className="plain-note">ميعاد في نفس اليوم أو في أقرب وقت يناسبك، وسحب عينة من المنزل داخل مدينة نصر والمناطق المجاورة، ونتيجتك تصلك موقّعة من الطبيب المختص.</p>
+            <Lockup />
+            <p className="footer-lead">معمل تحاليل طبية في مدينة نصر، القاهرة. سحب عينات من المنزل ونتائج موقّعة تصلك أونلاين.</p>
           </div>
-
-          <div className="register-card">
-            {ticket ? (
-              <div className="register-done">
-                <span className="register-done-mark"><Icon name="check" size={22} /></span>
-                <h3>تم التسجيل</h3>
-                <p>وصلنا بياناتك، وهنكلمك على الرقم اللي كتبته لتأكيد الميعاد.</p>
-                <p className="register-ref">رقم الحجز: <strong dir="ltr">{ticket}</strong></p>
-                <p>بقى عندك حساب: ادخل بيه برقم الموبايل وكلمة المرور اللي اخترتها عشان تشوف مواعيدك ونتايجك.</p>
-                <Link className="btn primary block" to="/portal/login" style={{ marginBottom: 10 }}>دخول حسابي</Link>
-                <button className="btn" type="button" onClick={() => setTicket(null)}>تسجيل شخص تاني</button>
-              </div>
-            ) : (
-              <form onSubmit={register} noValidate>
-                <h3>بيانات التسجيل</h3>
-                <label className="field">
-                  <span>الاسم بالكامل *</span>
-                  <input
-                    value={form.name}
-                    onChange={(event) => setForm({ ...form, name: event.target.value })}
-                    placeholder="مثال: أحمد مصطفى"
-                  />
-                  {errors.name && <em className="field-error">{errors.name}</em>}
-                </label>
-                <label className="field">
-                  <span>رقم الموبايل *</span>
-                  <input
-                    value={form.phone}
-                    onChange={(event) => setForm({ ...form, phone: event.target.value })}
-                    placeholder="01xxxxxxxxx"
-                    dir="ltr"
-                    inputMode="tel"
-                  />
-                  {errors.phone && <em className="field-error">{errors.phone}</em>}
-                </label>
-                <label className="field">
-                  <span>النوع *</span>
-                  <select
-                    value={form.gender}
-                    onChange={(event) => setForm({ ...form, gender: event.target.value })}
-                  >
-                    <option value="">اختر</option>
-                    <option value="Male">ذكر</option>
-                    <option value="Female">أنثى</option>
-                  </select>
-                  {errors.gender && <em className="field-error">{errors.gender}</em>}
-                </label>
-                <label className="field">
-                  <span>تاريخ الميلاد *</span>
-                  <input
-                    type="date"
-                    value={form.dob}
-                    onChange={(event) => setForm({ ...form, dob: event.target.value })}
-                    dir="ltr"
-                  />
-                  {errors.dob && <em className="field-error">{errors.dob}</em>}
-                </label>
-                <label className="field">
-                  <span>البريد الإلكتروني (اختياري)</span>
-                  <input
-                    value={form.email}
-                    onChange={(event) => setForm({ ...form, email: event.target.value })}
-                    placeholder="name@example.com"
-                    dir="ltr"
-                  />
-                </label>
-                <label className="field">
-                  <span>التحليل أو الباقة المطلوبة</span>
-                  <select
-                    value={form.test}
-                    onChange={(event) => setForm({ ...form, test: event.target.value })}
-                  >
-                    <option value="">مش متأكد — استشارة</option>
-                    {PACKAGES.map((item) => <option key={item.title} value={item.title}>{item.title}</option>)}
-                    {TESTS.map((test) => <option key={test.code} value={test.name}>{test.name}</option>)}
-                  </select>
-                </label>
-                <label className="field">
-                  <span>كلمة المرور *</span>
-                  <input
-                    type="password"
-                    value={form.password}
-                    onChange={(event) => setForm({ ...form, password: event.target.value })}
-                    placeholder="8 حروف على الأقل"
-                    dir="ltr"
-                    autoComplete="new-password"
-                  />
-                  {errors.password && <em className="field-error">{errors.password}</em>}
-                </label>
-                <label className="field">
-                  <span>ملاحظات (اختياري)</span>
-                  <input
-                    value={form.note}
-                    onChange={(event) => setForm({ ...form, note: event.target.value })}
-                    placeholder="مثال: عايز سحب من البيت"
-                  />
-                </label>
-                <button className="btn primary block" type="submit" disabled={busy}>
-                  {busy ? '...' : 'تأكيد التسجيل'}
-                </button>
-                <small className="register-note">بياناتك بتستخدم لتأكيد الميعاد فقط.</small>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="section soft" id="contact">
-        <div className="site-wrap contact-grid">
           <div>
-            <span className="section-eyebrow">تواصل معنا</span>
-            <h2>18 شارع النصر، مدينة نصر</h2>
-            <p className="contact-lead">الدور الأرضي، بجوار البوابة الخلفية للمبنى. يوجد انتظار داخل المعمل.</p>
-            <div className="plain-contact">
-              <p><Icon name="clock" size={16} /><span>السبت – الخميس: 07:30 – 22:00 · الجمعة: 10:00 – 18:00</span></p>
-              <p><Icon name="phone" size={16} /><span dir="ltr">+20 2 2261 4400</span></p>
-              <p><Icon name="mail" size={16} /><span dir="ltr">reports@erza-lab.com</span></p>
-              <p><Icon name="mapPin" size={16} /><span>مدينة نصر، القاهرة، مصر</span></p>
-            </div>
+            <h4>روابط سريعة</h4>
+            <a href="#packages">باقات الفحص</a>
+            <a href="#tests">دليل التحاليل</a>
+            <Link to="/portal/login">نتائج التحاليل</Link>
+            {user ? <Link to="/">الدخول للنظام</Link> : <Link to="/login">دخول العاملين</Link>}
           </div>
-          <div className="contact-card">
-            <h3>دخول العاملين بالمعمل</h3>
-            <p>أطباء المعمل والفنيون وموظفو الاستقبال يدخلون إلى نظام إدارة المعمل من هنا.</p>
-            <Link className="btn primary block" to={user ? '/' : '/login'}>
-              {user ? 'الدخول للنظام' : 'تسجيل الدخول'}
-              <Icon name="arrowLeft" size={16} />
-            </Link>
-            <small>المرضى يستلمون النتائج من الاستقبال أو من الطبيب المعالج.</small>
+          <div>
+            <h4>تواصل معنا</h4>
+            <p><Icon name="mapPin" size={16} /><span>18 شارع النصر، مدينة نصر، القاهرة</span></p>
+            <p><Icon name="phone" size={16} /><span dir="ltr">+20 2 2261 4400</span></p>
+            <p><Icon name="clock" size={16} /><span>السبت – الخميس 07:30 – 22:00</span></p>
           </div>
         </div>
-      </section>
-
-      <footer className="site-footer">
-        <div className="site-wrap site-footer-inner">
+        <div className="site-wrap footer-base">
           <span>© 2026 إيرزا · معمل تحاليل طبية</span>
           <span>النتائج تخص العينة المفحوصة فقط.</span>
         </div>
