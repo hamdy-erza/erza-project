@@ -62,11 +62,14 @@ function Lockup() {
   const english = lang === 'en';
   return (
     <span className="lockup">
-      <span className="lockup-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 34" width="30" height="32" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 3.5h8M13.6 3.5v7.2l-5.1 12.1A2.4 2.4 0 0010.7 26h10.6a2.4 2.4 0 002.2-3.2L18.4 10.7V3.5" />
-          <path d="M10.2 17.4h11.6" />
-          <path d="M26.6 6.6c0 0 2.1 2.4 2.1 3.7a2.1 2.1 0 11-4.2 0c0-1.3 2.1-3.7 2.1-3.7z" />
+            <span className="lockup-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <path d="M9 34h22c0-2.6-2.2-4.4-5-4.4H14c-2.8 0-5 1.8-5 4.4z" fill="#0b2740" />
+          <path d="M22.6 8.6c4.4 2.4 6.4 8.6 3.4 14.2-1.7 3.2-4.6 5.2-7.7 5.6" stroke="#0b2740" strokeWidth="3.4" strokeLinecap="round" />
+          <path d="M12.5 20.5h11.5" stroke="#0b2740" strokeWidth="3" strokeLinecap="round" />
+          <path d="M23.8 5.2l6.6 4.4-5.4 8.2-6.6-4.4z" fill="#12a3a3" />
+          <path d="M27.2 3.2l3.6 2.4-2 3.1-3.6-2.4z" fill="#0b2740" />
+          <circle cx="16.4" cy="17.2" r="1.6" fill="#12a3a3" />
         </svg>
       </span>
       <span className="lockup-text">

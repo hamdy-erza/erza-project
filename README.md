@@ -5,14 +5,20 @@ course project. It follows a specimen from the physician's request to the signed
 payment, and covers the three roles that work in the laboratory: the reception desk, the bench
 technician and the pathologist.
 
-The application is a client-server system: a REST API written in Node.js with Express, a single
-page web client written in React, and a SQLite database.
+The application is a client-server system with two halves at the top of this repository:
+
+- `backend/` - the REST API: Node.js, Express, a SQLite database, the schema and the demonstration data.
+- `frontend/` - the web client: React and Vite, built into `frontend/dist` and served by the API.
+
+Run it with `npm install` (which builds the client) and then `npm start`; the site opens on
+http://localhost:3000.
 
 ## Contents
 
 | Folder | What is in it |
 | --- | --- |
-| `code/` | The application: `code/server` is the REST API, `code/client` is the React client |
+| `backend/` | The complete REST API: Node.js, Express, SQLite, the schema, the seed and every route |
+| `frontend/` | The complete React client: every page, component, stylesheet and font |
 | `SRS/` | Software Requirements Specification (docx and pdf) |
 | `Diagrams/` | UML diagrams (use case, class, object, sequence, activity, component) and the ERD, as PNG, SVG and a single PDF |
 | `Report/` | Project report (docx and pdf) |
@@ -22,7 +28,6 @@ page web client written in React, and a SQLite database.
 Requires Node.js 18 or newer.
 
 ```
-cd code
 npm install
 npm start
 ```

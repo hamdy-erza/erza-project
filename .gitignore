@@ -2,12 +2,12 @@
 node_modules/
 
 # build output (npm install builds the client)
-code/client/dist/
+frontend/dist/
 
 # local database and its WAL files
-code/data/*.db
-code/data/*.db-shm
-code/data/*.db-wal
+data/*.db
+data/*.db-shm
+data/*.db-wal
 
 # environment and editor files
 .env

@@ -16,6 +16,6 @@ module.exports = {
   // a random secret that lasts for that run only.
   sessionSecret: process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'),
   sessionHours: Number(process.env.SESSION_HOURS) || 12,
-  clientDist: path.join(rootDir, 'client', 'dist'),
+  clientDist: path.join(rootDir, 'frontend', 'dist'),
   rootDir
 };
