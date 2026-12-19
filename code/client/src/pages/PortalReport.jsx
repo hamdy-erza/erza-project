@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, dateTime } from '../api.js';
 import { TEST_INFO, arabicAnalyte, flagLabel, flagTone } from '../testInfo.js';
 import { LanguageToggle, useI18n } from '../i18n.jsx';
+import Icon from '../components/Icon.jsx';
 
 /* One released report, for the patient it belongs to. */
 export default function PortalReport() {
@@ -25,7 +26,7 @@ export default function PortalReport() {
     <div className="owner-shell owner-wide" dir="rtl" lang="ar">
       <header className="owner-head">
         <div>
-          <span className="owner-eyebrow">نتيجة تحليل</span>
+          <span className="owner-eyebrow"><Icon name="flask" size={16} />نتيجة تحليل</span>
           <h1>{data ? data.order.order_no : '…'}</h1>
           <p className="owner-lead">
             {data ? `${data.order.patient_name} · ${dateTime(data.order.created_at)} · راجعها ${data.order.verified_by || 'الطبيب المختص'}` : ''}

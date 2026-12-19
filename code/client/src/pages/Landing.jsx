@@ -213,8 +213,7 @@ export default function Landing() {
       <section className="section" id="featured">
         <div className="site-wrap">
           <div className="section-head">
-            <span className="section-eyebrow">الفحوصات</span>
-            <h2>الفحوصات الأكثر طلباً</h2>
+            <h2>الفحوصات</h2>
             <p>كل فحص باسمه الطبي ومدة نتيجته. اختر ما تحتاجه، وتُسحب العينة في زيارة واحدة.</p>
           </div>
           <ul className="test-cards">

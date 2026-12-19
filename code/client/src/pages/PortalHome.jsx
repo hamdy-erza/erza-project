@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, clearToken, dateTime } from '../api.js';
 import BrandMark from '../components/BrandMark.jsx';
+import Icon from '../components/Icon.jsx';
 import { TEST_INFO } from '../testInfo.js';
 import { LanguageToggle } from '../i18n.jsx';
 
@@ -44,7 +45,7 @@ export default function PortalHome() {
           </div>
         </div>
         <div>
-          <span className="owner-eyebrow">صفحتك</span>
+          <span className="owner-eyebrow"><Icon name="user" size={16} />صفحتك</span>
           <h1><span lang="ar" dir="rtl">{data ? data.patient.name : '…'}</span></h1>
           <p className="owner-lead">
             {data ? `رقم الملف ${data.patient.mrn} · ${data.patient.phone || ''}` : ''}
@@ -60,6 +61,7 @@ export default function PortalHome() {
 
       {data && data.orders.length === 0 && data.bookings.length === 0 && (
         <div className="owner-table-wrap portal-empty">
+          <span className="portal-empty-icon"><Icon name="file" size={24} /></span>
           <strong>لسه مفيش حجوزات أو نتايج على حسابك</strong>
           <p className="owner-lead">
             أول ما تحجز موعد من الموقع، هتلاقي حجزك هنا. ولما التحليل يتنفذ ويتراجع من الطبيب،
@@ -71,7 +73,7 @@ export default function PortalHome() {
 
       {data && !(data.orders.length === 0 && data.bookings.length === 0) && (
         <>
-          <h2 className="section-title">نتايجك</h2>
+          <h2 className="section-title"><Icon name="file" size={16} />نتايجك</h2>
           {data.orders.length === 0 && (
             <p className="owner-lead">مفيش نتايج لسه. أول ما التحليل يتنفذ ويتراجع، هتلاقيه هنا.</p>
           )}
@@ -110,7 +112,7 @@ export default function PortalHome() {
             </div>
           )}
 
-          <h2 className="section-title">مواعيدك</h2>
+          <h2 className="section-title"><Icon name="clock" size={16} />مواعيدك</h2>
           {data.bookings.length === 0 && <p className="owner-lead">مفيش مواعيد مسجلة.</p>}
           {data.bookings.length > 0 && (
             <div className="owner-table-wrap">

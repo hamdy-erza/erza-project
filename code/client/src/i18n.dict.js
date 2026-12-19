@@ -15,8 +15,6 @@ export const AR_TO_EN = {
     'Test guide',
   'الفحوصات':
     'Tests',
-  'الفحوصات الأكثر طلباً':
-    'Most requested tests',
   'كل فحص باسمه الطبي ومدة نتيجته. اختر ما تحتاجه، وتُسحب العينة في زيارة واحدة.':
     'Every test under its medical name, with how long its result takes. Choose what you need and the sample is taken in one visit.',
   'وظائف الغدة الدرقية':
@@ -228,8 +226,6 @@ export const AR_TO_EN = {
     'Laboratory staff sign-in',
   'شارع النصر، مدينة نصر':
     'El Nasr Street, Nasr City',
-  'الباقات الأكثر طلباً':
-    'Most requested panels',
   'نتائج موقّعة أونلاين':
     'Signed results online',
   'احجز موعد من الموقع':
