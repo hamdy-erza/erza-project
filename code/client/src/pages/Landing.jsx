@@ -30,6 +30,14 @@ const FEATURES = [
   { icon: 'mapPin', title: 'سحب عينات من المنزل', text: 'مندوب مختص يزورك في موعدك' }
 ];
 
+// The four things a patient actually wants to know, in one quiet line.
+const PROMISES = [
+  { icon: 'file', label: 'نتائج موقّعة من الطبيب' },
+  { icon: 'mapPin', label: 'سحب عينات من المنزل' },
+  { icon: 'clipboard', label: 'باقات فحص شاملة' },
+  { icon: 'activity', label: 'تتبع العينة خطوة بخطوة' }
+];
+
 const PACKAGES = [
   {
     title: 'الباقة الشاملة',
@@ -175,6 +183,20 @@ export default function Landing() {
             <a className="btn primary large" href="#register">احجز موعد الآن</a>
             <a className="btn hero-outline large" href="#register">اطلب سحب عينة من المنزل</a>
           </div>
+
+        </div>
+      </section>
+
+      <section className="promise-bar">
+        <div className="site-wrap">
+          <ul className="hero-promises">
+            {PROMISES.map((item) => (
+              <li key={item.label}>
+                <Icon name={item.icon} size={20} />
+                <span>{item.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -253,7 +275,10 @@ export default function Landing() {
           </div>
           <ol className="plain-steps">
             {STEPS.map((step) => (
-              <li key={step.title}><strong>{step.title}</strong><span>{step.text}</span></li>
+              <li key={step.title}>
+                <span className="step-mark"><Icon name={step.icon} size={20} /></span>
+                <div><strong>{step.title}</strong><span>{step.text}</span></div>
+              </li>
             ))}
           </ol>
         </div>
@@ -382,10 +407,10 @@ export default function Landing() {
             <h2>18 شارع النصر، مدينة نصر</h2>
             <p className="contact-lead">الدور الأرضي، بجوار البوابة الخلفية للمبنى. يوجد انتظار داخل المعمل.</p>
             <div className="plain-contact">
-              <p>السبت – الخميس: 07:30 – 22:00 · الجمعة: 10:00 – 18:00</p>
-              <p dir="ltr">+20 2 2261 4400</p>
-              <p dir="ltr">reports@erza-lab.com</p>
-              <p>مدينة نصر، القاهرة، مصر</p>
+              <p><Icon name="clock" size={16} /><span>السبت – الخميس: 07:30 – 22:00 · الجمعة: 10:00 – 18:00</span></p>
+              <p><Icon name="phone" size={16} /><span dir="ltr">+20 2 2261 4400</span></p>
+              <p><Icon name="mail" size={16} /><span dir="ltr">reports@erza-lab.com</span></p>
+              <p><Icon name="mapPin" size={16} /><span>مدينة نصر، القاهرة، مصر</span></p>
             </div>
           </div>
           <div className="contact-card">

@@ -1,5 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { AR_TO_EN, EN_TO_AR } from './i18n.dict.js';
+import { AR_TO_EN, EN_TO_AR as EN_TO_AR_HAND } from './i18n.dict.js';
+import { EN_TO_AR_EXTRA } from './i18n.dict.auto.js';
+import { STAFF_AR } from './i18n.staff.js';
+
+/* Hand-written pairs win; the generated ones fill in the rest so that English
+   screens (the staff area) translate to Arabic as well as the other way. */
+const EN_TO_AR = { ...EN_TO_AR_EXTRA, ...STAFF_AR, ...EN_TO_AR_HAND };
 
 /* ------------------------------------------------------------------
    Interface language.

@@ -4,6 +4,17 @@ const express = require('express');
 const config = require('./config');
 
 const app = express();
+
+// This deployment is a private demonstration, not a public listing: every
+// response tells search engines to keep out, and robots.txt repeats it.
+app.use((req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  next();
+});
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+});
+
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: false }));
 

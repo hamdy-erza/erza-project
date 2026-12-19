@@ -1100,3 +1100,66 @@ p { margin: 0; }
   .sheet { box-shadow: none; border-radius: 0; width: 100%; padding: 0; }
   @page { margin: 16mm; }
 }
+
+/* ------------------------------------------------------------------
+   Quiet icons on the public page.
+   One family, one weight, one size scale; colour inherited from the text
+   or set to the brand colour, never a coloured tile or a big badge.
+------------------------------------------------------------------- */
+.hero-promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-promises li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft, #34495a);
+}
+.hero-promises svg { flex: 0 0 auto; color: var(--brand); }
+
+.plain-steps { list-style: none; padding-inline-start: 0; gap: 18px; }
+.plain-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.plain-steps li strong { display: block; color: var(--ink, #101a24); margin: 0 0 2px; }
+.plain-steps .step-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line, #e4ecf1);
+  border-radius: 10px;
+  color: var(--brand);
+  flex: 0 0 auto;
+  background: var(--surface, #fff);
+}
+
+.plain-contact p { display: flex; align-items: center; gap: 9px; }
+.plain-contact svg { flex: 0 0 auto; color: var(--brand); }
+
+.site-footer .footer-demo {
+  color: var(--site-muted, #6b8090);
+  opacity: .85;
+}
+
+@media (max-width: 720px) {
+  .hero-promises { gap: 8px 18px; margin-top: 24px; }
+  .hero-promises li { font-size: 14px; }
+}
+
+/* A single quiet band under the hero: the four promises, on white. */
+.promise-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--line, #e4ecf1);
+  padding: 18px 0;
+}
+.promise-bar .hero-promises { margin: 0; justify-content: space-between; }
+@media (max-width: 720px) {
+  .promise-bar .hero-promises { justify-content: flex-start; gap: 12px 20px; }
+}

@@ -11,6 +11,8 @@
 ------------------------------------------------------------------- */
 
 export const AR_TO_EN = {
+  'نسخة تجريبية لمشروع جامعي':
+    'Student project demo',
   // public website
   'يعمل المعمل على نظام واحد يربط كل عينة بطلبها ونتيجتها وتقريرها. يراجع أطباؤنا كل نتيجة ويوقّعونها قبل خروجها، وتصدر التقارير بالعربية والإنجليزية، وتُطبع أو تُرسل إلى طبيبك':
     'One system links every sample to its request, its result and its report. Our doctors review and sign each result before it leaves, reports are issued in Arabic and English, and they are printed or sent to your doctor.',
