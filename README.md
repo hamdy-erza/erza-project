@@ -1,0 +1,62 @@
+# ERZA - Medical Laboratory Management System
+
+A laboratory information system for a clinical laboratory, written for a Software Engineering
+course project. It follows a specimen from the physician's request to the signed report and the
+payment, and covers the three roles that work in the laboratory: the reception desk, the bench
+technician and the pathologist.
+
+The application is a client-server system: a REST API written in Node.js with Express, a single
+page web client written in React, and a SQLite database.
+
+## Contents
+
+| Folder | What is in it |
+| --- | --- |
+| `code/` | The application: `code/server` is the REST API, `code/client` is the React client |
+| `SRS/` | Software Requirements Specification (docx and pdf) |
+| `Diagrams/` | UML diagrams (use case, class, object, sequence, activity, component) and the ERD, as PNG, SVG and a single PDF |
+| `Report/` | Project report (docx and pdf) |
+
+## Running the application
+
+Requires Node.js 18 or newer.
+
+```
+cd code
+npm install
+npm start
+```
+
+`npm install` also builds the React client. `npm start` serves both the API and the client on
+`http://localhost:3000`. On the first start the server creates the SQLite database, applies the
+schema and loads the demonstration data, so there is nothing to configure.
+
+### Demonstration accounts
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Reception | `reception` | `reception123` |
+| Laboratory technician | `lab` | `lab123` |
+| Pathologist (doctor) | `doctor` | `doctor123` |
+| Laboratory owner | `owner` | `owner2026` |
+
+The owner account signs in at `/owner` and lists every account created on the site - the patients
+who registered from the public page and the laboratory staff - newest first.
+
+### Configuration
+
+All settings have working defaults. They can be overridden with environment variables:
+`PORT`, `DATA_DIR` (where the database file lives), `SESSION_SECRET` and `SESSION_HOURS`.
+
+## The public website
+
+The client also contains the public website of the laboratory, in Arabic and right to left. It is a
+separate layer from the system behind the sign-in: it shows the test catalogue and the packages
+without prices, and it takes visit registrations. A registration creates the patient file that the
+reception desk works from.
+
+## Documentation
+
+- `SRS/SRS_ERZA.pdf` - the requirements: actors, functional and non-functional requirements, data model, business rules.
+- `Report/ERZA_Project_Report.pdf` - analysis, design, implementation and testing.
+- `Diagrams/UML_Diagrams_ERZA.pdf` - the six UML diagrams, one per page.
