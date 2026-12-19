@@ -93,34 +93,98 @@ const TESTS = [
   { code: 'CULT', name: 'مزرعة بول وحساسية', group: 'وظائف الأعضاء', hours: 72 }
 ];
 
-/* The brand reads as one name in two scripts: the heavy name in the
-   language of the page, with the small Latin line under it either way. */
+/* The brand: a flask holding a DNA helix, then the name in the language of
+   the page, the small Latin line and the tagline under it. The mark always
+   sits on the outer left edge of the lockup, in both directions. */
 function Lockup() {
   const { lang } = useI18n();
   const english = lang === 'en';
   return (
     <span className="lockup">
-            <span className="lockup-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
-          {/* the base and the arm of the microscope */}
-          <path d="M9 34h22c0-2.6-2.2-4.4-5-4.4H14c-2.8 0-5 1.8-5 4.4z" fill="#0b2740" />
-          <path d="M22.6 8.6c4.4 2.4 6.4 8.6 3.4 14.2-1.7 3.2-4.6 5.2-7.7 5.6" stroke="#0b2740" strokeWidth="3.4" strokeLinecap="round" />
-          {/* the stage */}
-          <path d="M12.5 20.5h11.5" stroke="#0b2740" strokeWidth="3" strokeLinecap="round" />
-          {/* the tube, in teal, tilted the way a binocular head sits */}
-          <path d="M23.8 5.2l6.6 4.4-5.4 8.2-6.6-4.4z" fill="#12a3a3" />
-          <path d="M27.2 3.2l3.6 2.4-2 3.1-3.6-2.4z" fill="#0b2740" />
-          {/* a drop of sample on the stage */}
-          <circle cx="16.4" cy="17.2" r="1.6" fill="#12a3a3" />
+      <span className="lockup-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" width="44" height="44" fill="none">
+          {/* the flask */}
+          <path d="M15.4 6.5h13.2" stroke="#0d2b52" strokeWidth="3.4" strokeLinecap="round" />
+          <path
+            d="M17.6 6.5v9.9L9.4 30.2c-1.1 1.9.3 4.3 2.5 4.3h20.2c2.2 0 3.6-2.4 2.5-4.3l-8.2-13.8V6.5"
+            stroke="#0d2b52"
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          {/* the helix inside the flask */}
+          <path d="M17 19.5c3.6 2.2 6.4 2.2 10 0M17 24.5c3.6 2.2 6.4 2.2 10 0M17 29.5c3.6 2.2 6.4 2.2 10 0" stroke="#0f9aa8" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M22 15.5v19" stroke="#0f9aa8" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
       </span>
       <span className="lockup-text">
-        <strong>{english ? 'ERZA' : 'إيرزا'}</strong>
-        <small>{english ? 'LABORATORY' : 'Eirza Lab'}</small>
+        <strong>{english ? 'Erza Lab' : 'إيرزا لاب'}</strong>
+        <small>{english ? 'Medical laboratory' : 'Erza Lab'}</small>
+        <em>{english ? 'Accuracy .. Trust .. Better health' : 'دقة.. ثقة.. صحة أفضل'}</em>
       </span>
     </span>
   );
 }
+
+/* The navigation of the poster, right to left. */
+const NAV = [
+  { href: '#home', label: 'الرئيسية', active: true },
+  { href: '#services', label: 'خدماتنا' },
+  { href: '#packages', label: 'باقات الفحص' },
+  { href: '#tests', label: 'دليل التحاليل' },
+  { href: '#about', label: 'عن المعمل' },
+  { href: '#contact', label: 'تواصل معنا' }
+];
+
+/* The white band that sits over the bottom of the hero. */
+const FEATURES = [
+  { icon: 'headset', title: 'خدمة عملاء متميزة' },
+  { icon: 'target', title: 'دقة عالية في التحليل' },
+  { icon: 'users', title: 'فريق طبي متخصص' },
+  { icon: 'bolt', title: 'سرعة في النتائج' },
+  { icon: 'shield', title: 'جودة مضمونة' }
+];
+
+/* خدماتنا: the five doors into the laboratory. */
+const SERVICES = [
+  {
+    icon: 'clipboard',
+    title: 'دليل التحاليل',
+    text: 'كل التحاليل في مكان واحد',
+    href: '#tests'
+  },
+  {
+    icon: 'beaker',
+    title: 'باقات الفحص',
+    text: 'باقات متنوعة تناسب احتياجاتك',
+    href: '#packages'
+  },
+  {
+    icon: 'drop',
+    title: 'تحاليل الهرمونات',
+    text: 'لصحة أفضل وحياة أعمق',
+    href: '#tests'
+  },
+  {
+    icon: 'activity',
+    title: 'خدمات خاصة',
+    text: 'تحاليل متخصصة ودقيقة',
+    href: '#tests'
+  },
+  {
+    icon: 'microscope',
+    title: 'التحاليل الروتينية',
+    text: 'فحوصات شاملة وموثوقة',
+    href: '#tests'
+  }
+];
+
+/* The navy band above the footer. */
+const FOOT_STRIP = [
+  { icon: 'shield', title: 'ثقة تدوم' },
+  { icon: 'lock', title: 'خصوصية تامة' },
+  { icon: 'clock', title: 'نتائج سريعة' },
+  { icon: 'mapPin', title: 'موقعنا المميز' }
+];
 
 export default function Landing() {
   const { lang } = useI18n();
@@ -144,111 +208,108 @@ export default function Landing() {
   };
 
   return (
-    <div className="site site-clone" dir="rtl" lang="ar">
-      {/* thin contact bar */}
-      <div className="topbar">
-        <div className="site-wrap topbar-inner">
-          <div className="topbar-side">
-            <a href="tel:+20222614400"><Icon name="phone" size={16} /><span>الخط الساخن <span dir="ltr">19999</span></span></a>
-            <LanguageToggle />
-            <span className="topbar-divider" />
-            <Link className="topbar-portal" to="/portal/login">
-              <Icon name="user" size={16} />
-              بوابة المريض
-              <span className="topbar-login">تسجيل الدخول</span>
+    <div className="site site-clone pl" dir="rtl" lang="ar">
+      <header className="pl-head" id="home">
+        <div className="pl-wrap pl-head-inner">
+          <div className="pl-head-actions">
+            <Link className="pl-btn pl-btn-navy" to="/book">
+              <Icon name="calendar" size={17} />
+              احجز موعد
             </Link>
-          </div>
-        </div>
-      </div>
-
-      <header className="site-nav" id="home">
-        <div className="site-wrap site-nav-inner">
-          <div className="site-actions">
-            <Link className="pill-solid" to="/book">
-              <Icon name="drop" size={16} />
-              طلب سحب عينة من المنزل
-            </Link>
-            <Link className="pill-outline" to="/portal/login">
-              <Icon name="file" size={16} />
-              نتائج التحاليل
+            <Link className="pl-btn pl-btn-dark" to="/portal/login">
+              <Icon name="file" size={17} />
+              نتائج الفحوصات
             </Link>
           </div>
 
-          <nav className="site-links">
-            {LINKS.map((link) => (
-              <a key={link.label} href={link.href} className={link.active ? 'active' : ''}>{link.label}</a>
+          <nav className="pl-nav">
+            {NAV.map((link) => (
+              <a key={link.label} href={link.href} className={link.active ? 'active' : ''}>
+                {link.label}
+              </a>
             ))}
           </nav>
 
-          <Link to="/" className="site-brand"><Lockup /></Link>
+          <Link to="/" className="pl-brand" aria-label="إيرزا لاب">
+            <Lockup />
+          </Link>
         </div>
       </header>
 
-      {/* hero: the picture on one side, the message on the other */}
-      <section className="hero2">
-        <div className="hero2-photo" role="img" aria-label="فني يحلل عينة في المعمل" />
-        <div className="hero2-copy">
-          <h1>
-            دقة نتائجك أولويتنا.
-            <span>رعاية مخبرية بمعايير عالمية</span>
-          </h1>
-          <p>أحدث الأجهزة لضمان صحتك، نتائج دقيقة معتمدة وسرعة</p>
+      <section className="pl-hero">
+        <div className="pl-hero-art" aria-hidden="true" />
+        <div className="pl-wrap pl-hero-inner">
+          <div className="pl-hero-photo" role="img" aria-label="فني تحاليل يعمل على الميكروسكوب" />
+          <div className="pl-hero-copy">
+            <h1>إيرزا لاب</h1>
+            <h2>معمل التحاليل الطبية المتكامل</h2>
+            <p className="pl-hero-rule">
+              <span className="pl-hero-line" />
+              دقة في التحليل.. ثقة في النتيجة
+              <span className="pl-hero-line" />
+            </p>
+            <Link className="pl-cta" to="/book">
+              اعرف المزيد
+              <Icon name="arrowLeft" size={17} />
+            </Link>
+          </div>
+        </div>
 
-          <form className="hero2-search" onSubmit={search}>
+        <div className="pl-wrap">
+          <ul className="pl-features">
+            {FEATURES.map((item) => (
+              <li key={item.title}>
+                <span className="pl-feature-icon"><Icon name={item.icon} size={26} /></span>
+                <strong>{item.title}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="pl-services" id="services">
+        <div className="pl-wrap">
+          <h2 className="pl-title"><span />خدماتنا<span /></h2>
+          <ul className="pl-service-cards">
+            {SERVICES.map((item) => (
+              <li key={item.title}>
+                <span className="pl-service-icon"><Icon name={item.icon} size={40} /></span>
+                <strong>{item.title}</strong>
+                <small>{item.text}</small>
+                <a className="pl-service-go" href={item.href} aria-label={item.title}>
+                  <Icon name="arrowLeft" size={15} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="pl-search" id="search">
+        <div className="pl-wrap pl-search-inner">
+          <div className="pl-search-copy">
+            <h2>ابحث عن تحليلك</h2>
+            <p>اكتب اسم التحليل أو رمزه، أو اختر من دليل التحاليل بالأسفل.</p>
+          </div>
+          <form className="pl-search-form" onSubmit={search}>
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="ابحث عن تحليل، باقة أو خدمة طبية..."
               aria-label="ابحث عن تحليل، باقة أو خدمة طبية"
             />
-            <button type="submit" aria-label="ابحث الآن">
+            <button type="submit">
               <Icon name="search" size={18} />
               <span>ابحث الآن</span>
             </button>
           </form>
-
-          <div className="hero2-chips">
-            <a href="#tests"><Icon name="drop" size={16} />صورة دم كاملة CBC</a>
-            <a href="#packages"><Icon name="clipboard" size={16} />باقة الفحص الشامل</a>
-            <a href="#tests"><Icon name="flask" size={16} />فيتامين د</a>
-            <a href="#tests"><Icon name="activity" size={16} />السكر التراكمي</a>
-          </div>
-
-          <div className="hero2-actions">
-            <Link className="btn primary" to="/book">
-              <Icon name="drop" size={16} />
-              طلب سحب عينة من المنزل
-            </Link>
-            <Link className="btn hero2-outline" to="/book">
-              <Icon name="mapPin" size={16} />
-              حجز موعد بالفرع
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* the three promises, sitting on the edge of the picture */}
-      <section className="trust-row">
-        <div className="site-wrap trust-grid">
-          {TRUST.map((item) => (
-            <div className="trust-card" key={item.title}>
-              <span className="trust-icon"><Icon name={item.icon} size={20} /></span>
-              <div>
-                <strong>{item.title}</strong>
-                <small>{item.text}</small>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* check-up packages */}
-      <section className="section clone-section" id="packages">
-        <div className="site-wrap">
-          <div className="clone-head">
-            <h2>باقات الفحص الشامل</h2>
-            <p>اطمن على صحتك وامنح اسرتك بدايات دوره متكاملة</p>
-          </div>
+      <section className="pl-section" id="packages">
+        <div className="pl-wrap">
+          <h2 className="pl-title"><span />باقات الفحص<span /></h2>
+          <p className="pl-sub">باقات مختارة تجمع التحاليل التي يطلبها الطبيب في فحص واحد.</p>
 
           <ul className="package-cards">
             {PACKAGES.map((item) => (
@@ -257,20 +318,17 @@ export default function Landing() {
                 <span className="package-icon"><Icon name={item.icon} size={20} /></span>
                 <strong>{item.title}</strong>
                 <small>{item.text}</small>
-                <Link className="package-add" to={`/packages/${item.slug}`}>أضف الباقة</Link>
+                <Link className="package-add" to={`/packages/${item.slug}`}>تفاصيل الباقة</Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* the test guide */}
-      <section className="section clone-section" id="tests">
-        <div className="site-wrap">
-          <div className="clone-head">
-            <h2>دليل التحاليل والفحوصات</h2>
-            <p>أكثر من ١٢٠ تحليلاً معتمداً بدقة عالية</p>
-          </div>
+      <section className="pl-section" id="tests">
+        <div className="pl-wrap">
+          <h2 className="pl-title"><span />دليل التحاليل والفحوصات<span /></h2>
+          <p className="pl-sub">أكثر من ١٢٠ تحليلاً معتمداً بدقة عالية</p>
 
           <div className="guide-chips">
             {GROUPS.map((name) => (
@@ -299,15 +357,29 @@ export default function Landing() {
             ))}
           </ul>
 
-          <div className="clone-more">
-            <a className="btn clone-outline" href="#tests">عرض جميع التحاليل (+١٢٠ تحليل)</a>
+          <div className="pl-more">
+            <a className="pl-cta pl-cta-ghost" href="#tests">عرض جميع التحاليل (+١٢٠ تحليل)</a>
           </div>
         </div>
       </section>
 
-      <footer className="site-footer" id="contact">
+      <section className="pl-strip">
+        <div className="pl-wrap pl-strip-inner">
+          <strong className="pl-strip-lead">إيرزا لاب .. لاختيارك الأول لصحة أفضل</strong>
+          <ul>
+            {FOOT_STRIP.map((item) => (
+              <li key={item.title}>
+                <Icon name={item.icon} size={24} />
+                <span>{item.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <footer className="site-footer pl-footer" id="contact">
         <span id="about" />
-        <div className="site-wrap footer-grid">
+        <div className="pl-wrap footer-grid">
           <div>
             <Lockup />
             <p className="footer-lead">معمل تحاليل طبية في مدينة نصر، القاهرة. سحب عينات من المنزل ونتائج موقّعة تصلك أونلاين.</p>
@@ -326,8 +398,8 @@ export default function Landing() {
             <p><Icon name="clock" size={16} /><span>السبت – الخميس 07:30 – 22:00</span></p>
           </div>
         </div>
-        <div className="site-wrap footer-base">
-          <span>© 2026 إيرزا · معمل تحاليل طبية</span>
+        <div className="pl-wrap footer-base">
+          <span>© 2026 إيرزا لاب · معمل تحاليل طبية</span>
           <span>النتائج تخص العينة المفحوصة فقط.</span>
         </div>
       </footer>
