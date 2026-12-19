@@ -11,8 +11,10 @@ module.exports = {
   // to <repo>/data so the database survives restarts.
   dataDir: process.env.DATA_DIR || path.join(rootDir, 'data'),
   dbFile: process.env.DB_FILE || null,
-  // Secret used to sign session tokens. Set SESSION_SECRET in production.
-  sessionSecret: process.env.SESSION_SECRET || 'erza-demo-session-secret',
+  // Secret used to sign session tokens. It is never stored in the repository:
+  // production reads SESSION_SECRET from the environment, and a local run gets
+  // a random secret that lasts for that run only.
+  sessionSecret: process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'),
   sessionHours: Number(process.env.SESSION_HOURS) || 12,
   clientDist: path.join(rootDir, 'client', 'dist'),
   rootDir

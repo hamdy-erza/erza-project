@@ -198,6 +198,8 @@ export const AR_TO_EN = {
     'Signed results online',
   'احجز موعد من الموقع':
     'Book an appointment on the site',
+  'دقة نتائجك أولويتنا..':
+    'Accurate results are our priority.',
   'دقة نتائجك أولويتنا':
     'Accurate results are our priority',
   'سحب عينات من المنزل':

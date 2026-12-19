@@ -1049,3 +1049,11 @@ p { margin: 0; }
 .plain-steps li strong { color: inherit; margin-inline-end: 6px; }
 .plain-note { color: var(--muted, #5b6b7a); margin-top: 12px; }
 .plain-contact p { margin: 6px 0; }
+
+/* Arabic letters carry ascenders and dots above the line: give headings in the
+   portal and owner shells room so a name is never clipped. */
+.owner-shell h1, .owner-head h1, .owner-card h1 {
+  line-height: 1.9;
+  overflow: visible;
+  padding-block: 6px;
+}
