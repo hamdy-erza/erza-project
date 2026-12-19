@@ -1053,7 +1053,10 @@ p { margin: 0; }
 /* Arabic letters carry ascenders and dots above the line: give headings in the
    portal and owner shells room so a name is never clipped. */
 .owner-shell h1, .owner-head h1, .owner-card h1 {
-  line-height: 1.9;
+  /* The Arabic webfont cuts the dots and hamza above a large heading, so the
+     headings in these shells use the system stack, which draws them whole. */
+  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  line-height: 1.55;
   overflow: visible;
-  padding-block: 6px;
+  padding-block: 4px;
 }
