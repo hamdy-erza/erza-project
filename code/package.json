@@ -1,0 +1,22 @@
+{
+  "name": "erza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ERZA - Medical Laboratory Management System (REST API + React client)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "postinstall": "npm --prefix client install --no-audit --no-fund && npm --prefix client run build",
+    "build": "npm --prefix client install --no-audit --no-fund && npm --prefix client run build",
+    "seed": "node server/src/seed.js --force",
+    "dev:server": "node server/server.js",
+    "dev:client": "npm --prefix client run dev"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.21.2"
+  }
+}

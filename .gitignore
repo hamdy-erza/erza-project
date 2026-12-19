@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build output (npm install builds the client)
+code/client/dist/
+
+# local database and its WAL files
+code/data/*.db
+code/data/*.db-shm
+code/data/*.db-wal
+
+# environment and editor files
+.env
+.DS_Store
+.vscode/
