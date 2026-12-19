@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../auth.jsx';
 import Icon from '../components/Icon.jsx';
-import { LanguageToggle, useI18n } from '../i18n.jsx';
+import { PublicFooter, PublicHeader } from '../components/PublicShell.jsx';
+import PosterBand from '../components/PosterBand.jsx';
+import { useI18n } from '../i18n.jsx';
 import { TEST_INFO_EN } from '../testInfo.js';
 import '../fonts.css';
 
@@ -35,7 +36,7 @@ const TRUST = [
 
 /* Check-up packages. Each one carries the group it belongs to and the tests
    it contains; the visitor opens it to see the detail before booking. */
-const PACKAGES = [
+export const PACKAGES = [
   {
     slug: 'shamela',
     chip: 'فحص شامل',
@@ -71,10 +72,10 @@ const PACKAGES = [
 ];
 
 /* The groups the test guide is filtered by. */
-const GROUPS = ['الكل', 'الكيمياء', 'الهرمونات', 'الفيتامينات', 'وظائف الأعضاء', 'أمراض الدم'];
+export const GROUPS = ['الكل', 'الكيمياء', 'الهرمونات', 'الفيتامينات', 'وظائف الأعضاء', 'أمراض الدم'];
 
 // Every test offered by the laboratory, named the way the laboratory names it.
-const TESTS = [
+export const TESTS = [
   { code: 'CBC', name: 'صورة دم كاملة', group: 'أمراض الدم', hours: 4 },
   { code: 'ESR', name: 'سرعة الترسيب', group: 'أمراض الدم', hours: 4 },
   { code: 'FBS', name: 'سكر صائم', group: 'الكيمياء', hours: 3 },
@@ -91,48 +92,6 @@ const TESTS = [
   { code: 'URINE', name: 'تحليل بول', group: 'وظائف الأعضاء', hours: 4 },
   { code: 'STOOL', name: 'تحليل براز', group: 'وظائف الأعضاء', hours: 6 },
   { code: 'CULT', name: 'مزرعة بول وحساسية', group: 'وظائف الأعضاء', hours: 72 }
-];
-
-/* The brand: a flask holding a DNA helix, then the name in the language of
-   the page, the small Latin line and the tagline under it. The mark always
-   sits on the outer left edge of the lockup, in both directions. */
-function Lockup() {
-  const { lang } = useI18n();
-  const english = lang === 'en';
-  return (
-    <span className="lockup">
-      <span className="lockup-mark" aria-hidden="true">
-        <svg viewBox="0 0 44 44" width="44" height="44" fill="none">
-          {/* the flask */}
-          <path d="M15.4 6.5h13.2" stroke="#0d2b52" strokeWidth="3.4" strokeLinecap="round" />
-          <path
-            d="M17.6 6.5v9.9L9.4 30.2c-1.1 1.9.3 4.3 2.5 4.3h20.2c2.2 0 3.6-2.4 2.5-4.3l-8.2-13.8V6.5"
-            stroke="#0d2b52"
-            strokeWidth="3.2"
-            strokeLinejoin="round"
-          />
-          {/* the helix inside the flask */}
-          <path d="M17 19.5c3.6 2.2 6.4 2.2 10 0M17 24.5c3.6 2.2 6.4 2.2 10 0M17 29.5c3.6 2.2 6.4 2.2 10 0" stroke="#0f9aa8" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M22 15.5v19" stroke="#0f9aa8" strokeWidth="2.2" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className="lockup-text">
-        <strong>{english ? 'Erza Lab' : 'إيرزا لاب'}</strong>
-        <small>{english ? 'Medical laboratory' : 'Erza Lab'}</small>
-        <em>{english ? 'Accuracy .. Trust .. Better health' : 'دقة.. ثقة.. صحة أفضل'}</em>
-      </span>
-    </span>
-  );
-}
-
-/* The navigation of the poster, right to left. */
-const NAV = [
-  { href: '#home', label: 'الرئيسية', active: true },
-  { href: '#services', label: 'خدماتنا' },
-  { href: '#packages', label: 'باقات الفحص' },
-  { href: '#tests', label: 'دليل التحاليل' },
-  { href: '#about', label: 'عن المعمل' },
-  { href: '#contact', label: 'تواصل معنا' }
 ];
 
 /* The white band that sits over the bottom of the hero. */
@@ -155,7 +114,7 @@ const SERVICES = [
   {
     icon: 'beaker',
     title: 'باقات الفحص',
-    text: 'باقات متنوعة تناسب احتياجاتك',
+    text: 'باقات تناسب احتياجاتك',
     href: '#packages'
   },
   {
@@ -186,10 +145,9 @@ const FOOT_STRIP = [
   { icon: 'mapPin', title: 'موقعنا المميز' }
 ];
 
-export default function Landing() {
+export default function Landing({ signedIn, view = null }) {
   const { lang } = useI18n();
   const english = lang === 'en';
-  const { user } = useAuth();
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('الكل');
 
@@ -209,83 +167,10 @@ export default function Landing() {
 
   return (
     <div className="site site-clone pl" dir="rtl" lang="ar">
-      <header className="pl-head" id="home">
-        <div className="pl-wrap pl-head-inner">
-          <div className="pl-head-actions">
-            <Link className="pl-btn pl-btn-navy" to="/book">
-              <Icon name="calendar" size={17} />
-              احجز موعد
-            </Link>
-            <Link className="pl-btn pl-btn-dark" to="/portal/login">
-              <Icon name="file" size={17} />
-              نتائج الفحوصات
-            </Link>
-          </div>
+      {view && <PublicHeader current={view === 'tests' ? 'دليل التحاليل' : 'باقات الفحص'} />}
+      {!view && <PosterBand />}
 
-          <nav className="pl-nav">
-            {NAV.map((link) => (
-              <a key={link.label} href={link.href} className={link.active ? 'active' : ''}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <Link to="/" className="pl-brand" aria-label="إيرزا لاب">
-            <Lockup />
-          </Link>
-        </div>
-      </header>
-
-      <section className="pl-hero">
-        <div className="pl-hero-art" aria-hidden="true" />
-        <div className="pl-wrap pl-hero-inner">
-          <div className="pl-hero-photo" role="img" aria-label="فني تحاليل يعمل على الميكروسكوب" />
-          <div className="pl-hero-copy">
-            <h1>إيرزا لاب</h1>
-            <h2>معمل التحاليل الطبية المتكامل</h2>
-            <p className="pl-hero-rule">
-              <span className="pl-hero-line" />
-              دقة في التحليل.. ثقة في النتيجة
-              <span className="pl-hero-line" />
-            </p>
-            <Link className="pl-cta" to="/book">
-              اعرف المزيد
-              <Icon name="arrowLeft" size={17} />
-            </Link>
-          </div>
-        </div>
-
-        <div className="pl-wrap">
-          <ul className="pl-features">
-            {FEATURES.map((item) => (
-              <li key={item.title}>
-                <span className="pl-feature-icon"><Icon name={item.icon} size={26} /></span>
-                <strong>{item.title}</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="pl-services" id="services">
-        <div className="pl-wrap">
-          <h2 className="pl-title"><span />خدماتنا<span /></h2>
-          <ul className="pl-service-cards">
-            {SERVICES.map((item) => (
-              <li key={item.title}>
-                <span className="pl-service-icon"><Icon name={item.icon} size={40} /></span>
-                <strong>{item.title}</strong>
-                <small>{item.text}</small>
-                <a className="pl-service-go" href={item.href} aria-label={item.title}>
-                  <Icon name="arrowLeft" size={15} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="pl-search" id="search">
+      {view === "tests" && (<><section className="pl-search" id="search">
         <div className="pl-wrap pl-search-inner">
           <div className="pl-search-copy">
             <h2>ابحث عن تحليلك</h2>
@@ -304,9 +189,9 @@ export default function Landing() {
             </button>
           </form>
         </div>
-      </section>
+      </section></>)}
 
-      <section className="pl-section" id="packages">
+      {view === "packages" && (<><section className="pl-section" id="packages">
         <div className="pl-wrap">
           <h2 className="pl-title"><span />باقات الفحص<span /></h2>
           <p className="pl-sub">باقات مختارة تجمع التحاليل التي يطلبها الطبيب في فحص واحد.</p>
@@ -323,9 +208,9 @@ export default function Landing() {
             ))}
           </ul>
         </div>
-      </section>
+      </section></>)}
 
-      <section className="pl-section" id="tests">
+      {view === "tests" && (<><section className="pl-section" id="tests">
         <div className="pl-wrap">
           <h2 className="pl-title"><span />دليل التحاليل والفحوصات<span /></h2>
           <p className="pl-sub">أكثر من ١٢٠ تحليلاً معتمداً بدقة عالية</p>
@@ -361,48 +246,11 @@ export default function Landing() {
             <a className="pl-cta pl-cta-ghost" href="#tests">عرض جميع التحاليل (+١٢٠ تحليل)</a>
           </div>
         </div>
-      </section>
+      </section></>)}
 
-      <section className="pl-strip">
-        <div className="pl-wrap pl-strip-inner">
-          <strong className="pl-strip-lead">إيرزا لاب .. لاختيارك الأول لصحة أفضل</strong>
-          <ul>
-            {FOOT_STRIP.map((item) => (
-              <li key={item.title}>
-                <Icon name={item.icon} size={24} />
-                <span>{item.title}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
-      <footer className="site-footer pl-footer" id="contact">
-        <span id="about" />
-        <div className="pl-wrap footer-grid">
-          <div>
-            <Lockup />
-            <p className="footer-lead">معمل تحاليل طبية في مدينة نصر، القاهرة. سحب عينات من المنزل ونتائج موقّعة تصلك أونلاين.</p>
-          </div>
-          <div>
-            <h4>روابط سريعة</h4>
-            <a href="#packages">باقات الفحص</a>
-            <a href="#tests">دليل التحاليل</a>
-            <Link to="/portal/login">نتائج التحاليل</Link>
-            {user ? <Link to="/">الدخول للنظام</Link> : <Link to="/login">دخول العاملين</Link>}
-          </div>
-          <div>
-            <h4>تواصل معنا</h4>
-            <p><Icon name="mapPin" size={16} /><span>18 شارع النصر، مدينة نصر، القاهرة</span></p>
-            <p><Icon name="phone" size={16} /><span dir="ltr">+20 2 2261 4400</span></p>
-            <p><Icon name="clock" size={16} /><span>السبت – الخميس 07:30 – 22:00</span></p>
-          </div>
-        </div>
-        <div className="pl-wrap footer-base">
-          <span>© 2026 إيرزا لاب · معمل تحاليل طبية</span>
-          <span>النتائج تخص العينة المفحوصة فقط.</span>
-        </div>
-      </footer>
+
+      <PublicFooter />
     </div>
   );
 }

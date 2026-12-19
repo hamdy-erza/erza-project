@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, setToken } from '../api.js';
 import BrandMark from '../components/BrandMark.jsx';
+import PosterPage from '../components/PosterShell.jsx';
 import { LanguageToggle } from '../i18n.jsx';
 
 /* Patient sign-in: the phone number used when registering, and the password
@@ -28,8 +29,13 @@ export default function PortalLogin() {
   }
 
   return (
-    <div className="owner-shell" dir="rtl" lang="ar">
-      <div className="owner-card">
+    <PosterPage
+      title="دخول المرضى"
+      sub="ادخل برقم الموبايل اللي سجلت بيه وكلمة المرور لتشوف مواعيدك ونتايجك"
+      current="نتائج الفحوصات"
+    >
+      <div className="ps-wrap ps-narrow">
+      <div className="owner-card ps-login-card">
         <div className="owner-brand">
           <span className="site-brand-mark"><BrandMark size={22} /></span>
           <div>
@@ -78,6 +84,7 @@ export default function PortalLogin() {
           <Link to="/login">دخول العاملين بالمعمل</Link>
         </p>
       </div>
-    </div>
+      </div>
+    </PosterPage>
   );
 }

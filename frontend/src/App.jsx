@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
 import Layout from './components/Layout.jsx';
+import TestsIndex from './pages/TestsIndex.jsx';
+import PackagesIndex from './pages/PackagesIndex.jsx';
 import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
@@ -38,7 +40,9 @@ export default function App() {
         <Route path="/" element={<Landing signedIn={false} />} />
         <Route path="/welcome" element={<Landing signedIn={false} />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/tests" element={<TestsIndex />} />
         <Route path="/tests/:code" element={<TestDetail />} />
+        <Route path="/packages" element={<PackagesIndex />} />
         <Route path="/packages/:slug" element={<PackageDetail />} />
         <Route path="/book" element={<Booking />} />
         <Route path="/owner" element={<OwnerLogin />} />
