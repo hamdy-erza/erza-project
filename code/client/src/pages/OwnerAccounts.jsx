@@ -94,7 +94,7 @@ export default function OwnerAccounts() {
                     <small className="kind-note">{account.label}</small>
                   </td>
                   <td dir="ltr">{account.phone || '-'}</td>
-                  <td>{dateTime(account.created_at)}</td>
+                  <td><span className="date">{dateTime(account.created_at)}</span></td>
                   <td className="center">
                     <Link className="btn small" to={`/owner/accounts/${account.id}`}>عرض</Link>
                   </td>

@@ -1201,3 +1201,7 @@ p { margin: 0; }
 }
 .owner-eyebrow { display: inline-flex; align-items: center; gap: 6px; }
 .owner-eyebrow .icon { color: var(--brand); flex: none; }
+/* A date is numbers and a month name; on an Arabic page the browser would
+   otherwise reorder them. Keeping each one in its own left-to-right island
+   makes it read day, month, year, time, in both languages. */
+.date { unicode-bidi: isolate; direction: ltr; display: inline-block; }

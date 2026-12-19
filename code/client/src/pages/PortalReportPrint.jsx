@@ -71,7 +71,7 @@ export default function PortalReportPrint() {
             <div><span>{ar ? 'اسم المريض' : 'Patient'}</span><strong>{order.patient_name}</strong></div>
             <div><span>{ar ? 'رقم الملف' : 'File number'}</span><strong dir="ltr">{order.mrn}</strong></div>
             <div><span>{ar ? 'رقم الطلب' : 'Order number'}</span><strong dir="ltr">{order.order_no}</strong></div>
-            <div><span>{ar ? 'تاريخ الطلب' : 'Order date'}</span><strong dir="ltr">{dateTime(order.created_at)}</strong></div>
+            <div><span>{ar ? 'تاريخ الطلب' : 'Order date'}</span><strong dir="ltr"><span className="date">{dateTime(order.created_at)}</span></strong></div>
             {order.doctor_name && (
               <div><span>{ar ? 'الطبيب المحول' : 'Referring doctor'}</span><strong>{order.doctor_name}</strong></div>
             )}

@@ -36,8 +36,25 @@ export async function api(path, options = {}) {
 }
 
 export const money = (value) => `${Number(value || 0).toFixed(2)} EGP`;
-export const dateTime = (value) => (value ? new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '-');
-export const dateOnly = (value) => (value ? new Date(value).toLocaleDateString('en-GB', { dateStyle: 'medium' }) : '-');
+/* Dates are written day, month, year and then the time, in that order, in
+   both languages: "18 Dec 2026, 18:59". The month name is a word the
+   interface dictionary translates, so the shape of the date never changes
+   with the language. The invisible isolate marks around the string keep the
+   numbers in reading order on an Arabic page, where a plain string of digits
+   would otherwise be flipped by the browser. */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const pad = (n) => String(n).padStart(2, '0');
+
+const formatDate = (value, withTime) => {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return '-';
+  const text = `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`
+    + (withTime ? `, ${pad(date.getHours())}:${pad(date.getMinutes())}` : '');
+  return text;
+};
+
+export const dateTime = (value) => (value ? formatDate(value, true) : '-');
+export const dateOnly = (value) => (value ? formatDate(value, false) : '-');
 export const age = (dob) => {
   if (!dob) return '-';
   const diff = Date.now() - new Date(dob).getTime();

@@ -30,7 +30,7 @@ export default function PatientDetail() {
         <Card title="Demographics">
           <dl className="details">
             <div><dt>Medical record number</dt><dd>{patient.mrn}</dd></div>
-            <div><dt>Date of birth</dt><dd>{dateOnly(patient.date_of_birth)}</dd></div>
+            <div><dt>Date of birth</dt><dd><span className="date">{dateOnly(patient.date_of_birth)}</span></dd></div>
             <div><dt>Phone</dt><dd>{patient.phone || '-'}</dd></div>
             <div><dt>Email</dt><dd>{patient.email || '-'}</dd></div>
             <div><dt>Address</dt><dd>{patient.address || '-'}</dd></div>
@@ -40,7 +40,7 @@ export default function PatientDetail() {
         <Card title="Visit summary">
           <dl className="details">
             <div><dt>Total visits</dt><dd>{orders.length}</dd></div>
-            <div><dt>Registered</dt><dd>{dateOnly(patient.created_at)}</dd></div>
+            <div><dt>Registered</dt><dd><span className="date">{dateOnly(patient.created_at)}</span></dd></div>
             <div><dt>Last visit</dt><dd>{orders[0] ? dateOnly(orders[0].created_at) : '-'}</dd></div>
           </dl>
         </Card>
@@ -54,7 +54,7 @@ export default function PatientDetail() {
             {orders.map((order) => (
               <tr key={order.id}>
                 <td><Link to={`/orders/${order.id}`} className="strong">{order.order_no}</Link></td>
-                <td className="muted">{dateTime(order.created_at)}</td>
+                <td className="muted"><span className="date">{dateTime(order.created_at)}</span></td>
                 <td>{order.tests}</td>
                 <td>{order.doctor_name || '-'}</td>
                 <td className="num">{money(order.total_amount)}</td>

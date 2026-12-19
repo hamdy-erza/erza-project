@@ -57,7 +57,7 @@ export default function Orders() {
                 </td>
                 <td>{order.patient_name}<div className="muted small">{order.mrn}</div></td>
                 <td className="num">{order.test_count}</td>
-                <td className="muted">{dateTime(order.created_at)}</td>
+                <td className="muted"><span className="date">{dateTime(order.created_at)}</span></td>
                 <td className="num">{money(order.total_amount)}</td>
                 <td className="center"><Status value={order.invoice_status} /></td>
                 <td className="center"><Status value={order.status} /></td>

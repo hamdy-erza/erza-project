@@ -29,7 +29,7 @@ export default function PortalReport() {
           <span className="owner-eyebrow"><Icon name="flask" size={16} />نتيجة تحليل</span>
           <h1>{data ? data.order.order_no : '…'}</h1>
           <p className="owner-lead">
-            {data ? `${data.order.patient_name} · ${dateTime(data.order.created_at)} · راجعها ${data.order.verified_by || 'الطبيب المختص'}` : ''}
+            {data ? `${data.order.patient_name} · $<span className="date">{dateTime(data.order.created_at)}</span> · راجعها ${data.order.verified_by || 'الطبيب المختص'}` : ''}
           </p>
         </div>
         <div className="owner-head-actions">

@@ -63,7 +63,7 @@ export default function OrderDetail() {
           <p className="muted small"><Link to="/orders">Orders</Link> / {order.order_no}</p>
           <h1>{order.first_name} {order.last_name} <span className="muted">· {order.mrn}</span></h1>
           <p className="muted">
-            {order.gender} · {age(order.date_of_birth)} · {order.test_count ?? items.length} {(order.test_count ?? items.length) === 1 ? 'test' : 'tests'} · created {dateTime(order.created_at)}
+            {order.gender} · {age(order.date_of_birth)} · {order.test_count ?? items.length} {(order.test_count ?? items.length) === 1 ? 'test' : 'tests'} · created <span className="date">{dateTime(order.created_at)}</span>
           </p>
         </div>
         <div className="actions">

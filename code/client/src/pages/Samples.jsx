@@ -43,7 +43,7 @@ export default function Samples() {
                 <td><Link to={`/orders/${sample.order_id}`}>{sample.order_no}</Link></td>
                 <td>{sample.sample_type}</td>
                 <td className="muted small wrap"><span className="clamp-2" title={sample.tests}>{sample.tests}</span></td>
-                <td className="muted">{dateTime(sample.collected_at)}</td>
+                <td className="muted"><span className="date">{dateTime(sample.collected_at)}</span></td>
                 <td className="center"><Status value={sample.status} /></td>
               </tr>
             ))}

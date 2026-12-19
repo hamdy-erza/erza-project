@@ -94,7 +94,7 @@ export default function PortalHome() {
                     <tr key={order.id}>
                       <td dir="ltr">{order.order_no}</td>
                       <td>{arabicTests(order)}</td>
-                      <td>{dateTime(order.created_at)}</td>
+                      <td><span className="date">{dateTime(order.created_at)}</span></td>
                       <td>
                         {order.released
                           ? <span className="pill ok">جاهزة</span>
@@ -131,7 +131,7 @@ export default function PortalHome() {
                       <td dir="ltr">{booking.reference}</td>
                       <td>{booking.requested_test || 'استشارة'}</td>
                       <td>{booking.note || '-'}</td>
-                      <td>{dateTime(booking.created_at)}</td>
+                      <td><span className="date">{dateTime(booking.created_at)}</span></td>
                     </tr>
                   ))}
                 </tbody>

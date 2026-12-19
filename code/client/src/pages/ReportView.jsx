@@ -37,9 +37,9 @@ export default function ReportView() {
           <div><span>Patient</span><strong>{report.patient.name}</strong></div>
           <div><span>MRN</span><strong>{report.patient.mrn}</strong></div>
           <div><span>Gender / Age</span><strong>{report.patient.gender} / {age(report.patient.date_of_birth)}</strong></div>
-          <div><span>Date of birth</span><strong>{dateOnly(report.patient.date_of_birth)}</strong></div>
+          <div><span>Date of birth</span><strong><span className="date">{dateOnly(report.patient.date_of_birth)}</span></strong></div>
           <div><span>Requested by</span><strong>{report.order.doctor_name || 'Walk-in'}</strong></div>
-          <div><span>Collected</span><strong>{dateTime(report.order.collected_at)}</strong></div>
+          <div><span>Collected</span><strong><span className="date">{dateTime(report.order.collected_at)}</span></strong></div>
         </section>
 
         {report.items.map((item) => (
@@ -66,7 +66,7 @@ export default function ReportView() {
           <div>
             <span>Verified by</span>
             <strong>{report.verifiedBy}</strong>
-            <small>{dateTime(report.verifiedAt)}</small>
+            <small><span className="date">{dateTime(report.verifiedAt)}</span></small>
           </div>
           <div className="signature">
             <span>Signature</span>

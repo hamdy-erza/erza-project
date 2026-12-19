@@ -34,7 +34,7 @@ export default function Reports() {
                 <td>{report.patient_name}<div className="muted small">{report.mrn}</div></td>
                 <td className="num">{report.test_count}</td>
                 <td className="muted">{report.doctor_name || '-'}</td>
-                <td className="muted">{dateTime(report.verified_at)}</td>
+                <td className="muted"><span className="date">{dateTime(report.verified_at)}</span></td>
                 <td className="muted">{report.verified_by_name}</td>
                 <td className="center"><Link className="btn small" to={`/reports/${report.id}`}>Open</Link></td>
               </tr>

@@ -59,7 +59,7 @@ export default function Patients() {
                 <td className="num">{age(patient.date_of_birth)}</td>
                 <td className="muted">{patient.phone}</td>
                 <td className="num">{patient.order_count}</td>
-                <td className="muted">{dateOnly(patient.last_visit)}</td>
+                <td className="muted"><span className="date">{dateOnly(patient.last_visit)}</span></td>
               </tr>
             ))}
           </tbody>

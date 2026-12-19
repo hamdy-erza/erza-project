@@ -43,7 +43,7 @@ export default function OwnerAccountDetail() {
         <div>
           <span className="owner-eyebrow">حساب</span>
           <h1>{account ? account.name : '…'}</h1>
-          <p className="owner-lead">{account ? `اتعمل في ${dateTime(account.created_at)}` : ''}</p>
+          <p className="owner-lead">{account ? `اتعمل في $<span className="date">{dateTime(account.created_at)}</span>` : ''}</p>
         </div>
         <div className="owner-head-actions">
           <LanguageToggle />

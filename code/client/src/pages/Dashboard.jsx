@@ -98,7 +98,7 @@ export default function Dashboard() {
 
       <Card title="Recent orders" icon="clipboard" action={<Link className="link" to="/orders">View all<Icon name="arrowRight" size={16} /></Link>}>
         <table className="table">
-          <colgroup><col style={{ width: '150px' }} /><col /><col style={{ width: '80px' }} /><col style={{ width: '170px' }} /><col style={{ width: '190px' }} /></colgroup>
+          <colgroup><col style={{ width: '150px' }} /><col /><col style={{ width: '80px' }} /><col style={{ width: '200px' }} /><col style={{ width: '190px' }} /></colgroup>
           <thead><tr><th>Order</th><th>Patient</th><th className="num">Tests</th><th>Created</th><th className="center">Status</th></tr></thead>
           <tbody>
             {recentOrders.map((order) => (
@@ -106,7 +106,7 @@ export default function Dashboard() {
                 <td><Link to={`/orders/${order.id}`} className="strong">{order.order_no}</Link></td>
                 <td><Person name={order.patient_name} meta={order.mrn} /></td>
                 <td className="num">{order.test_count}</td>
-                <td className="muted">{dateTime(order.created_at)}</td>
+                <td className="muted"><span className="date">{dateTime(order.created_at)}</span></td>
                 <td className="center"><Status value={order.status} /></td>
               </tr>
             ))}

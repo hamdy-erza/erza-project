@@ -87,7 +87,7 @@ export function Timeline({ events }) {
           <span className="dot" />
           <div>
             <strong>{event.label}</strong>
-            <p className="muted small">{dateTime(event.at)}{event.by ? ` · ${event.by}` : ''}</p>
+            <p className="muted small"><span className="date">{dateTime(event.at)}</span>{event.by ? ` · ${event.by}` : ''}</p>
           </div>
         </li>
       ))}
