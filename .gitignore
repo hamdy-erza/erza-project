@@ -13,3 +13,6 @@ code/data/*.db-wal
 .env
 .DS_Store
 .vscode/
+
+# the combined document is assembled from the three PDFs above
+ERZA-Project-Document.pdf
