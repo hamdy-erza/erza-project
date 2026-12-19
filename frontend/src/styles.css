@@ -1829,3 +1829,12 @@ p { margin: 0; }
   background-position:calc(0% + 20px) 21px,calc(0% + 25px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .pb-dob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
 @media (max-width:640px){.pb-row{grid-template-columns:1fr !important}}
+/* language switch: two states, the active one marked */
+.lang-toggle{min-width:46px;height:34px;padding:0 10px;border-radius:999px;border:1px solid #cfe3f5;background:#fff;
+  color:#01306b;font-family:'Tajawal',system-ui,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;letter-spacing:.3px}
+.lang-toggle:hover{background:#f1f8fe;border-color:#0d8fc4;color:#0d8fc4}
+.pst-lang{position:absolute;left:948px;top:29px;z-index:5}
+.pm-lang{margin-inline-start:6px}
+.pb-dob select{padding-inline-start:26px;font-size:13.5px;background-position:calc(0% + 14px) 21px,calc(0% + 19px) 21px}
+.pb-field select{padding-inline-start:30px;background-position:calc(0% + 16px) 21px,calc(0% + 21px) 21px}

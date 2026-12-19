@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { LanguageToggle } from '../i18n.jsx';
 
 /**
  * PosterBand
@@ -70,13 +71,14 @@ function MobileBand() {
             ))}
           </nav>
         </details>
+        <LanguageToggle className="pm-lang" />
         <Link className="pm-pill" to="/book">احجز موعد</Link>
       </header>
 
       <div className="pm-photo" role="img" aria-label="فني تحاليل يعمل على الميكروسكوب في المعمل" />
 
       <div className="pm-copy">
-        <h1>إيرزا لاب</h1>
+        <h1>إيـــرزا لاب</h1>
         <p className="pm-sub">معمل التحاليل الطبية المتكامل</p>
         <p className="pm-tag"><span />دقة في التحليل .. ثقة في النتيجة<span /></p>
         <Link className="pm-cta" to="/#services">اعرف المزيد</Link>
@@ -115,7 +117,7 @@ function MobileBand() {
       </ul>
 
       <section className="pm-band">
-        <strong><span>إيرزا لاب</span> .. لاختيارك الأول لصحة أفضل</strong>
+        <strong><span>إيـــرزا لاب</span> .. لاختيارك الأول لصحة أفضل</strong>
         <ul>
           {BAND_ITEMS.map((item) => <li key={item}>{item}</li>)}
         </ul>
@@ -166,6 +168,7 @@ export default function PosterBand() {
         </nav>
 
         <span className="pst-divider" aria-hidden="true" />
+        <span className="pst-lang"><LanguageToggle /></span>
 
         <Link className="pst-pill" to="/portal" style={{ left: 1038, top: 26, width: 152, height: 41 }}>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

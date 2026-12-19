@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PublicFooter } from './PublicShell.jsx';
+import { LanguageToggle } from '../i18n.jsx';
 
 /**
  * PosterShell
@@ -34,6 +35,7 @@ export function PosterHeader({ current }) {
           ))}
         </nav>
         <div className="ps-actions">
+          <LanguageToggle />
           <Link className="ps-pill" to="/portal/login">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="6" y="4" width="12" height="17" rx="2" />
