@@ -554,7 +554,8 @@ p { margin: 0; }
 .hero-overlay {
   position: absolute; inset: 0;
   background:
-    linear-gradient(to left, rgba(5, 26, 32, 0.94) 0%, rgba(5, 26, 32, 0.88) 24%, rgba(5, 26, 32, 0.52) 46%, rgba(5, 26, 32, 0.12) 66%, rgba(5, 26, 32, 0) 82%),
+    linear-gradient(to left, rgba(5, 26, 32, 0.94) 0%, rgba(5, 26, 32, 0.88) 24%, rgba(5, 26, 32, 0.52) 46%, rgba(5, 26, 32, 0.18) 66%, rgba(5, 26, 32, 0.06) 82%),
+    linear-gradient(to right, rgba(5, 26, 32, 0.86) 0%, rgba(5, 26, 32, 0.62) 34%, rgba(5, 26, 32, 0.18) 62%, rgba(5, 26, 32, 0) 84%),
     linear-gradient(to top, rgba(5, 26, 32, 0.9) 0%, rgba(5, 26, 32, 0.35) 22%, rgba(5, 26, 32, 0) 42%);
 }
 .hero-inner { position: relative; z-index: 2; padding: 88px 0 150px; }
@@ -1029,3 +1030,22 @@ p { margin: 0; }
 .portal-empty { padding: 26px 28px; display: grid; gap: 10px; justify-items: start; margin-bottom: 20px; }
 .portal-empty strong { font-size: 16px; color: var(--ink); }
 .portal-empty p { margin: 0; max-width: 620px; }
+
+/* Plain lists: the visitor reads the tests, the panels and the steps as text,
+   without a grid of cards. */
+.site-wrap.narrow { max-width: 760px; }
+.plain-rows { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line, #e3e8ea); }
+.plain-rows > li { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 2px; border-bottom: 1px solid var(--line, #e3e8ea); }
+.plain-row-main { display: flex; flex-direction: column; gap: 3px; }
+.plain-row-main strong { font-size: 1.02rem; }
+.plain-row-main span { color: var(--muted, #5b6b7a); }
+.plain-row-main small { color: var(--muted, #5b6b7a); font-size: 0.86rem; }
+.plain-row-link { white-space: nowrap; color: var(--teal, #0f766e); font-weight: 600; text-decoration: none; }
+.plain-row-link-main { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; }
+.plain-row-link-main span { color: var(--muted, #5b6b7a); font-size: 0.9rem; }
+.plain-row-meta { white-space: nowrap; color: var(--muted, #5b6b7a); font-size: 0.9rem; }
+.plain-steps { margin: 16px 0 0; padding-inline-start: 22px; display: grid; gap: 10px; }
+.plain-steps li { color: var(--muted, #5b6b7a); }
+.plain-steps li strong { color: inherit; margin-inline-end: 6px; }
+.plain-note { color: var(--muted, #5b6b7a); margin-top: 12px; }
+.plain-contact p { margin: 6px 0; }

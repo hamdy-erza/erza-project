@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, dateTime } from '../api.js';
+import { LanguageToggle } from '../i18n.jsx';
 
 /* One account, opened from the owner list. */
 export default function OwnerAccountDetail() {
@@ -44,7 +45,10 @@ export default function OwnerAccountDetail() {
           <h1>{account ? account.name : '…'}</h1>
           <p className="owner-lead">{account ? `اتعمل في ${dateTime(account.created_at)}` : ''}</p>
         </div>
-        <Link className="btn" to="/owner/accounts">رجوع للقائمة</Link>
+        <div className="owner-head-actions">
+          <LanguageToggle />
+          <Link className="btn" to="/owner/accounts">رجوع للقائمة</Link>
+        </div>
       </header>
 
       {error && <div className="alert error">{error}</div>}

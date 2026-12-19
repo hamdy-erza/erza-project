@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, dateTime, clearToken } from '../api.js';
+import { LanguageToggle } from '../i18n.jsx';
 
 /* Owner view: every account created on the site, newest first. */
 export default function OwnerAccounts() {
@@ -37,7 +38,10 @@ export default function OwnerAccounts() {
           <h1>حسابات الموقع</h1>
           <p className="owner-lead">كل حساب اتعمل على الموقع: المرضى اللي سجلوا، وملفات المرضى، وحسابات العاملين. الأحدث الأول.</p>
         </div>
-        <button className="btn" type="button" onClick={signOut}>خروج</button>
+        <div className="owner-head-actions">
+          <LanguageToggle />
+          <button className="btn" type="button" onClick={signOut}>خروج</button>
+        </div>
       </header>
 
       {error && <div className="alert error">{error}</div>}

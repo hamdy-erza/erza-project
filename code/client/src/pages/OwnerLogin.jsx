@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, setToken } from '../api.js';
 import BrandMark from '../components/BrandMark.jsx';
+import { LanguageToggle } from '../i18n.jsx';
 
 /* Owner sign-in. Deliberately not linked from any public page: the address is
    shared with the owner only. */
@@ -36,6 +37,8 @@ export default function OwnerLogin() {
             <small>ERZA LABORATORY</small>
           </div>
         </div>
+
+        <div className="owner-lang"><LanguageToggle /></div>
 
         <h1>دخول صاحب المعمل</h1>
         <p className="owner-lead">هذه الصفحة لصاحب المعمل فقط. منها تشوف كل حساب اتعمل على الموقع.</p>

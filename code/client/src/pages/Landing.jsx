@@ -178,20 +178,6 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="feature-band">
-        <div className="site-wrap feature-grid">
-          {FEATURES.map((feature) => (
-            <article className="feature-card" key={feature.title}>
-              <span className="feature-icon"><Icon name={feature.icon} size={20} /></span>
-              <div>
-                <strong>{feature.title}</strong>
-                <small>{feature.text}</small>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="section" id="packages">
         <div className="site-wrap">
           <div className="section-head">
@@ -199,18 +185,18 @@ export default function Landing() {
             <h2>الباقات الأكثر طلباً</h2>
             <p>باقات مجمعة تغنيك عن طلب كل تحليل على حدة، وتُسحب عينتها في زيارة واحدة.</p>
           </div>
-          <div className="package-grid">
+          <ul className="plain-rows">
             {PACKAGES.map((item) => (
-              <article className="package-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <ul>
-                  {item.items.map((test) => <li key={test}>{test}</li>)}
-                </ul>
-                <a className="package-link" href="#register">اطلب الباقة<Icon name="arrowLeft" size={16} /></a>
-              </article>
+              <li key={item.title}>
+                <div className="plain-row-main">
+                  <strong>{item.title}</strong>
+                  <span>{item.text}</span>
+                  <small>{item.items.join(' · ')}</small>
+                </div>
+                <a className="plain-row-link" href="#register">اطلب الباقة</a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -235,41 +221,27 @@ export default function Landing() {
             <span className="tests-count">{matches.length} تحليل</span>
           </div>
 
-          <div className="tests-grid">
+          <ul className="plain-rows">
             {matches.map((test) => (
-              <Link className="test-card" key={test.code} to={`/tests/${test.code}`}>
-                <div className="test-card-head">
+              <li key={test.code}>
+                <Link className="plain-row-link-main" to={`/tests/${test.code}`}>
                   <strong>{english ? (TEST_INFO_EN[test.code] ? TEST_INFO_EN[test.code].nameEn : test.name) : test.name}</strong>
-                  <span className="test-code" dir="ltr">{test.code}</span>
-                </div>
-                <div className="test-card-foot">
                   <span>{english ? test.code : test.group}</span>
-                  <span className="test-time"><Icon name="clock" size={16} />{test.hours} ساعة</span>
-                </div>
-              </Link>
+                </Link>
+                <span className="plain-row-meta">{test.hours} ساعة · {test.code}</span>
+              </li>
             ))}
-          </div>
+          </ul>
           {matches.length === 0 && <p className="tests-empty">لا يوجد تحليل بهذا الاسم. اتصل بنا على 19000 ونساعدك في اختيار التحليل المناسب.</p>}
         </div>
       </section>
 
       <section className="section soft" id="about">
-        <div className="site-wrap about-grid">
-          <div>
-            <span className="section-eyebrow">عن المعمل</span>
-            <h2>دقة في كل خطوة، من سحب العينة حتى التقرير</h2>
-            <p>يعمل المعمل على نظام واحد يربط كل عينة بطلبها ونتيجتها وتقريرها. يراجع أطباؤنا كل نتيجة ويوقّعونها قبل خروجها، وتصدر التقارير بالعربية والإنجليزية، وتُطبع أو تُرسل إلى طبيبك.</p>
-            <ul className="check-list">
-              <li><Icon name="check" size={16} />رقم تسلسلي واحد لكل عينة من السحب حتى التقرير</li>
-              <li><Icon name="check" size={16} />مدى طبيعي لكل تحليل وتنبيه تلقائي للقيم المرتفعة والمنخفضة</li>
-              <li><Icon name="check" size={16} />مراجعة النتائج وتوقيعها بواسطة استشاري باثولوجيا</li>
-              <li><Icon name="check" size={16} />مواعيد عمل تناسب من يعمل صباحاً أو مساءً</li>
-            </ul>
-          </div>
-          <figure className="about-figure">
-            <img src="/img/about-lab.jpg" alt="طبيب مختبر يراجع نتائج العينات داخل المعمل" />
-            <figcaption>سحب العينة وتحليلها داخل المعمل نفسه، دون إرسالها لجهة خارجية.</figcaption>
-          </figure>
+        <div className="site-wrap narrow">
+          <span className="section-eyebrow">عن المعمل</span>
+          <h2>دقة في كل خطوة، من سحب العينة حتى التقرير</h2>
+          <p>يعمل المعمل على نظام واحد يربط كل عينة بطلبها ونتيجتها وتقريرها. يراجع أطباؤنا كل نتيجة ويوقّعونها قبل خروجها، وتصدر التقارير بالعربية والإنجليزية، وتُطبع أو تُرسل إلى طبيبك.</p>
+          <p>العينة تُسحب وتُحلَّل داخل المعمل نفسه، ولكل عينة رقم تسلسلي واحد من السحب حتى التقرير، مع مدى طبيعي لكل تحليل وتنبيه للقيم المرتفعة والمنخفضة. مواعيد العمل: السبت – الخميس 07:30 – 22:00، والجمعة 10:00 – 18:00.</p>
         </div>
       </section>
 
@@ -279,16 +251,11 @@ export default function Landing() {
             <span className="section-eyebrow">كيف نعمل</span>
             <h2>أربع خطوات من الحجز حتى النتيجة</h2>
           </div>
-          <div className="step-grid">
-            {STEPS.map((step, index) => (
-              <article className="step-card" key={step.title}>
-                <span className="step-icon"><Icon name={step.icon} size={20} /></span>
-                <span className="step-number">{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </article>
+          <ol className="plain-steps">
+            {STEPS.map((step) => (
+              <li key={step.title}><strong>{step.title}</strong><span>{step.text}</span></li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -299,11 +266,7 @@ export default function Landing() {
             <span className="section-eyebrow">حجز وتسجيل</span>
             <h2>سجّل بياناتك واحنا نتصل بيك</h2>
             <p>سيب اسمك ورقم موبايلك، وفريق الاستقبال هيتواصل معاك لتأكيد الميعاد أو ميعاد سحب العينة من البيت. التسجيل بياخد دقيقة، وبيوصلك رقم حجز تتابعه بيه.</p>
-            <ul className="check-list">
-              <li><Icon name="check" size={16} />ميعاد في نفس اليوم أو في أقرب وقت يناسبك</li>
-              <li><Icon name="check" size={16} />سحب عينة من المنزل داخل مدينة نصر والمناطق المجاورة</li>
-              <li><Icon name="check" size={16} />نتيجتك تصلك موقّعة من الطبيب المختص</li>
-            </ul>
+            <p className="plain-note">ميعاد في نفس اليوم أو في أقرب وقت يناسبك، وسحب عينة من المنزل داخل مدينة نصر والمناطق المجاورة، ونتيجتك تصلك موقّعة من الطبيب المختص.</p>
           </div>
 
           <div className="register-card">
@@ -418,11 +381,11 @@ export default function Landing() {
             <span className="section-eyebrow">تواصل معنا</span>
             <h2>18 شارع النصر، مدينة نصر</h2>
             <p className="contact-lead">الدور الأرضي، بجوار البوابة الخلفية للمبنى. يوجد انتظار داخل المعمل.</p>
-            <div className="contact-rows">
-              <div><Icon name="clock" size={20} /><span>السبت – الخميس: 07:30 – 22:00 · الجمعة: 10:00 – 18:00</span></div>
-              <div><Icon name="phone" size={20} /><span dir="ltr">+20 2 2261 4400</span></div>
-              <div><Icon name="mail" size={20} /><span dir="ltr">reports@erza-lab.com</span></div>
-              <div><Icon name="mapPin" size={20} /><span>مدينة نصر، القاهرة، مصر</span></div>
+            <div className="plain-contact">
+              <p>السبت – الخميس: 07:30 – 22:00 · الجمعة: 10:00 – 18:00</p>
+              <p dir="ltr">+20 2 2261 4400</p>
+              <p dir="ltr">reports@erza-lab.com</p>
+              <p>مدينة نصر، القاهرة، مصر</p>
             </div>
           </div>
           <div className="contact-card">
