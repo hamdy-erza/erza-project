@@ -18,12 +18,12 @@ import '../fonts.css';
 ------------------------------------------------------------------- */
 
 const LINKS = [
-  { href: '#home', label: 'الرئيسية' },
   { href: '#about', label: 'عن المعمل' },
   { href: '#contact', label: 'فروعنا' },
-  { href: '#home', label: 'خدمة السحب المنزلي' },
+  { href: '#book', label: 'خدمة السحب المنزلي' },
   { href: '#tests', label: 'دليل التحاليل' },
-  { href: '#packages', label: 'باقات الفحص' }
+  { href: '#packages', label: 'باقات الفحص' },
+  { href: '#home', label: 'الرئيسية', active: true }
 ];
 
 /* The three things a visitor checks before booking anything. */
@@ -142,35 +142,38 @@ export default function Landing() {
       <div className="topbar">
         <div className="site-wrap topbar-inner">
           <div className="topbar-side">
-            <a href="#contact">فروعنا</a>
-            <span className="topbar-dot" />
-            <Link to="/portal/login">نتائج التحاليل أونلاين</Link>
-          </div>
-          <div className="topbar-side">
-            <a href="tel:+20222614400"><Icon name="phone" size={16} /><span dir="ltr">19999 - 376</span></a>
-            <span className="topbar-label">الخط الساخن</span>
+            <a href="tel:+20222614400"><Icon name="phone" size={16} /><span>الخط الساخن <span dir="ltr">19999</span></span></a>
+            <LanguageToggle />
+            <span className="topbar-divider" />
+            <Link className="topbar-portal" to="/portal/login">
+              <Icon name="user" size={16} />
+              بوابة المريض
+              <span className="topbar-login">تسجيل الدخول</span>
+            </Link>
           </div>
         </div>
       </div>
 
       <header className="site-nav" id="home">
         <div className="site-wrap site-nav-inner">
-          <Link to="/" className="site-brand"><Lockup /></Link>
-
-          <nav className="site-links">
-            {LINKS.map((link) => (
-              <a key={link.label} href={link.href}>{link.label}</a>
-            ))}
-          </nav>
-
           <div className="site-actions">
-            <LanguageToggle />
-            <Link className="pill-outline" to="/portal/login">نتائج التحاليل</Link>
+            <Link className="pill-outline" to="/portal/login">
+              <Icon name="file" size={16} />
+              نتائج التحاليل
+            </Link>
             <Link className="pill-solid" to="/book">
               <Icon name="drop" size={16} />
               طلب سحب عينة من المنزل
             </Link>
           </div>
+
+          <nav className="site-links">
+            {LINKS.map((link) => (
+              <a key={link.label} href={link.href} className={link.active ? 'active' : ''}>{link.label}</a>
+            ))}
+          </nav>
+
+          <Link to="/" className="site-brand"><Lockup /></Link>
         </div>
       </header>
 
