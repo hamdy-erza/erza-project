@@ -100,16 +100,17 @@ export function PublicFooter() {
         </div>
         <div>
           <h4>روابط سريعة</h4>
-          <a href="/packages">باقات الفحص</a>
-          <a href="/tests">دليل التحاليل</a>
-          <Link to="/portal/login">نتائج التحاليل</Link>
-          {user ? <Link to="/">الدخول للنظام</Link> : <Link to="/login">دخول العاملين</Link>}
+          <a href="/packages"><span className="foot-ic"><Icon name="packages" size={13} /></span>باقات الفحص</a>
+          <a href="/tests"><span className="foot-ic"><Icon name="tests" size={13} /></span>دليل التحاليل</a>
+          <Link to="/portal/login"><span className="foot-ic"><Icon name="file" size={13} /></span>نتائج التحاليل</Link>
+          {user ? <Link to="/"><span className="foot-ic"><Icon name="grid" size={13} /></span>الدخول للنظام</Link>
+                : <Link to="/login"><span className="foot-ic"><Icon name="lock" size={13} /></span>دخول العاملين</Link>}
         </div>
         <div>
           <h4>تواصل معنا</h4>
-          <p><Icon name="mapPin" size={16} /><span>18 شارع النصر، مدينة نصر، القاهرة</span></p>
-          <p><Icon name="phone" size={16} /><span dir="ltr">+20 2 2261 4400</span></p>
-          <p><Icon name="clock" size={16} /><span>السبت – الخميس 07:30 – 22:00</span></p>
+          <p><span className="foot-ic"><Icon name="mapPin" size={13} /></span><span>18 شارع النصر، مدينة نصر، القاهرة</span></p>
+          <p><span className="foot-ic"><Icon name="phone" size={13} /></span><span dir="ltr">+20 2 2261 4400</span></p>
+          <p><span className="foot-ic"><Icon name="clock" size={13} /></span><span>السبت – الخميس 07:30 – 22:00</span></p>
         </div>
       </div>
       <div className="pl-wrap footer-base">

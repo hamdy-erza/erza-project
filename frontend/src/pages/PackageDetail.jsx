@@ -67,9 +67,9 @@ function Lockup() {
           <path d="M9 34h22c0-2.6-2.2-4.4-5-4.4H14c-2.8 0-5 1.8-5 4.4z" fill="#0b2740" />
           <path d="M22.6 8.6c4.4 2.4 6.4 8.6 3.4 14.2-1.7 3.2-4.6 5.2-7.7 5.6" stroke="#0b2740" strokeWidth="3.4" strokeLinecap="round" />
           <path d="M12.5 20.5h11.5" stroke="#0b2740" strokeWidth="3" strokeLinecap="round" />
-          <path d="M23.8 5.2l6.6 4.4-5.4 8.2-6.6-4.4z" fill="#12a3a3" />
+          <path d="M23.8 5.2l6.6 4.4-5.4 8.2-6.6-4.4z" fill="#0d9ac9" />
           <path d="M27.2 3.2l3.6 2.4-2 3.1-3.6-2.4z" fill="#0b2740" />
-          <circle cx="16.4" cy="17.2" r="1.6" fill="#12a3a3" />
+          <circle cx="16.4" cy="17.2" r="1.6" fill="#0d9ac9" />
         </svg>
       </span>
       <span className="lockup-text">
