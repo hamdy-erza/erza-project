@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LanguageToggle } from '../i18n.jsx';
 import { Icon, STRIP_ICON, CARD_ICON, NAV_ICON } from './Icons.jsx';
@@ -149,17 +149,18 @@ export default function PosterBand() {
   }, []);
 
   // one frame for the whole poster: content runs from 100 to 1340
+  const cellW = 1240 / 5;
   const cardX = (i) => 100 + i * (232 + 20);
 
   return (
     <>
     <MobileBand />
-    <div className="pst-outer" ref={wrap} style={{ height: 884 * k }}>
+    <div className="pst-outer" ref={wrap} style={{ height: 929 * k }}>
       <div className="pst-canvas" style={{ transform: `scale(${k})` }}>
-        {/* a soft white fade at the very top, so the navigation keeps its
-            contrast over the photograph; it has no edge of its own */}
-        <div className="pst-topfade" aria-hidden="true" />
-
+        {/* white header sweeping down over the photo */}
+        <svg className="pst-headcurve" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 H1440 V80 C1300 84 1180 87 1040 88 C880 88 700 87 520 88 C340 89 160 88 0 86 Z" fill="#fff" />
+        </svg>
 
         {/* ---------- header ---------- */}
         <Link to="/" className="pst-lockup" aria-label="إيـــــرزا لاب">
@@ -193,38 +194,36 @@ export default function PosterBand() {
           احجز موعد
         </Link>
 
-        {/* ---------- hero: the photograph fills the band, the copy sits on it ---------- */}
-        <div className="pst-hero">
-          <div className="pst-photo" role="img" aria-label="فني تحاليل يعمل على الميكروسكوب في المعمل" />
-          <div className="pst-hero-copy">
-            <h1 className="pst-h1">إيـــــرزا لاب</h1>
-            <p className="pst-h2">معمل تحاليل طبية متكامل</p>
-            <p className="pst-tagline">
-              <span className="pst-rule" />
-              دقة في التحليل .. ثقة في النتيجة
-              <span className="pst-rule" />
-            </p>
-            <Link className="pst-cta" to="/#services">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M19 12H5M11 6l-6 6 6 6" />
-              </svg>
-              اعرف المزيد
-            </Link>
-          </div>
+        {/* ---------- hero copy ---------- */}
+        <div className="pst-copy">
+          <h1 className="pst-h1">إيـــــرزا لاب</h1>
+          <p className="pst-h2">معمل تحاليل طبية متكامل</p>
+          <p className="pst-tagline">
+            <span className="pst-rule" />
+            دقة في التحليل .. ثقة في النتيجة
+            <span className="pst-rule" />
+          </p>
         </div>
+
+        <Link className="pst-cta" to="/#services">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          اعرف المزيد
+        </Link>
+
+        {/* ---------- hero photo ---------- */}
+        <div className="pst-photo" role="img" aria-label="فني تحاليل يعمل على الميكروسكوب في المعمل" />
 
         {/* ---------- trust strip ---------- */}
         <ul className="pst-strip">
-          {TRUST.map((item, i) => (
-            <Fragment key={item.label}>
-              {i > 0 && <li className="pst-strip-sep" aria-hidden="true" />}
-              <li>
-                <Link to={item.to}>
-                  <Icon name={STRIP_ICON[item.icon]} size={30} />
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            </Fragment>
+          {TRUST.map((item) => (
+            <li key={item.label} style={{ width: cellW }}>
+              <Link to={item.to}>
+                <Icon name={STRIP_ICON[item.icon]} size={30} />
+                <span>{item.label}</span>
+              </Link>
+            </li>
           ))}
         </ul>
 
