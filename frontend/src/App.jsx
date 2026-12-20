@@ -27,6 +27,7 @@ import PortalReportPrint from './pages/PortalReportPrint.jsx';
 import TestDetail from './pages/TestDetail.jsx';
 import PackageDetail from './pages/PackageDetail.jsx';
 import Booking from './pages/Booking.jsx';
+import About from './pages/About.jsx';
 
 // Two layers share one code base: the public website (Landing) and the
 // authenticated laboratory system (Layout and the app routes below).
@@ -45,6 +46,7 @@ export default function App() {
         <Route path="/packages" element={<PackagesIndex />} />
         <Route path="/packages/:slug" element={<PackageDetail />} />
         <Route path="/book" element={<Booking />} />
+        <Route path="/about" element={<About />} />
         <Route path="/owner" element={<OwnerLogin />} />
         <Route path="/portal/login" element={<PortalLogin />} />
         <Route path="/portal" element={<PortalHome />} />

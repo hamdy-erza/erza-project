@@ -21,16 +21,16 @@ const NAV = [
   { label: 'خدماتنا', r: 535, to: '/#services' },
   { label: 'باقات الفحص', r: 637, to: '/packages', caret: true },
   { label: 'دليل التحاليل', r: 754, to: '/tests' },
-  { label: 'عن المعمل', r: 837, to: '/#about' },
-  { label: 'تواصل معنا', r: 937, to: '/#contact' },
+  { label: 'عن المعمل', r: 837, to: '/about' },
+  { label: 'تواصل معنا', r: 937, to: '/about#contact' },
 ];
 
 const TRUST = [
-  { label: 'خدمة عملاء متميزة', icon: 5, to: '/#contact' },
-  { label: 'دقة عالية في التحليل', icon: 4, to: '/#quality' },
-  { label: 'فريق طبي متخصص', icon: 3, to: '/#about' },
+  { label: 'خدمة عملاء متميزة', icon: 5, to: '/about#contact' },
+  { label: 'دقة عالية في التحليل', icon: 4, to: '/about#quality' },
+  { label: 'فريق طبي متخصص', icon: 3, to: '/about#about' },
   { label: 'سرعة في النتائج', icon: 2, to: '/portal/login' },
-  { label: 'جودة مضمونة', icon: 1, to: '/#quality' },
+  { label: 'جودة مضمونة', icon: 1, to: '/about#quality' },
 ];
 
 const SERVICES_CARDS = [
@@ -41,66 +41,16 @@ const SERVICES_CARDS = [
   { title: 'دليل التحاليل', text: 'كل التحاليل في مكان واحد', icon: 1, to: '/tests' },
 ];
 
-// small line icons for the navy band
-const BAND_ICONS = [
-  'M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z M12 8v3l2 2',
-  'M12 7v5l3 2 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
-  'M6 10V8a6 6 0 0 1 12 0v2 M5 10h14v10H5z',
-  'M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z M9 12l2 2 4-4',
-];
+// the navy band uses the shared icon set, so its badges match the strip and the cards
+const BAND_ICONS = ['pin', 'clock', 'lock', 'shield'];
 const BAND_ITEMS = [
-  { label: 'موقعنا المميز', to: '/#location' },
+  { label: 'موقعنا المميز', to: '/about#location' },
   { label: 'نتائج سريعة', to: '/portal/login' },
-  { label: 'خصوصية تامة', to: '/#privacy' },
-  { label: 'ثقة تدوم', to: '/#quality' },
+  { label: 'خصوصية تامة', to: '/about#privacy' },
+  { label: 'ثقة تدوم', to: '/about#quality' },
 ];
 
 
-
-/**
- * InfoSections - the real content behind the promises in the band. Each block
- * has its own anchor so the strip and the navy band can link straight to it.
- */
-function InfoSections() {
-  const blocks = [
-    {
-      id: 'about',
-      title: 'عن المعمل',
-      body: 'إيـــرزا لاب معمل تحاليل طبية في مدينة نصر، القاهرة. بيوصلك طلب الدكتور أو حجزك من الموقع، بنسحب العينة، والنتيجة بتطلع بعد مراجعة دكتور التحاليل وتوقيعه.',
-    },
-    {
-      id: 'privacy',
-      title: 'الخصوصية',
-      body: 'بيانات المريض ونتايجه ما بتظهرش غير لصاحبها. كل حساب بيدخل برقمه السري، والنتيجة ما بتفتحش على البوابة غير بعد توقيع الدكتور، والملفات محفوظة على سيرفر المعمل وبيتعملها نسخة احتياطية يوميًا، وما بنشاركش أي بيانات مع أي طرف تالت.',
-    },
-    {
-      id: 'quality',
-      title: 'الجودة والدقة',
-      body: 'كل نتيجة بتعدي على خطوتين: الفني بيدخل القيمة، ودكتور التحاليل بيراجعها ويوقّعها قبل ما تطلع. القيم اللي بره المعدل بتتعلّم تلقائيًا، والأجهزة بتتعاير بشكل دوري، وأي تعديل بعد التوقيع بيتسجل في سجل التغييرات.',
-    },
-    {
-      id: 'location',
-      title: 'موقعنا والتواصل',
-      body: '18 شارع النصر، مدينة نصر، القاهرة. السبت للخميس من 07:30 الصبح لـ 22:00 بالليل.',
-      contact: '+20 2 2261 4400',
-    },
-  ];
-  return (
-    <section className="pi" aria-label="عن المعمل">
-      <div className="pi-wrap">
-        {blocks.map((b) => (
-          <article className="pi-card" id={b.id} key={b.id}>
-            <h3>{b.title}</h3>
-            <p>{b.body}</p>
-            {b.contact && (
-              <a className="pi-phone" id="contact" href="tel:+20222614400">{b.contact}</a>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /**
  * MobileBand - the phone layout of the same poster. The desktop canvas is a
@@ -314,9 +264,7 @@ export default function PosterBand() {
               <li key={item.label}>
                 <Link to={item.to}>
                   <span className="pst-band-badge" aria-hidden="true">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d={BAND_ICONS[i]} />
-                    </svg>
+                    <Icon name={BAND_ICONS[i]} size={19} stroke={1.7} />
                   </span>
                   {item.label}
                 </Link>
@@ -326,7 +274,6 @@ export default function PosterBand() {
         </section>
       </div>
     </div>
-    <InfoSections />
     </>
   );
 }

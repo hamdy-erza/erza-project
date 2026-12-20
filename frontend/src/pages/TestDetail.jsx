@@ -44,7 +44,7 @@ export default function TestDetail() {
             <a href="/#tests">التحاليل</a>
             <a href="/#packages">الباقات</a>
             <a href="/#how">كيف نعمل</a>
-            <a href="/#contact">تواصل معنا</a>
+            <a href="/about#contact">تواصل معنا</a>
           </nav>
           <div className="site-actions">
             <LanguageToggle />

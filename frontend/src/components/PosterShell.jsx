@@ -18,8 +18,8 @@ const NAV = [
   { label: 'خدماتنا', to: '/#services' },
   { label: 'باقات الفحص', to: '/packages' },
   { label: 'دليل التحاليل', to: '/tests' },
-  { label: 'عن المعمل', to: '/#about' },
-  { label: 'تواصل معنا', to: '/#contact' },
+  { label: 'عن المعمل', to: '/about' },
+  { label: 'تواصل معنا', to: '/about#contact' },
 ];
 
 export function PosterHeader({ current }) {
@@ -89,7 +89,12 @@ export function PosterCard({ to, icon, title, text, meta }) {
 }
 
 export function NavyBand() {
-  const items = ['موقعنا المميز', 'نتائج سريعة', 'خصوصية تامة', 'ثقة تدوم'];
+  const items = [
+    { label: 'موقعنا المميز', to: '/about#location' },
+    { label: 'نتائج سريعة', to: '/portal/login' },
+    { label: 'خصوصية تامة', to: '/about#privacy' },
+    { label: 'ثقة تدوم', to: '/about#quality' },
+  ];
   return (
     <section className="ps-band" aria-label="مزايا المعمل">
       <img className="ps-band-helix" src="/img/helix.svg" alt="" aria-hidden="true" />
@@ -98,7 +103,9 @@ export function NavyBand() {
       </strong>
       <ul className="ps-band-list">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item.label}>
+            <Link to={item.to}>{item.label}</Link>
+          </li>
         ))}
       </ul>
     </section>

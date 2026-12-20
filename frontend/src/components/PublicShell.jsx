@@ -20,7 +20,7 @@ export const NAV = [
   { href: '/#services', label: 'خدماتنا' },
   { href: '/#packages', label: 'باقات الفحص' },
   { href: '/#tests', label: 'دليل التحاليل' },
-  { href: '/#about', label: 'عن المعمل' },
+  { href: '/about', label: 'عن المعمل' },
   { href: '/#contact', label: 'تواصل معنا' }
 ];
 
@@ -100,8 +100,8 @@ export function PublicFooter() {
         </div>
         <div>
           <h4>روابط سريعة</h4>
-          <a href="/#packages">باقات الفحص</a>
-          <a href="/#tests">دليل التحاليل</a>
+          <a href="/packages">باقات الفحص</a>
+          <a href="/tests">دليل التحاليل</a>
           <Link to="/portal/login">نتائج التحاليل</Link>
           {user ? <Link to="/">الدخول للنظام</Link> : <Link to="/login">دخول العاملين</Link>}
         </div>

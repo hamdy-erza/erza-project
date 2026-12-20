@@ -1905,3 +1905,41 @@ p { margin: 0; }
 
 /* the Latin line keeps one normal word space; width is matched by tracking */
 .lk-en{width:max-content;text-align:left;text-align-last:auto;white-space:nowrap}
+
+/* ---------- the about page: one card per promise, icon plus a faint watermark ---------- */
+.ab-jump{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:18px 0 0;padding:0}
+.ab-jump a{display:inline-flex;align-items:center;height:34px;padding:0 15px;border:1px solid #cfe6f7;border-radius:999px;
+  background:#fff;font-size:13px;font-weight:700;color:#0d6f9a;text-decoration:none;transition:background .16s,border-color .16s}
+.ab-jump a:hover{background:#eaf6fe;border-color:#9fd0ec}
+
+.ab-wrap{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ab-card{position:relative;overflow:hidden;background:#fff;border:1px solid #e2eefa;border-radius:22px;
+  padding:34px 34px 32px;scroll-margin-top:110px}
+.ab-card--wide{grid-column:1 / -1}
+.ab-wm{position:absolute;inset-inline-end:-26px;top:-22px;color:#0d9ac9;opacity:.055;pointer-events:none;line-height:0}
+.ab-badge{position:relative;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;
+  border-radius:17px;background:#eaf6fe;color:#0d8fc4;margin-bottom:16px}
+.ab-title{position:relative;margin:0 0 6px;font-size:21px;font-weight:800;color:#01306b}
+.ab-lead{position:relative;margin:0 0 12px;font-size:15px;font-weight:700;color:#0d8fc4}
+.ab-body{position:relative;margin:0;font-size:15.5px;line-height:1.95;color:#41536a}
+.ab-meta{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:18px 0 0;
+  font-size:15px;font-weight:800}
+.ab-meta a{color:#0d8fc4;text-decoration:none}
+.ab-meta a:hover{text-decoration:underline}
+
+@media (max-width:900px){
+  .ab-wrap{grid-template-columns:1fr;gap:16px}
+  .ab-card{padding:26px 22px 24px;border-radius:18px}
+  .ab-title{font-size:19px}
+  .ab-body{font-size:15px;line-height:1.9}
+  .ab-wm{inset-inline-end:-40px;top:-30px}
+}
+
+/* ---------- phones: the header keeps the lockup, the language and one action ---------- */
+@media (max-width:640px){
+  .ps-head-inner{min-height:72px;gap:8px}
+  .ps-lockup img{height:46px}
+  .ps-actions{gap:6px}
+  .ps-actions .ps-pill{height:34px;padding:0 11px;font-size:12px}
+  .ps-actions .ps-pill:first-of-type{display:none}
+}
