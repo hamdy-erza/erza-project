@@ -103,8 +103,7 @@ export function PublicFooter() {
           <a href="/packages"><span className="foot-ic"><Icon name="packages" size={13} /></span>باقات الفحص</a>
           <a href="/tests"><span className="foot-ic"><Icon name="tests" size={13} /></span>دليل التحاليل</a>
           <Link to="/portal/login"><span className="foot-ic"><Icon name="file" size={13} /></span>نتائج التحاليل</Link>
-          {user ? <Link to="/"><span className="foot-ic"><Icon name="grid" size={13} /></span>الدخول للنظام</Link>
-                : <Link to="/login"><span className="foot-ic"><Icon name="lock" size={13} /></span>دخول العاملين</Link>}
+          {user ? <Link to="/"><span className="foot-ic"><Icon name="grid" size={13} /></span>الدخول للنظام</Link> : null}
         </div>
         <div>
           <h4>تواصل معنا</h4>

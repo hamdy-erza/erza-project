@@ -18,6 +18,7 @@ import ReportView from './pages/ReportView.jsx';
 import Billing from './pages/Billing.jsx';
 import Catalog from './pages/Catalog.jsx';
 import OwnerLogin from './pages/OwnerLogin.jsx';
+import OwnerDashboard from './pages/OwnerDashboard.jsx';
 import OwnerAccounts from './pages/OwnerAccounts.jsx';
 import OwnerAccountDetail from './pages/OwnerAccountDetail.jsx';
 import PortalLogin from './pages/PortalLogin.jsx';
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/portal" element={<PortalHome />} />
         <Route path="/portal/orders/:id" element={<PortalReport />} />
         <Route path="/portal/orders/:id/print" element={<PortalReportPrint />} />
+        <Route path="/owner/dashboard" element={<OwnerDashboard />} />
         <Route path="/owner/accounts" element={<OwnerAccounts />} />
         <Route path="/owner/accounts/:id" element={<OwnerAccountDetail />} />
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -75,6 +77,7 @@ export default function App() {
   if (user.role === 'owner') {
     return (
       <Routes>
+        <Route path="/owner/dashboard" element={<OwnerDashboard />} />
         <Route path="/owner/accounts" element={<OwnerAccounts />} />
         <Route path="/owner/accounts/:id" element={<OwnerAccountDetail />} />
         <Route path="*" element={<Navigate to="/owner/accounts" replace />} />

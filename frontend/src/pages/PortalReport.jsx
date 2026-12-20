@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, clearToken } from '../api.js';
 import { useI18n } from '../i18n.jsx';
 import Icon from '../components/Icon.jsx';
+import Lockup from '../components/Lockup.jsx';
 import LabReport from '../components/LabReport.jsx';
 
 /* One released report, for the patient it belongs to. The result itself is the
@@ -39,9 +40,8 @@ export default function PortalReport() {
     <div className="portal-doc-page" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'}>
       <header className="portal-doc-bar no-print">
         <div className="portal-doc-bar-in">
-          <Link className="pdb-brand" to="/" aria-label="ERZA">
-            <span className="pdb-mark" aria-hidden="true"><Icon name="flask" size={20} /></span>
-            <span className="pdb-name">{ar ? 'إيـــــرزا لاب' : 'Erza Lab'}</span>
+          <Link className="pdb-brand" to="/" aria-label="إيـــــرزا لاب">
+            <Lockup size={30} tagline={false} />
           </Link>
           <div className="pdb-actions">
             <Link className="btn" to="/portal">

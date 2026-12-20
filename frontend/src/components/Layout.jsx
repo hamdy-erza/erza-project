@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import Icon from './Icon.jsx';
+import Lockup from './Lockup.jsx';
 import { LanguageToggle } from '../i18n.jsx';
 
 const NAV = [
@@ -28,16 +29,8 @@ export default function Layout() {
     <div className="app">
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to="/" className="brand">
-            <span className="brand-mark">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M8 3h8M9.5 3v5.5l-4 7.6A1.6 1.6 0 007 18.5h10a1.6 1.6 0 001.5-2.4l-4-7.6V3M8 12h8" />
-              </svg>
-            </span>
-            <div>
-              <strong>ERZA</strong>
-              <small>Laboratory system</small>
-            </div>
+          <Link to="/" className="brand" aria-label="إيـــــرزا لاب">
+            <Lockup size={34} tagline={false} />
           </Link>
 
           <nav className="topnav">

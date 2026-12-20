@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import Icon from '../components/Icon.jsx';
+import Lockup from '../components/Lockup.jsx';
 import { LanguageToggle } from '../i18n.jsx';
 
+/* One sign-in for the whole laboratory: each account lands in its own area,
+   and the owner lands on the owner dashboard. */
 const DEMO_ACCOUNTS = [
   { role: 'الاستقبال', username: 'reception', password: 'reception123', note: 'التسجيل والمدفوعات', icon: 'users' },
   { role: 'فني المعمل', username: 'lab', password: 'lab123', note: 'العينات والنتائج', icon: 'flask' },
-  { role: 'الدكتور / المسؤول', username: 'doctor', password: 'doctor123', note: 'المراجعة والتقارير', icon: 'shield' }
+  { role: 'الدكتور / المسؤول', username: 'doctor', password: 'doctor123', note: 'المراجعة والتقارير', icon: 'shield' },
+  { role: 'صاحب المعمل', username: 'owner', password: 'owner2026', note: 'لوحة المالك', icon: 'chart' }
 ];
 
 export default function Login() {
@@ -21,8 +25,8 @@ export default function Login() {
     setBusy(true);
     setError('');
     try {
-      await login(username, password);
-      navigate('/');
+      const user = await login(username, password);
+      navigate(user.role === 'owner' ? '/owner/dashboard' : '/', { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -34,15 +38,7 @@ export default function Login() {
     <div className="login-page" dir="rtl">
       <section className="login-intro">
         <div className="brand">
-          <span className="brand-mark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M8 3h8M9.5 3v5.5l-4 7.6A1.6 1.6 0 007 18.5h10a1.6 1.6 0 001.5-2.4l-4-7.6V3M8 12h8" />
-            </svg>
-          </span>
-          <div>
-            <strong>ERZA</strong>
-            <small>Erza Lab</small>
-          </div>
+          <Lockup size={46} />
         </div>
         <h1>إدارة المعمل من الطلب لحد التقرير الموقّع.</h1>
         <p>

@@ -4,6 +4,7 @@ import { api, clearToken } from '../api.js';
 import { useI18n } from '../i18n.jsx';
 import Icon from '../components/Icon.jsx';
 import LabReport from '../components/LabReport.jsx';
+import Lockup from '../components/Lockup.jsx';
 
 /* The same document, opened on its own so the browser's print dialogue turns
    it into the PDF the patient keeps. */
@@ -45,6 +46,9 @@ export default function PortalReportPrint() {
     <div className="portal-doc-page" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'}>
       <div className="portal-doc-bar no-print">
         <div className="portal-doc-bar-in">
+          <Link className="pdb-brand" to="/" aria-label="إيـــــرزا لاب">
+            <Lockup size={30} tagline={false} />
+          </Link>
           <Link className="btn" to={`/portal/orders/${id}`}>
             <Icon name="arrowLeft" size={15} />{ar ? 'رجوع للنتيجة' : 'Back to the result'}
           </Link>

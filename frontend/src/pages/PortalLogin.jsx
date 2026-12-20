@@ -77,9 +77,6 @@ export default function PortalLogin() {
         <p className="owner-lead" style={{ marginTop: 18 }}>
           لسه مسجلتش؟ <a href="/#register">احجز موعد من الموقع</a> وهيطلعلك حساب بنفس الرقم.
         </p>
-        <p className="owner-lead">
-          <Link to="/login">دخول العاملين بالمعمل</Link>
-        </p>
       </div>
       </div>
     </PosterPage>

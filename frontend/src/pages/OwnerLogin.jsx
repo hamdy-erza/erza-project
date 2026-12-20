@@ -20,7 +20,7 @@ export default function OwnerLogin() {
     try {
       const data = await api('/owner/login', { method: 'POST', body: form });
       setToken(data.token);
-      navigate('/owner/accounts');
+      navigate('/owner/dashboard');
     } catch (err) {
       setError(err.message);
     } finally {

@@ -18,9 +18,6 @@ router.post('/login', asyncHandler((req, res) => {
   if (!user || !verifyPassword(req.body.password, user.password_hash)) {
     return res.status(401).json({ error: 'Incorrect username or password.' });
   }
-  if (user.role === 'owner') {
-    return res.status(403).json({ error: 'This account signs in from the owner page.' });
-  }
   if (user.role === 'patient') {
     return res.status(403).json({ error: 'This account signs in from the patient portal.' });
   }
