@@ -16,7 +16,7 @@ export const POSTER_EN = {
   // home band
   'إيرزا لاب': 'Erza Lab',
   'إيـــرزا لاب': 'Erza Lab',
-  'معمل التحاليل الطبية المتكامل': 'A complete medical laboratory',
+  'معمل تحاليل طبية متكامل': 'A complete medical laboratory',
   'دقة في التحليل .. ثقة في النتيجة': 'Precision in testing, confidence in the result',
   'اعرف المزيد': 'Learn more',
   ' .. لاختيارك الأول لصحة أفضل': ' .. your first choice for better health',

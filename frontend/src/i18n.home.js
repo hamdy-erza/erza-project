@@ -115,7 +115,7 @@ export const HOME_EN = {
   'احجز موعد': 'Book an appointment',
   'نتائج الفحوصات': 'Test results',
   'إيرزا لاب': 'Erza Lab',
-  'معمل التحاليل الطبية المتكامل': 'A complete medical laboratory',
+  'معمل تحاليل طبية متكامل': 'A complete medical laboratory',
   'دقة في التحليل.. ثقة في النتيجة': 'Accuracy in testing .. confidence in the result',
   'اعرف المزيد': 'Learn more',
   'جودة مضمونة': 'Guaranteed quality',

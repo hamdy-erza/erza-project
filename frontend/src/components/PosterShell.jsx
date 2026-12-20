@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { PublicFooter } from './PublicShell.jsx';
 import { LanguageToggle } from '../i18n.jsx';
+import { Icon, NAV_ICON } from './Icons.jsx';
+import Lockup from './Lockup.jsx';
 
 /**
  * PosterShell
@@ -24,13 +26,14 @@ export function PosterHeader({ current }) {
   return (
     <header className="ps-head">
       <div className="ps-wrap ps-head-inner">
-        <Link to="/" className="ps-lockup" aria-label="إيرزا لاب">
-          <img src="/img/lockup.png" alt="إيرزا لاب — Erza Lab" />
+        <Link to="/" className="ps-lockup" aria-label="إيـــرزا لاب">
+          <Lockup size={60} />
         </Link>
         <nav className="ps-nav" aria-label="التنقل الرئيسي">
           {NAV.map((item) => (
             <Link key={item.label} to={item.to} className={`ps-nav-item${current === item.label ? ' is-active' : ''}`}>
-              {item.label}
+              <Icon name={NAV_ICON[item.label] || 'about'} size={15} />
+              <span>{item.label}</span>
             </Link>
           ))}
         </nav>
