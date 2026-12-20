@@ -155,7 +155,7 @@ export default function PosterBand() {
   return (
     <>
     <MobileBand />
-    <div className="pst-outer" ref={wrap} style={{ height: 849 * k }}>
+    <div className="pst-outer" ref={wrap} style={{ height: 775 * k }}>
       <div className="pst-canvas" style={{ transform: `scale(${k})` }}>
         {/* white header sweeping down over the photo */}
         <svg className="pst-headcurve" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
