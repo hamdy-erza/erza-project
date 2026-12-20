@@ -26,12 +26,28 @@ export function PosterHeader({ current }) {
   return (
     <header className="ps-head">
       <div className="ps-wrap ps-head-inner">
-        <Link to="/" className="ps-lockup" aria-label="إيـــرزا لاب">
+        <Link to="/" className="ps-lockup" aria-label="إيـــــرزا لاب">
           <Lockup size={60} />
         </Link>
+        {/* On tablets the navigation folds into this menu so the header never crowds. */}
+        <details className="ps-burger">
+          <summary aria-label="القائمة"><span /><span /><span /></summary>
+          <nav aria-label="التنقل الرئيسي">
+            {NAV.map((item) => (
+              <Link key={item.label} to={item.to} className={current === item.label ? 'is-active' : ''}>
+                <Icon name={NAV_ICON[item.label] || 'about'} size={15} />
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/portal/login">
+              <Icon name="tests" size={15} />
+              نتائج الفحوصات
+            </Link>
+          </nav>
+        </details>
         <nav className="ps-nav" aria-label="التنقل الرئيسي">
           {NAV.map((item) => (
-            <Link key={item.label} to={item.to} className={`ps-nav-item${current === item.label ? ' is-active' : ''}`}>
+            <Link key={item.label} to={item.to} title={item.label} className={`ps-nav-item${current === item.label ? ' is-active' : ''}`}>
               <Icon name={NAV_ICON[item.label] || 'about'} size={15} />
               <span>{item.label}</span>
             </Link>
@@ -99,7 +115,7 @@ export function NavyBand() {
     <section className="ps-band" aria-label="مزايا المعمل">
       <img className="ps-band-helix" src="/img/helix.svg" alt="" aria-hidden="true" />
       <strong className="ps-band-lead">
-        <span>إيرزا لاب</span> .. لاختيارك الأول لصحة أفضل
+        <span>إيـــــرزا لاب</span> .. لاختيارك الأول لصحة أفضل
       </strong>
       <ul className="ps-band-list">
         {items.map((item) => (

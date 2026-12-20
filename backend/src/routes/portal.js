@@ -108,7 +108,8 @@ router.get('/me', asyncHandler((req, res) => {
 // values once the report has been released
 router.get('/orders/:id', asyncHandler((req, res) => {
   const order = get(
-    `SELECT o.*, p.mrn, p.first_name, p.last_name, d.full_name AS doctor_name, v.full_name AS verified_by_name
+    `SELECT o.*, p.mrn, p.first_name, p.last_name, p.gender, p.date_of_birth,
+            d.full_name AS doctor_name, d.specialty AS doctor_specialty, v.full_name AS verified_by_name
        FROM orders o
        JOIN patients p ON p.id = o.patient_id
        LEFT JOIN doctors d ON d.id = o.doctor_id
@@ -128,6 +129,10 @@ router.get('/orders/:id', asyncHandler((req, res) => {
     order.id
   ).map((item) => ({
     ...item,
+    accession_no: (get(
+      'SELECT accession_no FROM samples WHERE order_id = ? AND sample_type = ? ORDER BY id LIMIT 1',
+      order.id, item.sample_type
+    ) || {}).accession_no || null,
     results: all(
       `SELECT r.value, r.flag, r.comment, a.name AS name, a.unit AS unit,
               a.ref_text, a.ref_low, a.ref_high
@@ -152,10 +157,14 @@ router.get('/orders/:id', asyncHandler((req, res) => {
       status: order.status,
       created_at: order.created_at,
       verified_at: order.verified_at,
+      collected_at: order.collected_at,
       verified_by: order.verified_by_name,
       doctor_name: order.doctor_name,
+      doctor_specialty: order.doctor_specialty,
       patient_name: `${order.first_name} ${order.last_name}`.trim(),
-      mrn: order.mrn
+      mrn: order.mrn,
+      gender: order.gender,
+      date_of_birth: order.date_of_birth
     },
     items
   });

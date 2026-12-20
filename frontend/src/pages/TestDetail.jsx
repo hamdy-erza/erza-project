@@ -36,8 +36,8 @@ export default function TestDetail() {
           <Link to="/" className="site-brand">
             <span className="site-brand-mark"><BrandMark size={22} /></span>
             <span className="site-brand-text">
-              <strong>إيرزا</strong>
-              <small>ERZA LABORATORY</small>
+              <strong>إيـــــرزا لاب</strong>
+              <small>Erza Lab</small>
             </span>
           </Link>
           <nav className="site-links">

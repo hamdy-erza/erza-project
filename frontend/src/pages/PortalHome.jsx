@@ -27,10 +27,14 @@ export default function PortalHome() {
       });
   }, [navigate]);
 
+  /* Signing out clears the session and returns to the public site, not to a
+     page that expects a signed-in patient. */
   async function signOut() {
     await api('/portal/logout', { method: 'POST' }).catch(() => {});
     clearToken();
-    navigate('/portal/login', { replace: true });
+    // A full navigation, so the router cannot fall back to a page that expects a
+    // signed-in patient: the public home page is always where signing out lands.
+    window.location.replace('/');
   }
 
   return (
@@ -45,8 +49,8 @@ export default function PortalHome() {
             </svg>
           </span>
           <div>
-            <strong>إيرزا</strong>
-            <small>ERZA</small>
+            <strong>إيـــــرزا لاب</strong>
+            <small>Erza Lab</small>
           </div>
         </div>
         <div>

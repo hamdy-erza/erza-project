@@ -73,8 +73,8 @@ function Lockup() {
         </svg>
       </span>
       <span className="lockup-text">
-        <strong>{english ? 'ERZA' : 'إيرزا'}</strong>
-        <small>{english ? 'LABORATORY' : 'ERZA'}</small>
+        <strong>{english ? 'Erza Lab' : 'إيـــــرزا لاب'}</strong>
+        <small>{english ? 'Clinical Laboratory' : 'Erza Lab'}</small>
       </span>
     </span>
   );
@@ -177,7 +177,7 @@ export default function PackageDetail() {
 
       <footer className="site-footer">
         <div className="site-wrap footer-base">
-          <span>© 2026 إيرزا · معمل تحاليل طبية</span>
+          <span>© 2026 إيـــــرزا لاب · معمل تحاليل طبية</span>
           <span>النتائج تخص العينة المفحوصة فقط.</span>
         </div>
       </footer>

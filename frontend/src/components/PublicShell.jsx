@@ -45,7 +45,7 @@ export function Lockup() {
         </svg>
       </span>
       <span className="lockup-text">
-        <strong>{english ? 'Erza Lab' : 'إيـــرزا لاب'}</strong>
+        <strong>{english ? 'Erza Lab' : 'إيـــــرزا لاب'}</strong>
         <small>{english ? 'Medical laboratory' : 'Erza Lab'}</small>
         <em>{english ? 'Accuracy .. Trust .. Better health' : 'دقة.. ثقة.. صحة أفضل'}</em>
       </span>
@@ -57,7 +57,7 @@ export function PublicHeader({ current }) {
   return (
     <header className="pl-head" id="home">
       <div className="pl-wrap pl-head-inner">
-        <Link to="/" className="pl-brand" aria-label="إيرزا لاب">
+        <Link to="/" className="pl-brand" aria-label="إيـــــرزا لاب">
           <Lockup />
         </Link>
 
@@ -113,7 +113,7 @@ export function PublicFooter() {
         </div>
       </div>
       <div className="pl-wrap footer-base">
-        <span>© 2026 إيـــرزا لاب · معمل تحاليل طبية</span>
+        <span>© 2026 إيـــــرزا لاب · معمل تحاليل طبية</span>
         <span>النتائج تخص العينة المفحوصة فقط.</span>
       </div>
     </footer>

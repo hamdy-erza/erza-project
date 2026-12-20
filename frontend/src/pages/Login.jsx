@@ -41,7 +41,7 @@ export default function Login() {
           </span>
           <div>
             <strong>ERZA</strong>
-            <small>ERZA LABORATORY</small>
+            <small>Erza Lab</small>
           </div>
         </div>
         <h1>إدارة المعمل من الطلب لحد التقرير الموقّع.</h1>

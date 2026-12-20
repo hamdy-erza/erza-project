@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, dateTime } from '../api.js';
-import { TEST_INFO, arabicAnalyte, flagLabel, flagTone } from '../testInfo.js';
-import { LanguageToggle, useI18n } from '../i18n.jsx';
+import { api, clearToken } from '../api.js';
+import { useI18n } from '../i18n.jsx';
 import Icon from '../components/Icon.jsx';
+import LabReport from '../components/LabReport.jsx';
 
-/* One released report, for the patient it belongs to. */
+/* One released report, for the patient it belongs to. The result itself is the
+   printed document; the bar above it carries the way back, the download and
+   the way out. */
 export default function PortalReport() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const { lang } = useI18n();
+  const ar = lang === 'ar';
 
   useEffect(() => {
     api(`/portal/orders/${id}`)
@@ -22,60 +25,45 @@ export default function PortalReport() {
       });
   }, [id, navigate]);
 
+  /* Signing out clears the session and lands on the public site, never on a
+     page that expects a signed-in patient. */
+  async function signOut() {
+    await api('/portal/logout', { method: 'POST' }).catch(() => {});
+    clearToken();
+    // A full navigation, so the router cannot fall back to a page that expects a
+    // signed-in patient: the public home page is always where signing out lands.
+    window.location.replace('/');
+  }
+
   return (
-    <div className="owner-shell owner-wide" dir="rtl" lang="ar">
-      <header className="owner-head">
-        <div>
-          <span className="owner-eyebrow"><Icon name="flask" size={16} />نتيجة تحليل</span>
-          <h1>{data ? data.order.order_no : '…'}</h1>
-          <p className="owner-lead">
-            {data ? `${data.order.patient_name} · $<span className="date">{dateTime(data.order.created_at)}</span> · راجعها ${data.order.verified_by || 'الطبيب المختص'}` : ''}
-          </p>
-        </div>
-        <div className="owner-head-actions">
-          <LanguageToggle />
-          <Link className="btn" to="/portal">رجوع</Link>
-          {data && (
-            <Link className="btn primary" to={`/portal/orders/${id}/print`}>تحميل النتيجة PDF</Link>
-          )}
+    <div className="portal-doc-page" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'}>
+      <header className="portal-doc-bar no-print">
+        <div className="portal-doc-bar-in">
+          <Link className="pdb-brand" to="/" aria-label="ERZA">
+            <span className="pdb-mark" aria-hidden="true"><Icon name="flask" size={20} /></span>
+            <span className="pdb-name">{ar ? 'إيـــــرزا لاب' : 'Erza Lab'}</span>
+          </Link>
+          <div className="pdb-actions">
+            <Link className="btn" to="/portal">
+              <Icon name="arrowLeft" size={15} />{ar ? 'رجوع لصفحتي' : 'Back to my page'}
+            </Link>
+            {data && (
+              <Link className="btn primary" to={`/portal/orders/${id}/print`}>
+                <Icon name="file" size={15} />{ar ? 'تحميل PDF' : 'Download PDF'}
+              </Link>
+            )}
+            <button className="btn" type="button" onClick={signOut}>
+              <Icon name="logout" size={15} />{ar ? 'خروج' : 'Sign out'}
+            </button>
+          </div>
         </div>
       </header>
 
-      {error && <div className="alert error">{error}</div>}
-
-      {data && data.items.map((item) => (
-        <div key={item.id} className="owner-table-wrap" style={{ marginBottom: 18 }}>
-          <table className="table compact">
-            <thead>
-              <tr>
-                <th colSpan={4}>{TEST_INFO[item.test_code] ? TEST_INFO[item.test_code].name : item.test_name} <span dir="ltr">({item.test_code})</span></th>
-              </tr>
-              <tr>
-                <th>الفحص</th>
-                <th>النتيجة</th>
-                <th>الوحدة</th>
-                <th>المعدل الطبيعي</th>
-              </tr>
-            </thead>
-            <tbody>
-              {item.results.map((result, index) => (
-                <tr key={index}>
-                  <td>{arabicAnalyte(result.name)}</td>
-                  <td dir="ltr">
-                    {result.value}
-                    <span className={`pill ${flagTone(result.flag) === 'ok' ? 'ok' : 'warn'}`} style={{ marginInlineStart: 8 }}>{flagLabel(result.flag, lang)}</span>
-                  </td>
-                  <td dir="ltr">{result.unit || '-'}</td>
-                  <td dir="ltr">{result.ref_range || '-'}</td>
-                </tr>
-              ))}
-              {item.results.length === 0 && (
-                <tr><td colSpan={4}>لا توجد قيم مسجلة.</td></tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      ))}
+      <div className="labdoc-frame">
+        {error && <div className="alert error labdoc-alert">{error}</div>}
+        {!data && !error && <p className="labdoc-loading">{ar ? 'جاري تحميل النتيجة…' : 'Loading the report…'}</p>}
+        <LabReport data={data} />
+      </div>
     </div>
   );
 }

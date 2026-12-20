@@ -33,8 +33,8 @@ export default function OwnerLogin() {
         <div className="owner-brand">
           <span className="site-brand-mark"><BrandMark size={22} /></span>
           <div>
-            <strong>إيرزا</strong>
-            <small>ERZA LABORATORY</small>
+            <strong>إيـــــرزا لاب</strong>
+            <small>Erza Lab</small>
           </div>
         </div>
 

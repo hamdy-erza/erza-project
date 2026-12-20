@@ -61,7 +61,7 @@ function MobileBand() {
   return (
     <div className="pm">
       <header className="pm-head">
-        <Link to="/" className="pm-lockup" aria-label="إيـــرزا لاب">
+        <Link to="/" className="pm-lockup" aria-label="إيـــــرزا لاب">
           <Lockup size={44} />
         </Link>
         <details className="pm-menu">
@@ -84,7 +84,7 @@ function MobileBand() {
       <div className="pm-photo" role="img" aria-label="فني تحاليل يعمل على الميكروسكوب في المعمل" />
 
       <div className="pm-copy">
-        <h1>إيـــرزا لاب</h1>
+        <h1>إيـــــرزا لاب</h1>
         <p className="pm-sub">معمل تحاليل طبية متكامل</p>
         <p className="pm-tag"><span />دقة في التحليل .. ثقة في النتيجة<span /></p>
         <Link className="pm-cta" to="/#services">اعرف المزيد</Link>
@@ -123,7 +123,7 @@ function MobileBand() {
       </ul>
 
       <section className="pm-band">
-        <strong><span>إيـــرزا لاب</span> .. لاختيارك الأول لصحة أفضل</strong>
+        <strong><span>إيـــــرزا لاب</span> .. لاختيارك الأول لصحة أفضل</strong>
         <ul>
           {BAND_ITEMS.map((item) => (
             <li key={item.label}><Link to={item.to}>{item.label}</Link></li>
@@ -162,7 +162,7 @@ export default function PosterBand() {
         </svg>
 
         {/* ---------- header ---------- */}
-        <Link to="/" className="pst-lockup" aria-label="إيـــرزا لاب">
+        <Link to="/" className="pst-lockup" aria-label="إيـــــرزا لاب">
           <Lockup size={70} />
         </Link>
 
@@ -195,7 +195,7 @@ export default function PosterBand() {
 
         {/* ---------- hero copy ---------- */}
         <div className="pst-copy">
-          <h1 className="pst-h1">إيرزا لاب</h1>
+          <h1 className="pst-h1">إيـــــرزا لاب</h1>
           <p className="pst-h2">معمل تحاليل طبية متكامل</p>
           <p className="pst-tagline">
             <span className="pst-rule" />
@@ -257,7 +257,7 @@ export default function PosterBand() {
           </svg>
           <img className="pst-band-helix" src="/img/helix.svg" alt="" aria-hidden="true" />
           <strong className="pst-band-lead">
-            <span>إيرزا لاب</span> .. لاختيارك الأول لصحة أفضل
+            <span>إيـــــرزا لاب</span> .. لاختيارك الأول لصحة أفضل
           </strong>
           <ul className="pst-band-list">
             {BAND_ITEMS.map((item, i) => (
