@@ -5,6 +5,7 @@ import Icon from '../components/Icon.jsx';
 import { TEST_INFO } from '../testInfo.js';
 import { LanguageToggle } from '../i18n.jsx';
 import Lockup from '../components/Lockup.jsx';
+import { latinName } from '../latinNames.js';
 
 /* The patient's own page: the visits they booked and the reports released to
    them. Nothing from anyone else's file is loaded here. */
@@ -46,7 +47,7 @@ export default function PortalHome() {
         </div>
         <div>
           <span className="owner-eyebrow"><Icon name="user" size={16} />صفحتك</span>
-          <h1><span lang="ar" dir="rtl">{data ? data.patient.name : '…'}</span></h1>
+          <h1><span lang="en" dir="ltr" data-no-i18n>{data ? latinName(data.patient.name) : '…'}</span></h1>
           <p className="owner-lead">
             {data ? `رقم الملف ${data.patient.mrn} · ${data.patient.phone || ''}` : ''}
           </p>

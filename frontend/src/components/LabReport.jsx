@@ -13,6 +13,7 @@
  * follows the language switch.
  */
 import Lockup from './Lockup.jsx';
+import { latinName } from '../latinNames.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -76,9 +77,9 @@ export default function LabReport({ data, printedAt }) {
       <section className="labdoc-meta" aria-label="Visit details">
         <div className="labdoc-meta-col">
           <Field label="Visit Number">{order.order_no}</Field>
-          <Field label="Patient Name">{order.patient_name}</Field>
+          <Field label="Patient Name">{latinName(order.patient_name)}</Field>
           <Field label="Age / Sex">{ageSex || '—'}</Field>
-          <Field label="Referred By">{order.doctor_name || '—'}</Field>
+          <Field label="Referred By">{order.doctor_name ? latinName(order.doctor_name) : '—'}</Field>
           <Field label="Client Number">{order.mrn}</Field>
         </div>
         <div className="labdoc-meta-col">
@@ -149,7 +150,7 @@ export default function LabReport({ data, printedAt }) {
       <section className="labdoc-foot">
         <div className="labdoc-sign">
           <span className="labdoc-key">Reviewed and approved by</span>
-          <strong>{order.verified_by || 'Consultant pathologist'}</strong>
+          <strong>{order.verified_by ? latinName(order.verified_by) : 'Consultant pathologist'}</strong>
           <small>{stamp(order.verified_at)}</small>
         </div>
         <div className="labdoc-stamp-box">
