@@ -383,10 +383,12 @@ p { margin: 0; }
 .modal-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
 /* ---------------- login ---------------- */
-.login-page { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100vh; background: var(--surface); }
+/* The form takes the first column, so it sits on the right in Arabic and mirrors back
+   to the left in English. */
+.login-page { display: grid; grid-template-columns: 1fr 1.05fr; min-height: 100vh; background: var(--surface); }
 .login-intro {
   background: linear-gradient(160deg, #f0f8f6 0%, #eaf3f6 60%, #eef7f4 100%);
-  padding: 56px 60px; display: flex; flex-direction: column; gap: 22px; border-right: 1px solid var(--line);
+  padding: 56px 60px; display: flex; flex-direction: column; gap: 22px; border-inline-end: 1px solid var(--line);
 }
 .login-intro .brand { padding: 0 0 6px; }
 .login-intro h1 { font-size: 33px; line-height: 1.22; max-width: 16ch; letter-spacing: -0.8px; }
@@ -483,7 +485,7 @@ p { margin: 0; }
   .sidebar { display: none; }
   .content { padding: 20px; }
   .login-page { grid-template-columns: 1fr; }
-  .login-intro { padding: 32px; border-right: 0; }
+  .login-intro { padding: 32px; border-inline-end: 0; }
   .form-grid { grid-template-columns: 1fr; }
   .search { min-width: 0; width: 100%; }
 }
@@ -2363,3 +2365,16 @@ tr.is-off td{background:#f2f8fd}
 /* the brand lockup in a top bar carries its own height */
 .pdb-brand .lk{height:auto}
 .pdb-brand{gap:0}
+
+/* ---------- staff sign-in: brand corner, folded demo accounts ---------- */
+.login-brand{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin-bottom:6px}
+.login-brand .lk{height:auto}
+.demo-accounts{border-top:1px solid var(--line);padding-top:14px}
+.demo-accounts>summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;
+  font-size:12.5px;font-weight:700;color:#5b7183}
+.demo-accounts>summary::-webkit-details-marker{display:none}
+.demo-accounts>summary::after{content:'';width:6px;height:6px;border-right:1.6px solid currentColor;
+  border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.demo-accounts[open]>summary::after{transform:rotate(-135deg);margin-top:2px}
+.demo-accounts>summary:hover{color:#0b8fc4}
+.demo-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
