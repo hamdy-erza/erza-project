@@ -1671,8 +1671,7 @@ p { margin: 0; }
 .pst-copy{position:absolute;left:100px;top:104px;width:560px;text-align:center;z-index:3}
 /* a soft pale wash under the words only, with no edge of its own: the picture
    still reads as one photograph and the navy type keeps its contrast over it */
-.pst-copy::before{content:'';position:absolute;left:-34px;right:-34px;top:-18px;bottom:-14px;z-index:-1;
-  background:radial-gradient(72% 62% at 50% 48%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 46%, rgba(255,255,255,0) 80%)}
+.pst-copy::before{content:none}
 .pst-h1{margin:0;font-size:88px;line-height:1.16;font-weight:800;letter-spacing:0;color:#01306b}
 .pst-h2{margin:4px 0 0;font-size:36px;line-height:1.35;font-weight:800;letter-spacing:0;color:#1279bd}
 .pst-tagline{display:flex;align-items:center;justify-content:center;gap:26px;margin:24px 0 0;font-size:21px;font-weight:700;color:#01306b}
