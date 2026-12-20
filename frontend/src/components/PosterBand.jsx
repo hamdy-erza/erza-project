@@ -148,14 +148,14 @@ export default function PosterBand() {
     return () => ro.disconnect();
   }, []);
 
-  // one frame for the whole poster: content runs from 100 to 1340
-  const cellW = 1240 / 5;
+  // the trust strip runs the full width of the frame, edge to edge
+  const cellW = 1440 / 5;
   const cardX = (i) => 100 + i * (232 + 20);
 
   return (
     <>
     <MobileBand />
-    <div className="pst-outer" ref={wrap} style={{ height: 929 * k }}>
+    <div className="pst-outer" ref={wrap} style={{ height: 849 * k }}>
       <div className="pst-canvas" style={{ transform: `scale(${k})` }}>
         {/* white header sweeping down over the photo */}
         <svg className="pst-headcurve" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
