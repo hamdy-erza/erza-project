@@ -5,6 +5,7 @@ import { STAFF_AR, STAFF_AR_MORE } from './i18n.staff.js';
 import { STAFF_DATA_AR } from './i18n.data.js';
 import { HOME_EN } from './i18n.home.js';
 import { POSTER_EN } from './i18n.poster.js';
+import { ABOUT_EN } from './i18n.about.js';
 
 /* Hand-written pairs win; the generated ones fill in the rest so that English
    screens (the staff area) translate to Arabic as well as the other way. */
@@ -46,7 +47,7 @@ function buildTranslator(map, ignoreCase = false) {
   };
 }
 
-const toEnglish = buildTranslator({ ...AR_TO_EN, ...HOME_EN, ...POSTER_EN });
+const toEnglish = buildTranslator({ ...AR_TO_EN, ...HOME_EN, ...POSTER_EN, ...ABOUT_EN });
 const toArabicRaw = buildTranslator(EN_TO_AR, true);
 
 /* English to Arabic is all or nothing for a piece of text.
