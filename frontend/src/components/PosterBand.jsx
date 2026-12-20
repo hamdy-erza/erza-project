@@ -155,12 +155,12 @@ export default function PosterBand() {
   return (
     <>
     <MobileBand />
-    <div className="pst-outer" ref={wrap} style={{ height: 962 * k }}>
+    <div className="pst-outer" ref={wrap} style={{ height: 997 * k }}>
       <div className="pst-canvas" style={{ transform: `scale(${k})` }}>
-        {/* white header sweeping down over the photo */}
-        <svg className="pst-headcurve" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0 H1440 V80 C1300 84 1180 87 1040 88 C880 88 700 87 520 88 C340 89 160 88 0 86 Z" fill="#fff" />
-        </svg>
+        {/* a soft white fade at the very top, so the navigation keeps its
+            contrast over the photograph; it has no edge of its own */}
+        <div className="pst-topfade" aria-hidden="true" />
+
 
         {/* ---------- header ---------- */}
         <Link to="/" className="pst-lockup" aria-label="إيـــــرزا لاب">
