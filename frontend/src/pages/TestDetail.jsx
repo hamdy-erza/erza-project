@@ -5,6 +5,7 @@ import Icon from '../components/Icon.jsx';
 import BrandMark from '../components/BrandMark.jsx';
 import { TEST_INFO, TEST_INFO_EN, arabicAnalyte, arabicCategory } from '../testInfo.js';
 import { LanguageToggle, useI18n } from '../i18n.jsx';
+import Lockup from '../components/Lockup.jsx';
 
 /* One test, as the public website shows it: what it measures, the sample, how
    long the result takes, what to do before the visit, and the values it reports
@@ -34,11 +35,7 @@ export default function TestDetail() {
       <header className="site-nav">
         <div className="site-wrap site-nav-inner">
           <Link to="/" className="site-brand">
-            <span className="site-brand-mark"><BrandMark size={22} /></span>
-            <span className="site-brand-text">
-              <strong>إيـــــرزا لاب</strong>
-              <small>Erza Lab</small>
-            </span>
+            <Lockup size={40} />
           </Link>
           <nav className="site-links">
             <a href="/#tests">التحاليل</a>

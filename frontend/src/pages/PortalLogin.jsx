@@ -4,6 +4,7 @@ import { api, setToken } from '../api.js';
 import BrandMark from '../components/BrandMark.jsx';
 import PosterPage from '../components/PosterShell.jsx';
 import { LanguageToggle } from '../i18n.jsx';
+import Lockup from '../components/Lockup.jsx';
 
 /* Patient sign-in: the phone number used when registering, and the password
    chosen on the registration form. */
@@ -37,11 +38,7 @@ export default function PortalLogin() {
       <div className="ps-wrap ps-narrow">
       <div className="owner-card ps-login-card">
         <div className="owner-brand">
-          <span className="site-brand-mark"><BrandMark size={22} /></span>
-          <div>
-            <strong>إيـــــرزا لاب</strong>
-            <small>Erza Lab</small>
-          </div>
+          <Lockup size={40} />
         </div>
 
         <div className="owner-lang"><LanguageToggle /></div>

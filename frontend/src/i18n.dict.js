@@ -542,7 +542,7 @@ export const AR_TO_EN = {
     'Your results',
   'إنزيم':
     'Enzyme',
-  'إيرزا':
+  'إيـــــرزا لاب':
     'ERZA',
   'الاسم':
     'Name',

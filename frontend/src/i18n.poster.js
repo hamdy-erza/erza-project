@@ -14,8 +14,8 @@ export const POSTER_EN = {
   'احجز موعد': 'Book a visit',
 
   // home band
-  'إيرزا لاب': 'Erza Lab',
-  'إيـــرزا لاب': 'Erza Lab',
+  'إيـــــرزا لاب': 'Erza Lab',
+  'إيـــــرزا لاب': 'Erza Lab',
   'معمل تحاليل طبية متكامل': 'A complete medical laboratory',
   'دقة في التحليل .. ثقة في النتيجة': 'Precision in testing, confidence in the result',
   'اعرف المزيد': 'Learn more',

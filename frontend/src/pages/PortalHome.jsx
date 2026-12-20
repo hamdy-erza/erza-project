@@ -4,6 +4,7 @@ import { api, clearToken, dateTime } from '../api.js';
 import Icon from '../components/Icon.jsx';
 import { TEST_INFO } from '../testInfo.js';
 import { LanguageToggle } from '../i18n.jsx';
+import Lockup from '../components/Lockup.jsx';
 
 /* The patient's own page: the visits they booked and the reports released to
    them. Nothing from anyone else's file is loaded here. */
@@ -41,17 +42,7 @@ export default function PortalHome() {
     <div className="owner-shell owner-wide" dir="rtl" lang="ar">
       <header className="owner-head">
         <div className="owner-brand" style={{ marginBottom: 18 }}>
-          <span className="portal-lockup-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 34" width="26" height="28" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 3.5h8M13.6 3.5v7.2l-5.1 12.1A2.4 2.4 0 0010.7 26h10.6a2.4 2.4 0 002.2-3.2L18.4 10.7V3.5" />
-              <path d="M10.2 17.4h11.6" />
-              <path d="M26.6 6.6c0 0 2.1 2.4 2.1 3.7a2.1 2.1 0 11-4.2 0c0-1.3 2.1-3.7 2.1-3.7z" />
-            </svg>
-          </span>
-          <div>
-            <strong>إيـــــرزا لاب</strong>
-            <small>Erza Lab</small>
-          </div>
+          <Lockup size={44} />
         </div>
         <div>
           <span className="owner-eyebrow"><Icon name="user" size={16} />صفحتك</span>

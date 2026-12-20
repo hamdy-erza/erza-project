@@ -94,7 +94,7 @@ export const HOME_EN = {
     'A medical laboratory in Nasr City, Cairo. Home sample collection and signed results online.',
   '18 شارع النصر، مدينة نصر، القاهرة': '18 El Nasr Street, Nasr City, Cairo',
   'السبت – الخميس 07:30 – 22:00': 'Saturday – Thursday 07:30 – 22:00',
-  '© 2026 إيرزا · معمل تحاليل طبية': '© 2026 ERZA · Medical laboratory',
+  '© 2026 إيـــــرزا لاب · معمل تحاليل طبية': '© 2026 ERZA · Medical laboratory',
   'النتائج تخص العينة المفحوصة فقط.': 'Results relate to the sample tested only.',
 
   // package page
@@ -114,7 +114,7 @@ export const HOME_EN = {
   'تواصل معنا': 'Contact us',
   'احجز موعد': 'Book an appointment',
   'نتائج الفحوصات': 'Test results',
-  'إيرزا لاب': 'Erza Lab',
+  'إيـــــرزا لاب': 'Erza Lab',
   'معمل تحاليل طبية متكامل': 'A complete medical laboratory',
   'دقة في التحليل.. ثقة في النتيجة': 'Accuracy in testing .. confidence in the result',
   'اعرف المزيد': 'Learn more',
@@ -141,7 +141,7 @@ export const HOME_EN = {
   'دليل التحاليل والفحوصات': 'Tests and investigations guide',
   'أكثر من ١٢٠ تحليلاً معتمداً بدقة عالية': 'More than 120 validated tests',
   'عرض جميع التحاليل (+١٢٠ تحليل)': 'Show every test (+120 tests)',
-  'إيرزا لاب .. لاختيارك الأول لصحة أفضل': 'Erza Lab .. your first choice for better health',
+  'إيـــــرزا لاب .. لاختيارك الأول لصحة أفضل': 'Erza Lab .. your first choice for better health',
   'ثقة تدوم': 'Lasting trust',
   'خصوصية تامة': 'Full privacy',
   'نتائج سريعة': 'Fast results',

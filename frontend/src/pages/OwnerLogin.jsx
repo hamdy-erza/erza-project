@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api, setToken } from '../api.js';
 import BrandMark from '../components/BrandMark.jsx';
 import { LanguageToggle } from '../i18n.jsx';
+import Lockup from '../components/Lockup.jsx';
 
 /* Owner sign-in. Deliberately not linked from any public page: the address is
    shared with the owner only. */
@@ -31,11 +32,7 @@ export default function OwnerLogin() {
     <div className="owner-shell" dir="rtl" lang="ar">
       <div className="owner-card">
         <div className="owner-brand">
-          <span className="site-brand-mark"><BrandMark size={22} /></span>
-          <div>
-            <strong>إيـــــرزا لاب</strong>
-            <small>Erza Lab</small>
-          </div>
+          <Lockup size={40} />
         </div>
 
         <div className="owner-lang"><LanguageToggle /></div>

@@ -170,7 +170,7 @@ export const EN_TO_AR_EXTRA = {
   "reviewed it": "راجعها",
   "Your results": "نتايجك",
   "Enzyme": "إنزيم",
-  "ERZA": "إيرزا",
+  "ERZA": "إيـــــرزا لاب",
   "Name": "الاسم",
   "Saturday": "السبت",
   "Examination": "الفحص",
