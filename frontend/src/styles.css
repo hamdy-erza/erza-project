@@ -1694,15 +1694,19 @@ p { margin: 0; }
    it is only there in case a rounding pixel is left over. */
 .pst-photo{position:absolute;left:0;top:0;width:1440px;height:540px;z-index:2;
   background:#eaf4fd url('/img/lab-bench.jpg') center/contain no-repeat}
-.pst-strip{position:absolute;left:100px;top:540px;width:1240px;height:93px;margin:0;padding:0;list-style:none;display:flex;
-  background:#fff;border-radius:14px;box-shadow:0 12px 26px rgba(1,48,107,.10);z-index:3}
+/* the trust strip runs the full width the photograph spans: the first item is
+   flush to the right edge, the last flush to the left, and the five of them are
+   spread evenly across the page with their dividers in the gaps */
+.pst-strip{position:absolute;left:0;top:540px;width:1440px;height:93px;margin:0;padding:0 46px;box-sizing:border-box;list-style:none;
+  display:grid;grid-template-columns:auto 1px auto 1px auto 1px auto 1px auto;justify-content:space-between;align-items:center;
+  background:#fff;z-index:3}
 .pst-strip li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.pst-strip li+li::before{content:'';position:absolute;left:0;top:24px;bottom:24px;width:1px;background:#cfe3f5}
+.pst-strip-sep{width:1px;height:44px;background:#cfe3f5}
 .pst-strip .ic{color:#0d9ac9;height:31px;width:31px}
 .pst-strip span{font-size:12px;font-weight:700;color:#01306b}
 .pst-services-title{position:absolute;left:0;top:664.53px;width:1440px;margin:0;display:flex;align-items:center;justify-content:center;gap:44px;
   font-size:24px;font-weight:800;color:#01306b;line-height:26px;z-index:3}
-.pst-svc-rule{display:block;width:250px;height:1px;background:#b7d2e8;flex:0 0 auto}
+.pst-svc-rule{display:block;width:250px;height:1px;background:#0d9ac9;flex:0 0 auto}
 .pst-cards{position:absolute;left:0;top:0;width:1440px;height:0;margin:0;padding:0;list-style:none;z-index:3}
 .pst-card{position:absolute;top:706.53px;width:232px;height:134px}
 .pst-card a{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;padding:10px 8px 0;
@@ -1757,7 +1761,7 @@ p { margin: 0; }
 .ps-hero-sub{margin:10px auto 0;max-width:620px;font-size:18px;color:#2b6d9c;font-weight:600}
 .ps-main{padding:8px 0 60px}
 .ps-sec-title{display:flex;align-items:center;justify-content:center;gap:26px;margin:34px 0 22px;font-size:26px;font-weight:800;color:#01306b}
-.ps-sec-rule{display:block;width:170px;height:1px;background:#b7d2e8;flex:0 0 auto}
+.ps-sec-rule{display:block;width:170px;height:1px;background:#0d9ac9;flex:0 0 auto}
 .ps-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .ps-card a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;
   padding:22px 16px 18px;background:#fff;border:1px solid #e6f0fa;border-radius:18px;text-decoration:none;

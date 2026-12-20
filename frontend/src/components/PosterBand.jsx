@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LanguageToggle } from '../i18n.jsx';
 import { Icon, STRIP_ICON, CARD_ICON, NAV_ICON } from './Icons.jsx';
@@ -149,7 +149,6 @@ export default function PosterBand() {
   }, []);
 
   // one frame for the whole poster: content runs from 100 to 1340
-  const cellW = 1240 / 5;
   const cardX = (i) => 100 + i * (232 + 20);
 
   return (
@@ -216,13 +215,16 @@ export default function PosterBand() {
 
         {/* ---------- trust strip ---------- */}
         <ul className="pst-strip">
-          {TRUST.map((item) => (
-            <li key={item.label} style={{ width: cellW }}>
-              <Link to={item.to}>
-                <Icon name={STRIP_ICON[item.icon]} size={30} />
-                <span>{item.label}</span>
-              </Link>
-            </li>
+          {TRUST.map((item, i) => (
+            <Fragment key={item.label}>
+              {i > 0 && <li className="pst-strip-sep" aria-hidden="true" />}
+              <li>
+                <Link to={item.to}>
+                  <Icon name={STRIP_ICON[item.icon]} size={30} />
+                  <span>{item.label}</span>
+                </Link>
+              </li>
+            </Fragment>
           ))}
         </ul>
 
