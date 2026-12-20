@@ -386,10 +386,13 @@ p { margin: 0; }
 /* The form takes the first column, so it sits on the right in Arabic and mirrors back
    to the left in English. */
 .login-page { display: grid; grid-template-columns: 1fr 1.05fr; min-height: 100vh; background: var(--surface); }
+/* three rows: the brand at the top, the copy centred against the card, the address at the foot */
 .login-intro {
   background: linear-gradient(160deg, #f0f8f6 0%, #eaf3f6 60%, #eef7f4 100%);
-  padding: 56px 60px; display: flex; flex-direction: column; gap: 22px; border-inline-end: 1px solid var(--line);
+  padding: 44px 60px; display: grid; grid-template-rows: auto 1fr auto; gap: 0;
+  border-inline-end: 1px solid var(--line);
 }
+.login-copy { display: flex; flex-direction: column; gap: 22px; justify-content: center; max-width: 560px; }
 .login-intro .brand { padding: 0 0 6px; }
 .login-intro h1 { font-size: 33px; line-height: 1.22; max-width: 16ch; letter-spacing: -0.8px; }
 .login-intro p { max-width: 46ch; line-height: 1.65; font-size: 14.5px; color: var(--ink-soft); }
