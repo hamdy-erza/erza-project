@@ -1690,23 +1690,22 @@ p { margin: 0; }
 .pst-photo{position:absolute;left:0;top:84px;width:1440px;height:294px;z-index:2;
   background:#eaf4fd url('/img/lab-bench.jpg') center top/cover no-repeat}
 .pst-strip{position:absolute;left:0;top:378px;width:1440px;height:93px;margin:0;padding:0;list-style:none;display:flex;
-  background:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.90)),url('/img/hex-tile.jpg') center/260px auto repeat,
-    #fff;border-radius:0;box-shadow:0 12px 26px rgba(1,48,107,.10);z-index:3}
+  background:#fff;border-radius:0;box-shadow:0 12px 26px rgba(1,48,107,.10);z-index:3}
 .pst-strip li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .pst-strip li+li::before{content:'';position:absolute;left:0;top:24px;bottom:24px;width:1px;background:#cfe3f5}
-.pst-strip .ic{color:#0182e8;height:31px;width:31px}
+.pst-strip .ic{color:#0d9ac9;height:31px;width:31px}
 .pst-strip span{font-size:12px;font-weight:700;color:#01306b}
 .pst-services-title{position:absolute;left:0;top:498px;width:1440px;margin:0;display:flex;align-items:center;justify-content:center;gap:44px;
   font-size:24px;font-weight:800;color:#01306b;line-height:26px;z-index:3}
-.pst-svc-rule{display:block;width:250px;height:1px;background:#0182e8;flex:0 0 auto}
+.pst-svc-rule{display:block;width:250px;height:1px;background:#0d9ac9;flex:0 0 auto}
 .pst-cards{position:absolute;left:0;top:0;width:1440px;height:0;margin:0;padding:0;list-style:none;z-index:3}
 .pst-card{position:absolute;top:530px;width:232px;height:134px}
 .pst-card a{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;padding:10px 8px 0;
   background:#fff;border-radius:18px;box-shadow:0 10px 24px rgba(1,48,107,.10);text-decoration:none}
-.pst-card-icon{color:#0182e8;height:32px;width:32px}
+.pst-card-icon{color:#0d9ac9;height:32px;width:32px}
 .pst-card-title{margin-top:6px;font-size:16.5px;font-weight:800;color:#01306b}
 .pst-card-text{margin-top:2px;font-size:13px;color:#33526f}
-.pst-card-go{position:absolute;right:5px;top:103px;width:22px;height:22px;border-radius:50%;background:#0182e8;color:#fff;
+.pst-card-go{position:absolute;right:5px;top:103px;width:22px;height:22px;border-radius:50%;background:#0d9ac9;color:#fff;
   display:flex;align-items:center;justify-content:center}
 .pst-band{position:absolute;left:0;top:688px;width:1440px;height:99px;z-index:2}
 .pst-band-wave{position:absolute;left:0;top:0;width:1440px;height:99px}
