@@ -12,6 +12,7 @@
  * printed ranges, and those are written in English. Only the page around it
  * follows the language switch.
  */
+import { useEffect, useState } from 'react';
 import Lockup from './Lockup.jsx';
 import { latinName } from '../latinNames.js';
 
@@ -39,6 +40,20 @@ const yearsOld = (dob) => {
 
 const FLAG_WORD = { H: 'Above range', L: 'Below range', A: 'Abnormal' };
 
+/* The lockup is drawn smaller on a phone, where the sheet is read at arm's length. */
+const useNarrow = () => {
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width:760px)').matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width:760px)');
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return narrow;
+};
+
 function Field({ label, children }) {
   return (
     <div className="labdoc-field">
@@ -51,6 +66,7 @@ function Field({ label, children }) {
 export default function LabReport({ data, printedAt }) {
   if (!data) return null;
   const { order, items } = data;
+  const narrow = useNarrow();
   const age = yearsOld(order.date_of_birth);
   const sex = order.gender ? order.gender.charAt(0).toUpperCase() + order.gender.slice(1).toLowerCase() : '';
   const ageSex = [age !== null ? `${age} Year` : null, sex].filter(Boolean).join(' / ');
@@ -59,7 +75,7 @@ export default function LabReport({ data, printedAt }) {
   return (
     <article className="labdoc" dir="ltr" lang="en" data-no-i18n>
       <header className="labdoc-head">
-        <Lockup size={54} />
+        <Lockup size={narrow ? 42 : 50} tagline={false} />
         <div className="labdoc-lab">
           <strong>ERZA Clinical Laboratory</strong>
           <span>18 El Nasr Street, Nasr City, Cairo, Egypt</span>
@@ -71,7 +87,6 @@ export default function LabReport({ data, printedAt }) {
 
       <div className="labdoc-title">
         <h1>Laboratory Result Report</h1>
-        <span className="labdoc-title-ref">{order.order_no}</span>
       </div>
 
       <section className="labdoc-meta" aria-label="Visit details">
@@ -164,10 +179,6 @@ export default function LabReport({ data, printedAt }) {
         Please discuss these results with your doctor.
       </footer>
 
-      <div className="labdoc-page-line">
-        <span>ERZA Clinical Laboratory · Nasr City, Cairo</span>
-        <span>{order.order_no} · Page 1 of 1</span>
-      </div>
     </article>
   );
 }

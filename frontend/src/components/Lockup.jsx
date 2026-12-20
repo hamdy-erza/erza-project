@@ -39,7 +39,7 @@ export function LogoMark({ size = 56 }) {
   );
 }
 
-export default function Lockup({ size = 70, className = '' }) {
+export default function Lockup({ size = 70, className = '', tagline = true }) {
   const scale = size / 70;
   const nameRef = useRef(null);
   const enRef = useRef(null);
@@ -74,7 +74,7 @@ export default function Lockup({ size = 70, className = '' }) {
       <span className="lk-text">
         <strong className="lk-name" ref={nameRef} style={{ fontSize: `${28 * scale}px` }}>إيـــــرزا لاب</strong>
         <span className="lk-en" ref={enRef} style={{ fontSize: `${20 * scale}px` }}>Erza Lab</span>
-        <span className="lk-tag" style={{ fontSize: `${9.5 * scale}px` }}>دقة .. ثقة .. صحة .. أفضل</span>
+        {tagline && <span className="lk-tag" style={{ fontSize: `${9.5 * scale}px` }}>دقة .. ثقة .. صحة .. أفضل</span>}
       </span>
     </span>
   );
