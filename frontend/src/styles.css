@@ -1671,12 +1671,12 @@ p { margin: 0; }
 .pst-cta{position:absolute;left:290px;top:370px;width:180px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border-radius:999px;background:linear-gradient(180deg,#25b6e2,#0b8fc4);color:#fff;font-size:15px;font-weight:700;text-decoration:none;z-index:4;
   box-shadow:0 8px 18px rgba(11,143,196,.28)}
-/* The photograph is shown whole: the block carries the picture's own 3:2
-   shape, so nothing is cropped away at any edge and no part of the frame is
-   covered. The pale tint behind it is only there in case a rounding pixel is
-   left over. */
-.pst-photo{position:absolute;left:740px;top:92px;width:600px;height:400px;z-index:2;
-  background:#eaf4fd url('/img/hero-lab.jpg') center/contain no-repeat}
+/* The photograph is shown whole: the block carries the picture's own shape
+   (750 x 330), so nothing is cropped away at any edge and no part of the frame
+   is covered. The pale tint behind it is only there in case a rounding pixel
+   is left over. */
+.pst-photo{position:absolute;left:740px;top:160px;width:600px;height:264px;z-index:2;
+  background:#eaf4fd url('/img/hero-poster.jpg') center/contain no-repeat}
 .pst-strip{position:absolute;left:100px;top:520px;width:1240px;height:93px;margin:0;padding:0;list-style:none;display:flex;
   background:#fff;border-radius:14px;box-shadow:0 12px 26px rgba(1,48,107,.10);z-index:3}
 .pst-strip li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
@@ -1785,7 +1785,7 @@ p { margin: 0; }
   .pm-menu nav a:hover{background:#f1f8fe;color:#0d8fc4}
   .pm-pill{display:inline-flex;align-items:center;height:38px;padding-inline:16px;border-radius:999px;
     background:linear-gradient(180deg,#12417c,#062a58);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
-  .pm-photo{width:100%;aspect-ratio:3/2;background:#eaf4fd url('/img/hero-lab.jpg') center/contain no-repeat}
+  .pm-photo{width:100%;aspect-ratio:750/330;background:#eaf4fd url('/img/hero-poster.jpg') center/contain no-repeat}
   .pm-copy{padding:20px 18px 6px;text-align:center;background:linear-gradient(180deg,#f7fbfe,#eef7fe)}
   .pm-copy h1{margin:0;font-size:38px;font-weight:800;color:#01306b;line-height:1.2}
   .pm-sub{margin:6px 0 0;font-size:20px;font-weight:800;color:#1279bd;line-height:1.45}
