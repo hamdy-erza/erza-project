@@ -2388,16 +2388,3 @@ tr.is-off td{background:#f2f8fd}
 .demo-accounts[open]>summary::after{transform:rotate(-135deg);margin-top:2px}
 .demo-accounts>summary:hover{color:#0b8fc4}
 .demo-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
-
-/* ---------- service cards: navy fill (trial D) ---------- */
-.pst-card a{
-  background:linear-gradient(135deg,#013a7d 0%,#01306b 55%,#012a5e 100%);
-  box-shadow:0 12px 26px rgba(1,32,74,.24)
-}
-.pst-card-icon{background:transparent;color:#fff}
-.pst-card-title{color:#fff;text-shadow:0 1px 2px rgba(0,12,30,.45)}
-.pst-card-text{color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,12,30,.4)}
-.pst-card-go{background:#fff;color:#01306b}
-
-/* ---------- trust strip: bare glyphs in the site primary teal, nothing behind them ---------- */
-.pst-strip .ic{background:transparent;padding:0;border-radius:0;color:#0d9ac9;height:31px;width:31px}
