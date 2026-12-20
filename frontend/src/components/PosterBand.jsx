@@ -155,7 +155,7 @@ export default function PosterBand() {
   return (
     <>
     <MobileBand />
-    <div className="pst-outer" ref={wrap} style={{ height: 929 * k }}>
+    <div className="pst-outer" ref={wrap} style={{ height: 1020 * k }}>
       <div className="pst-canvas" style={{ transform: `scale(${k})` }}>
         {/* white header sweeping down over the photo */}
         <svg className="pst-headcurve" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
@@ -194,26 +194,25 @@ export default function PosterBand() {
           احجز موعد
         </Link>
 
-        {/* ---------- hero copy ---------- */}
-        <div className="pst-copy">
-          <h1 className="pst-h1">إيـــــرزا لاب</h1>
-          <p className="pst-h2">معمل تحاليل طبية متكامل</p>
-          <p className="pst-tagline">
-            <span className="pst-rule" />
-            دقة في التحليل .. ثقة في النتيجة
-            <span className="pst-rule" />
-          </p>
+        {/* ---------- hero: the photograph fills the band, the copy sits on it ---------- */}
+        <div className="pst-hero">
+          <div className="pst-photo" role="img" aria-label="فني تحاليل يعمل على الميكروسكوب في المعمل" />
+          <div className="pst-hero-copy">
+            <h1 className="pst-h1">إيـــــرزا لاب</h1>
+            <p className="pst-h2">معمل تحاليل طبية متكامل</p>
+            <p className="pst-tagline">
+              <span className="pst-rule" />
+              دقة في التحليل .. ثقة في النتيجة
+              <span className="pst-rule" />
+            </p>
+            <Link className="pst-cta" to="/#services">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+              اعرف المزيد
+            </Link>
+          </div>
         </div>
-
-        <Link className="pst-cta" to="/#services">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M19 12H5M11 6l-6 6 6 6" />
-          </svg>
-          اعرف المزيد
-        </Link>
-
-        {/* ---------- hero photo ---------- */}
-        <div className="pst-photo" role="img" aria-label="فني تحاليل يعمل على الميكروسكوب في المعمل" />
 
         {/* ---------- trust strip ---------- */}
         <ul className="pst-strip">
