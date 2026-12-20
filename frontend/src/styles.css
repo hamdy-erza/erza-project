@@ -1647,7 +1647,7 @@ p { margin: 0; }
 @font-face{font-family:'Tajawal';src:url('/fonts/tajawal-800.woff2') format('woff2');font-weight:800;font-display:swap}
 
 .pst-outer{position:relative;width:100%;overflow:hidden;background:#fff}
-.pst-canvas{position:absolute;left:0;top:0;width:1440px;height:943px;transform-origin:top left;overflow:hidden;
+.pst-canvas{position:absolute;left:0;top:0;width:1440px;height:787px;transform-origin:top left;overflow:hidden;
   font-family:'Tajawal','Cairo',system-ui,sans-serif;color:#01306b;
   background:linear-gradient(180deg,#f8fcff 0%,#eef7fe 42%,#e3f1fc 100%)}
 .pst-headband{position:absolute;left:0;top:0;width:1440px;height:84px;background:#fff;border-bottom:1px solid #e6f0fa;z-index:1}
@@ -1668,7 +1668,7 @@ p { margin: 0; }
 .pst-pill{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;
   background:linear-gradient(180deg,#12417c,#062a58);color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;z-index:4;
   box-shadow:0 6px 14px rgba(1,32,74,.18)}
-.pst-copy{position:absolute;left:100px;top:176px;width:560px;text-align:center;z-index:3}
+.pst-copy{position:absolute;left:100px;top:104px;width:560px;text-align:center;z-index:3}
 /* a soft pale wash under the words only, with no edge of its own: the picture
    still reads as one photograph and the navy type keeps its contrast over it */
 .pst-copy::before{content:none}
@@ -1676,7 +1676,7 @@ p { margin: 0; }
 .pst-h2{margin:4px 0 0;font-size:36px;line-height:1.35;font-weight:800;letter-spacing:0;color:#1279bd}
 .pst-tagline{display:flex;align-items:center;justify-content:center;gap:26px;margin:24px 0 0;font-size:21px;font-weight:700;color:#01306b}
 .pst-rule{display:block;width:52px;height:1px;background:#a9c8e0;flex:0 0 auto}
-.pst-cta{position:absolute;left:290px;top:392px;width:180px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+.pst-cta{position:absolute;left:290px;top:320px;width:180px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border-radius:999px;background:linear-gradient(180deg,#25b6e2,#0b8fc4);color:#fff;font-size:15px;font-weight:700;text-decoration:none;z-index:4;
   box-shadow:0 8px 18px rgba(11,143,196,.28)}
 /* The photograph is shown whole: the block carries the picture's own shape
@@ -1684,19 +1684,19 @@ p { margin: 0; }
    is covered. 680 / (2048 / 768) = 255, the picture's natural height at this
    width. The pale tint behind it is only there in case a rounding pixel is
    left over. */
-.pst-photo{position:absolute;left:0;top:84px;width:1440px;height:450px;z-index:2;
-  background:#eaf4fd url('/img/lab-bench.jpg') center/cover no-repeat}
-.pst-strip{position:absolute;left:0;top:534px;width:1440px;height:93px;margin:0;padding:0;list-style:none;display:flex;
+.pst-photo{position:absolute;left:0;top:84px;width:1440px;height:294px;z-index:2;
+  background:#eaf4fd url('/img/lab-bench.jpg') center top/cover no-repeat}
+.pst-strip{position:absolute;left:0;top:378px;width:1440px;height:93px;margin:0;padding:0;list-style:none;display:flex;
   background:#fff;border-radius:0;box-shadow:0 12px 26px rgba(1,48,107,.10);z-index:3}
 .pst-strip li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .pst-strip li+li::before{content:'';position:absolute;left:0;top:24px;bottom:24px;width:1px;background:#cfe3f5}
 .pst-strip .ic{color:#0d9ac9;height:31px;width:31px}
 .pst-strip span{font-size:12px;font-weight:700;color:#01306b}
-.pst-services-title{position:absolute;left:0;top:654px;width:1440px;margin:0;display:flex;align-items:center;justify-content:center;gap:44px;
+.pst-services-title{position:absolute;left:0;top:498px;width:1440px;margin:0;display:flex;align-items:center;justify-content:center;gap:44px;
   font-size:24px;font-weight:800;color:#01306b;line-height:26px;z-index:3}
 .pst-svc-rule{display:block;width:250px;height:1px;background:#0d9ac9;flex:0 0 auto}
 .pst-cards{position:absolute;left:0;top:0;width:1440px;height:0;margin:0;padding:0;list-style:none;z-index:3}
-.pst-card{position:absolute;top:686px;width:232px;height:134px}
+.pst-card{position:absolute;top:530px;width:232px;height:134px}
 .pst-card a{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;padding:10px 8px 0;
   background:#fff;border-radius:18px;box-shadow:0 10px 24px rgba(1,48,107,.10);text-decoration:none}
 .pst-card-icon{color:#0d9ac9;height:32px;width:32px}
@@ -1704,7 +1704,7 @@ p { margin: 0; }
 .pst-card-text{margin-top:2px;font-size:13px;color:#33526f}
 .pst-card-go{position:absolute;right:5px;top:103px;width:22px;height:22px;border-radius:50%;background:#0d9ac9;color:#fff;
   display:flex;align-items:center;justify-content:center}
-.pst-band{position:absolute;left:0;top:844px;width:1440px;height:99px;z-index:2}
+.pst-band{position:absolute;left:0;top:688px;width:1440px;height:99px;z-index:2}
 .pst-band-wave{position:absolute;left:0;top:0;width:1440px;height:99px}
 .pst-band-helix{position:absolute;left:0;bottom:0;width:190px;height:auto;opacity:.92}
 .pst-band-lead{position:absolute;left:215px;top:36px;width:500px;text-align:center;font-size:26px;font-weight:800;color:#fff}
