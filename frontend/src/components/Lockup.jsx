@@ -9,6 +9,8 @@
  * Brand lines are marked data-no-i18n: the name keeps its kashida and the
  * English line stays English in both languages, exactly like the artwork did.
  */
+import { useLayoutEffect, useRef } from 'react';
+
 export function LogoMark({ size = 56 }) {
   return (
     <svg className="lk-mark" width={size * (56 / 66)} height={size} viewBox="0 0 56 66" fill="none" aria-hidden="true" focusable="false">
@@ -39,12 +41,39 @@ export function LogoMark({ size = 56 }) {
 
 export default function Lockup({ size = 70, className = '' }) {
   const scale = size / 70;
+  const nameRef = useRef(null);
+  const enRef = useRef(null);
+
+  /* Track the English line so it ends exactly where the Arabic name ends:
+     the gap between the two words stays a normal word space and the extra
+     width is carried by letter-spacing across both words. */
+  useLayoutEffect(() => {
+    const fit = () => {
+      const name = nameRef.current;
+      const en = enRef.current;
+      if (!name || !en) return;
+      en.style.letterSpacing = '0px';
+      en.style.marginRight = '0px';
+      const nameW = name.getBoundingClientRect().width;
+      const enW = en.getBoundingClientRect().width;
+      const chars = (en.textContent || '').length;
+      if (!nameW || !enW || chars < 2 || nameW <= enW) return;
+      const ls = (nameW - enW) / chars;
+      en.style.letterSpacing = `${ls.toFixed(2)}px`;
+      en.style.marginRight = `${(-ls).toFixed(2)}px`;
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit).catch(() => {});
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [size]);
+
   return (
     <span className={`lk ${className}`} style={{ height: size }} data-no-i18n>
       <LogoMark size={Math.round(66 * scale)} />
       <span className="lk-text">
-        <strong className="lk-name" style={{ fontSize: `${28 * scale}px` }}>إيـــــرزا لاب</strong>
-        <span className="lk-en" style={{ fontSize: `${20 * scale}px` }}>Erza Lab</span>
+        <strong className="lk-name" ref={nameRef} style={{ fontSize: `${28 * scale}px` }}>إيـــــرزا لاب</strong>
+        <span className="lk-en" ref={enRef} style={{ fontSize: `${20 * scale}px` }}>Erza Lab</span>
         <span className="lk-tag" style={{ fontSize: `${9.5 * scale}px` }}>دقة .. ثقة .. صحة .. أفضل</span>
       </span>
     </span>

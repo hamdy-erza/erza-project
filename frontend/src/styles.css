@@ -1902,3 +1902,6 @@ p { margin: 0; }
 .pi-card{min-width:0}
 .pi-card p,.pi-card h3{overflow-wrap:anywhere}
 @media (max-width:900px){.pi-card p{font-size:14.5px;line-height:1.9}}
+
+/* the Latin line keeps one normal word space; width is matched by tracking */
+.lk-en{width:max-content;text-align:left;text-align-last:auto;white-space:nowrap}
