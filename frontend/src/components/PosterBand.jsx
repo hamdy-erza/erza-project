@@ -155,7 +155,7 @@ export default function PosterBand() {
   return (
     <>
     <MobileBand />
-    <div className="pst-outer" ref={wrap} style={{ height: 787 * k }}>
+    <div className="pst-outer" ref={wrap} style={{ height: 943 * k }}>
       <div className="pst-canvas" style={{ transform: `scale(${k})` }}>
         {/* white header band; the photo starts flush on its bottom edge */}
         <div className="pst-headband" aria-hidden="true" />
