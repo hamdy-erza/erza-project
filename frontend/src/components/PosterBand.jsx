@@ -155,7 +155,7 @@ export default function PosterBand() {
   return (
     <>
     <MobileBand />
-    <div className="pst-outer" ref={wrap} style={{ height: 903.53 * k }}>
+    <div className="pst-outer" ref={wrap} style={{ height: 963.53 * k }}>
       <div className="pst-canvas" style={{ transform: `scale(${k})` }}>
         {/* a soft white fade at the very top, so the navigation keeps its
             contrast over the photograph; it has no edge of its own */}
